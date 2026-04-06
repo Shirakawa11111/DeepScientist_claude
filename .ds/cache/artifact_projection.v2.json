@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-04-06T18:22:02+00:00",
+  "generated_at": "2026-04-06T18:23:03+00:00",
   "state_kind": "index",
   "state": [
     [
       ".",
       [
         100928091,
-        1775499722409341482,
-        18096
+        1775499783472350309,
+        18789
       ]
     ]
   ],
@@ -2117,6 +2117,67 @@
             "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
             "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
           ],
+          "stage_status": "ready"
+        }
+      },
+      "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+    },
+    {
+      "kind": "milestones",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-56f5f5f8.json",
+      "payload": {
+        "kind": "milestone",
+        "schema_version": 1,
+        "artifact_id": "milestone-56f5f5f8",
+        "id": "milestone-56f5f5f8",
+        "quest_id": "002",
+        "created_at": "2026-04-06T18:23:03+00:00",
+        "updated_at": "2026-04-06T18:23:03+00:00",
+        "source": {
+          "kind": "agent",
+          "role": "pi"
+        },
+        "status": "completed",
+        "branch": "main",
+        "head_commit": "ce99aefd966ba575b6039d5ab774043aacac9026",
+        "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+        "workspace_rel_path": ".",
+        "message": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
+        "summary": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
+        "summary_preview": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
+        "interaction_phase": "ack",
+        "importance": "info",
+        "attachments": [],
+        "interaction_id": "milestone-56f5f5f8",
+        "expects_reply": false,
+        "reply_mode": "threaded",
+        "options": [],
+        "surface_actions": [],
+        "connector_hints": {},
+        "allow_free_text": true,
+        "reply_schema": {},
+        "reply_to_interaction_id": null,
+        "guidance_vm": {
+          "current_anchor": "milestone",
+          "recommended_skill": "decision",
+          "recommended_action": "continue",
+          "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+          "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+          "complete_when": [
+            "The next substantive output is written durably."
+          ],
+          "alternative_routes": [],
+          "suggested_artifact_calls": [
+            {
+              "name": "artifact.interact(kind='progress', ...)",
+              "purpose": "Send the next checkpoint update across active surfaces."
+            }
+          ],
+          "requires_user_decision": false,
+          "pending_interaction_id": null,
+          "source_artifact_kind": "milestone",
+          "source_artifact_id": "milestone-56f5f5f8",
+          "related_paths": [],
           "stage_status": "ready"
         }
       },

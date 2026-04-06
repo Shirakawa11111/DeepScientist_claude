@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "projection_id": "details.v1",
-  "generated_at": "2026-04-06T18:22:02+00:00",
-  "source_signature": "24b71497a64deda5e1ae0f85b277df39f49343c80df8d5af7ab164b58ba9b91c",
+  "generated_at": "2026-04-06T18:23:03+00:00",
+  "source_signature": "49b55d03b150e250227fbe0f1a5d9de4dd94cf5a474aef094b38f92e05644e19",
   "payload": {
     "quest_id": "002",
     "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
@@ -336,18 +336,6 @@
           "comment": "Explain the new runtime-anchor issue before recovering the current quest state"
         },
         "raw_event_type": "item.completed"
-      },
-      {
-        "id": "artifact:progress-12f34546",
-        "kind": "artifact",
-        "title": "progress-12f34546",
-        "summary": "确认接口这次不再卡在指标格式上，而是底层锚点已经切到 idea，导致它不再接受 baseline 确认调用。这个说明运行时状态已经发生了切换；我先把当前 quest 状态读清楚，再决定是补一条 durable 记录，还是直接接着进入 idea 阶段，不会让状态悬空。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:16:04+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-12f34546.json"
-        ]
       },
       {
         "id": "thought:run-0f1abab4:285",
@@ -1436,6 +1424,18 @@
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-d7c4505e.json"
         ]
+      },
+      {
+        "id": "artifact:milestone-56f5f5f8",
+        "kind": "artifact",
+        "title": "milestone-56f5f5f8",
+        "summary": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
+        "status": "completed",
+        "reason": null,
+        "created_at": "2026-04-06T18:23:03+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-56f5f5f8.json"
+        ]
       }
     ],
     "changed_files": [
@@ -1473,12 +1473,6 @@
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/runs/run-0f1abab4",
         "source": "run",
         "document_id": "path::.ds/runs/run-0f1abab4",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-12f34546.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-12f34546.json",
         "writable": null
       },
       {
@@ -1539,6 +1533,12 @@
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
         "source": "artifact_path",
         "document_id": "path::baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-56f5f5f8.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/milestones/milestone-56f5f5f8.json",
         "writable": null
       }
     ]

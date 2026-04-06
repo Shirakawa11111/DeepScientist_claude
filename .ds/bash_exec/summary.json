@@ -1,22 +1,39 @@
 {
-  "session_count": 95,
+  "session_count": 96,
   "running_count": 1,
   "latest_session": {
-    "bash_id": "bash-07602f89",
-    "command": "python - <<'PY'\nimport json, pathlib\npath = pathlib.Path('baselines/imported/hbn-local-poc-20260406/json/metric_contract.json')\ndata = json.loads(path.read_text())\nmetric_contract = data['metric_contract']\nmetrics_summary = data['metrics_summary']\nmetric_directions = {m['metric_id']: m['direction'] for m in metric_contract['metrics']}\nprint('PRIMARY_METRIC=' + data['primary_metric']['metric_id'])\nprint('METRICS_SUMMARY=' + json.dumps(metrics_summary, separators=(',', ':')))\nprint('METRIC_DIRECTIONS=' + json.dumps(metric_directions, separators=(',', ':')))\nprint('METRIC_CONTRACT=' + json.dumps(metric_contract, separators=(',', ':')))\nPY",
+    "bash_id": "bash-f641cfea",
+    "command": "sed -n '1,240p' artifacts/baselines/baseline-f210935f.json",
     "kind": "exec",
     "label": null,
     "workdir": "",
     "status": "completed",
     "exit_code": 0,
     "stop_reason": null,
-    "started_at": "2026-04-06T18:20:45+00:00",
-    "finished_at": "2026-04-06T18:20:46+00:00",
-    "updated_at": "2026-04-06T18:20:46+00:00",
+    "started_at": "2026-04-06T18:22:26+00:00",
+    "finished_at": "2026-04-06T18:22:27+00:00",
+    "updated_at": "2026-04-06T18:22:27+00:00",
     "last_progress": null
   },
-  "updated_at": "2026-04-06T18:20:46+00:00",
+  "updated_at": "2026-04-06T18:22:27+00:00",
   "recent_sessions": [
+    {
+      "bash_id": "bash-f641cfea",
+      "command": "sed -n '1,240p' artifacts/baselines/baseline-f210935f.json",
+      "kind": "exec",
+      "label": null,
+      "comment": "Inspect the existing baseline artifact to see whether the accepted baseline was already durably recorded.",
+      "workdir": "",
+      "status": "running",
+      "exit_code": null,
+      "stop_reason": null,
+      "started_at": "2026-04-06T18:22:26+00:00",
+      "finished_at": null,
+      "updated_at": "2026-04-06T18:22:26+00:00",
+      "last_progress": null,
+      "last_output_at": null,
+      "last_output_seq": null
+    },
     {
       "bash_id": "bash-07602f89",
       "command": "python - <<'PY'\nimport json, pathlib\npath = pathlib.Path('baselines/imported/hbn-local-poc-20260406/json/metric_contract.json')\ndata = json.loads(path.read_text())\nmetric_contract = data['metric_contract']\nmetrics_summary = data['metrics_summary']\nmetric_directions = {m['metric_id']: m['direction'] for m in metric_contract['metrics']}\nprint('PRIMARY_METRIC=' + data['primary_metric']['metric_id'])\nprint('METRICS_SUMMARY=' + json.dumps(metrics_summary, separators=(',', ':')))\nprint('METRIC_DIRECTIONS=' + json.dumps(metric_directions, separators=(',', ':')))\nprint('METRIC_CONTRACT=' + json.dumps(metric_contract, separators=(',', ':')))\nPY",
@@ -1600,6 +1617,23 @@
     }
   ],
   "running_sessions": [
+    {
+      "bash_id": "bash-f641cfea",
+      "command": "sed -n '1,240p' artifacts/baselines/baseline-f210935f.json",
+      "kind": "exec",
+      "label": null,
+      "comment": "Inspect the existing baseline artifact to see whether the accepted baseline was already durably recorded.",
+      "workdir": "",
+      "status": "running",
+      "exit_code": null,
+      "stop_reason": null,
+      "started_at": "2026-04-06T18:22:26+00:00",
+      "finished_at": null,
+      "updated_at": "2026-04-06T18:22:26+00:00",
+      "last_progress": null,
+      "last_output_at": null,
+      "last_output_seq": null
+    },
     {
       "bash_id": "bash-07602f89",
       "command": "python - <<'PY'\nimport json, pathlib\npath = pathlib.Path('baselines/imported/hbn-local-poc-20260406/json/metric_contract.json')\ndata = json.loads(path.read_text())\nmetric_contract = data['metric_contract']\nmetrics_summary = data['metrics_summary']\nmetric_directions = {m['metric_id']: m['direction'] for m in metric_contract['metrics']}\nprint('PRIMARY_METRIC=' + data['primary_metric']['metric_id'])\nprint('METRICS_SUMMARY=' + json.dumps(metrics_summary, separators=(',', ':')))\nprint('METRIC_DIRECTIONS=' + json.dumps(metric_directions, separators=(',', ':')))\nprint('METRIC_CONTRACT=' + json.dumps(metric_contract, separators=(',', ':')))\nPY",

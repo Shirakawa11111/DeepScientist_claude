@@ -1,8 +1,9 @@
 {
   "branch": "main",
-  "head": "3ab48e77d89c2bb221f47dfa630503f54ffa9c5c",
+  "head": "ce99aefd966ba575b6039d5ab774043aacac9026",
   "lines": [
-    "* 3ab48e7 (HEAD -> main) run: baseline run-0f1abab4",
+    "* ce99aef (HEAD -> main) artifact: baseline baseline-d7c4505e",
+    "* 3ab48e7 run: baseline run-0f1abab4",
     "* b4ae856 artifact: milestone milestone-e68f64cf",
     "* 821ec05 artifact: decision decision-eea3b7a3",
     "* 5ff519f artifact: baseline baseline-f210935f",
