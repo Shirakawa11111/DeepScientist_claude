@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132">
 <rect width="100%" height="100%" fill="#f8fafc" />
-<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: eb952a25d474d3f92291d1cfb9be2630f39bd989</text>
-<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* eb952a2 (HEAD -&gt; main) artifact: milestone milestone-96dbdea7</text>
-<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
-<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
+<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: 5ff519f90ede7562e542ee20be0fe86039eda8e0</text>
+<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 5ff519f (HEAD -&gt; main) artifact: baseline baseline-f210935f</text>
+<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
+<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
+<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
 </svg>

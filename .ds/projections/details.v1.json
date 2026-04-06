@@ -1,48 +1,12 @@
 {
   "schema_version": 1,
   "projection_id": "details.v1",
-  "generated_at": "2026-04-06T18:15:56+00:00",
-  "source_signature": "50a1aa85aebfcf33478989fce607bfc3940bb762f183078c9cd38004260b9143",
+  "generated_at": "2026-04-06T18:17:52+00:00",
+  "source_signature": "be6c45df2cf79d512cfa1a3ba8f06c55562651f2324c8c151c3385f51602c4cf",
   "payload": {
     "quest_id": "002",
     "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
     "entries": [
-      {
-        "id": "artifact:milestone-96dbdea7",
-        "kind": "artifact",
-        "title": "milestone-96dbdea7",
-        "summary": "阶段里程碑：我已经把这条 h-BN 本地 PoC 基线候选收拢进 quest 内了。现在 quest 里已经有来源快照、指标合同、审计说明和当前 smoke 监控记录，不再依赖外部目录或聊天记忆才能恢复状态；同时 fresh verification 也证实自己还在前进，只是启动期异常慢，当前重耗时还停留在大型科学库导入上，所以基线门还不能提前打开。下一步就是继续盯这条长启动验证，等它真正进入工作流或明确报错后，再做 baseline…",
-        "status": "completed",
-        "reason": null,
-        "created_at": "2026-04-06T17:36:48+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-96dbdea7.json"
-        ]
-      },
-      {
-        "id": "artifact:progress-78af7b25",
-        "kind": "artifact",
-        "title": "progress-78af7b25",
-        "summary": "我已经把这次基线验证的入口切到您刚补充的远程服务器条件上。接下来先核对现有算例和正在运行的任务，避免重复启动；确认无误后，我会把远程 LAMMPS 命令整理成一次可审计的 smoke test 和正式基线运行方案。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:00:37+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-78af7b25.json"
-        ]
-      },
-      {
-        "id": "artifact:progress-7826d195",
-        "kind": "artifact",
-        "title": "progress-7826d195",
-        "summary": "我已经把远程基线复现的候选目录缩小到一套具体的 h-BN smoke case，但它的目录结构和之前假设的不完全一致，所以我不会直接照搬命令冒然开跑。接下来我会按实际文件集和现有 runner 反推正确工作目录，先把控制文件改成远程 64 MPI × 2 OMP 的 smoke 路线，再启动第一次真正的远端最小复现。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:02:12+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-7826d195.json"
-        ]
-      },
       {
         "id": "artifact:progress-aaa21a4e",
         "kind": "artifact",
@@ -105,6 +69,42 @@
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-f210935f.json"
         ]
+      },
+      {
+        "id": "artifact:progress-12f34546",
+        "kind": "artifact",
+        "title": "progress-12f34546",
+        "summary": "确认接口这次不再卡在指标格式上，而是底层锚点已经切到 idea，导致它不再接受 baseline 确认调用。这个说明运行时状态已经发生了切换；我先把当前 quest 状态读清楚，再决定是补一条 durable 记录，还是直接接着进入 idea 阶段，不会让状态悬空。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:16:04+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-12f34546.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-7043554e",
+        "kind": "artifact",
+        "title": "progress-7043554e",
+        "summary": "这条阶段决策记录只差最后一个字段枚举对齐，不是内容本身有问题。我现在把它收缩成系统认可的标准动作词再落一次，这样后续恢复时就能直接读懂“从 baseline 继续到 idea”。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:17:43+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-7043554e.json"
+        ]
+      },
+      {
+        "id": "artifact:decision-eea3b7a3",
+        "kind": "artifact",
+        "title": "decision-eea3b7a3",
+        "summary": "The imported h-BN baseline is accepted after the direct remote LAMMPS smoke passed on nanolab2023 and mirrored durable outputs back into the quest. The next dominant stage is idea selection relative to the accepted baseline.",
+        "status": "accepted",
+        "reason": "The direct remote LAMMPS smoke closed the dominant baseline trust gap while preserving a durable comparison contract and accepted baseline artifact.",
+        "created_at": "2026-04-06T18:17:52+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/decisions/decision-eea3b7a3.json"
+        ]
       }
     ],
     "changed_files": [
@@ -131,24 +131,6 @@
         "source": "document",
         "document_id": "SUMMARY.md",
         "writable": true
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-96dbdea7.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/milestones/milestone-96dbdea7.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-78af7b25.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-78af7b25.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-7826d195.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-7826d195.json",
-        "writable": null
       },
       {
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-aaa21a4e.json",
@@ -196,6 +178,24 @@
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
         "source": "artifact_path",
         "document_id": "path::baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-12f34546.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-12f34546.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-7043554e.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-7043554e.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/decisions/decision-eea3b7a3.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/decisions/decision-eea3b7a3.json",
         "writable": null
       }
     ]

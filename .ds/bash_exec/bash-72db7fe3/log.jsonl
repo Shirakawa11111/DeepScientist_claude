@@ -1,0 +1,5 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-72db7fe3 ts=2026-04-06T18:16:57+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:16:57+00:00"}
+{"seq": 2, "stream": "stdout", "line": "# Status", "timestamp": "2026-04-06T18:16:58+00:00"}
+{"seq": 3, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:16:58+00:00"}
+{"seq": 4, "stream": "stdout", "line": "Quest created. Waiting for baseline setup or reuse.", "timestamp": "2026-04-06T18:16:58+00:00"}
+{"seq": 5, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-72db7fe3 ts=2026-04-06T18:16:58+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:16:58+00:00"}
