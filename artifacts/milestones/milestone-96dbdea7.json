@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-96dbdea7",
+  "id": "milestone-96dbdea7",
+  "quest_id": "002",
+  "created_at": "2026-04-06T17:36:48+00:00",
+  "updated_at": "2026-04-06T17:36:48+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "main",
+  "head_commit": "e20864e200206a9e8823d2e5e53a008b140f83f7",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "message": "阶段里程碑：我已经把这条 h-BN 本地 PoC 基线候选收拢进 quest 内了。现在 quest 里已经有来源快照、指标合同、审计说明和当前 smoke 监控记录，不再依赖外部目录或聊天记忆才能恢复状态；同时 fresh verification 也证实自己还在前进，只是启动期异常慢，当前重耗时还停留在大型科学库导入上，所以基线门还不能提前打开。下一步就是继续盯这条长启动验证，等它真正进入工作流或明确报错后，再做 baseline accept / block 决定。",
+  "summary": "阶段里程碑：我已经把这条 h-BN 本地 PoC 基线候选收拢进 quest 内了。现在 quest 里已经有来源快照、指标合同、审计说明和当前 smoke 监控记录，不再依赖外部目录或聊天记忆才能恢复状态；同时 fresh verification 也证实自己还在前进，只是启动期异常慢，当前重耗时还停留在大型科学库导入上，所以基线门还不能提前打开。下一步就是继续盯这条长启动验证，等它真正进入工作流或明确报错后，再做 baseline…",
+  "summary_preview": "阶段里程碑：我已经把这条 h-BN 本地 PoC 基线候选收拢进 quest 内了。现在 quest 里已经有来源快照、指标合同、审计说明和当前 smoke 监控记录，不再依赖外部目录或聊天记忆才能恢复状态；同时 fresh verification 也证实自己还在前进，只是启动期异常慢，当前重耗时还停留在大型科学库导入上，所以基线门还不能提前打开。下一步就是继续盯这条长启动验证，等它真正进入工作流或明确报错后，再做 baseline…",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-96dbdea7",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-96dbdea7",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

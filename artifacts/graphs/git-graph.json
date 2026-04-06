@@ -1,7 +1,8 @@
 {
   "branch": "main",
-  "head": "f8f39965d3dafb138439fca086f206d36bdd2c8e",
+  "head": "e20864e200206a9e8823d2e5e53a008b140f83f7",
   "lines": [
-    "* f8f3996 (HEAD -> main) quest: initialize 002"
+    "* e20864e (HEAD -> main) artifact: decision decision-495a7824",
+    "* f8f3996 quest: initialize 002"
   ]
 }
