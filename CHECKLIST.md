@@ -24,30 +24,30 @@
 
 ## Pilot / Smoke
 
-- [ ] smoke command executed
-- [ ] outputs look valid
-- [ ] metrics / logs are interpretable
-- [ ] comparability still holds
+- [x] smoke command executed
+- [x] outputs look valid
+- [x] metrics / logs are interpretable
+- [x] comparability still holds
 
 ## Main Run
 
-- [ ] real run launched
-- [ ] monitoring cadence started
-- [ ] health signals confirmed
-- [ ] major runtime deviations reflected in `PLAN.md`
+- [x] real run launched
+- [x] monitoring cadence started
+- [x] health signals confirmed
+- [x] major runtime deviations reflected in `PLAN.md`
 
 ## Validation
 
-- [ ] outputs exist
-- [ ] metrics are complete
-- [ ] baseline delta is comparable
-- [ ] main claim is classified as supported / refuted / inconclusive
-- [ ] result recorded durably
+- [x] outputs exist
+- [x] metrics are complete
+- [x] baseline delta is comparable
+- [x] main claim is classified as supported / refuted / inconclusive
+- [x] result recorded durably
 
 ## Closeout
 
-- [ ] main experiment summarized in `1-2` sentences
-- [ ] next action is explicit
+- [x] main experiment summarized in `1-2` sentences
+- [x] next action is explicit
 
 ## Immediate Blockers
 
@@ -57,3 +57,4 @@
 - [x] quest-local implementation mirror prepared
 - [x] quest-local remote wrapper added
 - [x] local import validation completed
+- [ ] calibrated broader pilot defined

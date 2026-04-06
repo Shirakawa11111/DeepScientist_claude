@@ -151,7 +151,7 @@ Monitoring and sleep plan:
 - checklist path:
   - `CHECKLIST.md`
 - next unchecked item:
-  - `local import validation completed`
+  - `calibrated broader pilot defined`
 
 ## 8. Revision Log
 
@@ -161,3 +161,4 @@ Monitoring and sleep plan:
 | 2026-04-06 | Added code-hydration as an explicit precondition | The current idea worktree does not yet contain the expected implementation tree | Prevents launching a fake pilot from a non-existent code path |
 | 2026-04-06 | Moved implementation work onto `run/pilot-hbn-extep-defectspace-001` and imported the minimum quest-local source subtree | Durable main-experiment preparation should not continue on the idea branch, and the external full `src` tree is too large to mirror wholesale | Keeps the run line isolated while avoiding a noisy `31G` source import |
 | 2026-04-06 | Switched the first smoke path to a quest-local remote wrapper | The HBN backend supports local `mpirun` flags but does not natively handle `ssh + module load` | Preserves the selected workflow while routing the actual LAMMPS job onto the user-provided server |
+| 2026-04-06 | Completed the first quest-local remote smoke and reclassified the blocker from engineering setup to defect-semantic calibration | The remote path and baseline comparison surface are now trusted, but the metric signal is mixed and SW_BN_like remains proof-of-concept | The next iteration should improve scientific fidelity before spending more compute on a broader sweep |

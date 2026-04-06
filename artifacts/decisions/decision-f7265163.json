@@ -1,0 +1,75 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-f7265163",
+  "id": "decision-f7265163",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:47:32+00:00",
+  "updated_at": "2026-04-06T19:47:32+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-d5220478"
+  },
+  "status": "pending",
+  "branch": "run/pilot-hbn-extep-defectspace-001",
+  "head_commit": "bf2d9fdcab62eee10f1c07d9a2ad2ec6caf3297c",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-defectspace-001",
+  "stage": "idea",
+  "title": "Post-pilot route choice: continue the ExTeP line as a semantics-repair branch",
+  "summary": "The first ExTeP pilot proved remote execution and baseline comparability, but the scientific signal is mixed and the dominant remaining bottleneck is h-BN defect semantics rather than execution readiness. The next durable route should therefore continue the current line with literature-calibrated defect-prior repair instead of pivoting to XPFC-primary or a robustness-only branch.",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The current run branch now carries the strongest measured evidence in the quest: a trusted remote-comparable pilot with mixed metrics. That evidence argues for preserving the working ExTeP path while repairing h-BN defect semantics and priors, because XPFC-primary still carries higher model risk and a robustness-only branch is safer but weaker in research value. The broader ~30-paper neighborhood is not yet complete, so the new branch should be treated as a conditional continue-line rather than a final locked implementation route.",
+  "candidate_routes": [
+    {
+      "id": "route_a_extep_semantics_repair_continue_line",
+      "decision": "selected",
+      "why": "Best balance of claim defensibility, code readiness, metric-contract fit, and evidence-per-run after the mixed pilot."
+    },
+    {
+      "id": "route_b_xpfc_bridge_branch_alternative",
+      "decision": "deferred",
+      "why": "Still plausible as an auxiliary or future branch, but too risky as the immediate primary line."
+    },
+    {
+      "id": "route_c_extep_protocol_robustness_branch_alternative",
+      "decision": "deferred",
+      "why": "Useful fallback, but weaker than semantics repair for deciding whether the current line deserves deeper implementation."
+    }
+  ],
+  "next_recommended_action": "Create a child idea branch from the current run line, rebuild the literature survey toward the user-required ~30-paper neighborhood, and run one semantics-repaired pilot before deeper implementation.",
+  "recommended_skill_reads": [
+    "scout",
+    "idea"
+  ],
+  "comment": "Record the post-pilot idea-stage route decision before creating the next idea branch.",
+  "run_id": "run-d5220478",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:0356903a68bd15de5cd6ccf89fa42cf82da2e94c693fee61644db86b91d0f916",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The current run branch now carries the strongest measured evidence in the quest: a trusted remote-comparable pilot with mixed metrics. That evidence argues for preserving the working ExTeP path while repairing h-BN defect semantics and priors, because XPFC-primary still carries higher model risk and a robustness-only branch is safer but weaker in research value. The broader ~30-paper neighborhood is not yet complete, so the new branch should be treated as a conditional continue-line rather than a final locked implementation route.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-f7265163",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

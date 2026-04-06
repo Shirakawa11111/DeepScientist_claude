@@ -6,10 +6,10 @@ Idea selection completed.
   - `idea-9b37276b`
   - `Literature-grounded ExTeP h-BN defect-space mainline with XPFC auxiliary bridge`
 - Current experiment recommendation:
-  - prepare the first experiment from the ExTeP h-BN mainline
+  - keep the ExTeP h-BN line active because the remote-comparable execution path now works
   - keep XPFC as an auxiliary bridge only
 - Current blocker:
-  - the quest-local runner and remote wrapper are now validated locally; the next real frontier is the first remote smoke itself
+  - there is no remaining engineering blocker on the remote path; the next real blocker is scientific, namely that `SW_BN_like` is still a proof-of-concept defect seed and the mixed metric deltas do not yet justify a stronger claim
 - Immediate next action:
-  - launch the first baseline-comparable remote smoke through the quest-local wrapper
-  - inspect copied-back remote outputs and decide whether the run line is ready for the first broader pilot
+  - define a literature-calibrated broader pilot on the same ExTeP h-BN line
+  - keep the trusted remote wrapper and comparison surface fixed while expanding defect-family fidelity
