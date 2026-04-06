@@ -1,0 +1,66 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-dd381f75",
+  "id": "decision-dd381f75",
+  "quest_id": "002",
+  "created_at": "2026-04-06T23:46:07+00:00",
+  "updated_at": "2026-04-06T23:46:07+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-d0bb1ebf"
+  },
+  "status": "pending",
+  "branch": "run/pilot-hbn-extep-repaired-main-001",
+  "head_commit": "3dbd32cd29b6f939223d36f23c2db880e0eb5d8e",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-repaired-main-001",
+  "decision_type": "route_selection",
+  "title": "Branch away from the failed categorical V_B child line to a non-vacancy ExTeP alternative",
+  "summary": "After the full center-gauged categorical V_B repaired pilot returned a clean but weaker-than-baseline result, the next durable route is to branch away from vacancy-dominant damage rather than retune the same child line. The selected alternative keeps the accepted one-event h-BN comparison surface and the executable ExTeP path, but shifts the next experiment toward a non-vacancy-biased SW-like / antisite contract while keeping XPFC auxiliary.",
+  "verdict": "branch_alternative_selected",
+  "action": "branch",
+  "reason": "The latest V_B run is a high-comparability negative result, the earlier defect-space pilot remains the strongest measured positive signal, the literature survey now covers about 30 usable papers and consistently warns that vacancy-heavy h-BN defects weaken mechanics, and the current code already exposes p_as and p_sw_like end-to-end on the accepted one-event surface. XPFC remains scientifically relevant, but the current h-BN XPFC PoC is still too partial for the main claim because it lacks species-aware inverse mapping.",
+  "winner": "idea-0c4a58f8 non-vacancy ExTeP alternative",
+  "alternatives": [
+    "continue the categorical V_B line with tighter tuning",
+    "promote XPFC to the primary mainline now"
+  ],
+  "residual_risk": "The one-event surface may still realize a different single defect than the nominal SW-like / antisite bias suggests, so the next experiment must verify realized defect identity before interpreting any metric change.",
+  "evidence": [
+    "experiments/main/pilot-hbn-extep-repaired-main-001/RUN.md",
+    "artifacts/idea/literature_survey.md",
+    "artifacts/status/method_scoreboard.json",
+    "src/optimization/hbn_defect_space.py",
+    "src/multiscale_modules/workflow/hbn_extep_backend.py"
+  ],
+  "comment": "Record the post-result route decision that selected the new non-vacancy idea branch.",
+  "run_id": "run-d0bb1ebf",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:branch:branch_alternative_selected:495d0a0d7278251e11140990d30819c4457b657fd6e028a4822ff68bdacf18da",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The latest V_B run is a high-comparability negative result, the earlier defect-space pilot remains the strongest measured positive signal, the literature survey now covers about 30 usable papers and consistently warns that vacancy-heavy h-BN defects weaken mechanics, and the current code already exposes p_as and p_sw_like end-to-end on the accepted one-event surface. XPFC remains scientifically relevant, but the current h-BN XPFC PoC is still too partial for the main claim because it lacks species-aware inverse mapping.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-dd381f75",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
