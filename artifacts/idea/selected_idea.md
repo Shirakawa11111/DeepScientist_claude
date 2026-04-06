@@ -39,6 +39,7 @@ If the repaired pilot uses the executable five-parameter defect mix on the uncha
 ## Main Residual Risks
 
 - Vacancy activation remains proxy-level rather than charge-state aware.
+- On the accepted one-event comparison surface, a nominal five-parameter defect mix collapses into a categorical single-event realization unless the run contract is narrowed explicitly.
 - The runner templates still need one clean config path into the extended defect-space builder.
 - Fracture-strength output may still need a small workflow-facing patch.
 

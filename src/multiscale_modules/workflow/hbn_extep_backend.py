@@ -1795,6 +1795,7 @@ def make_hbn_extep_backend_callback(
             "youngs_modulus": float(youngs_modulus),
             "bending_rigidity": 0.0,
             "toughness": float(toughness),
+            "fracture_strength": float(fracture_strength),
         }
 
     return backend_callback

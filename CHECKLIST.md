@@ -14,6 +14,7 @@
 - [x] literature neighborhood recovered enough for the next lock-in decision
 - [x] current child line and paper seed aligned around the repaired-pilot question
 - [ ] five-parameter defect-mix / vacancy-split / non-kinetic contract written as experiment inputs
+- [ ] smoke-validation preset is separated from the final scientific repaired-pilot contract on the single-event surface
 - [ ] defect-site policy decision recorded
 - [ ] smoke plan written for the repaired pilot
 - [ ] full run plan written for the repaired pilot
@@ -58,5 +59,6 @@
 ## Immediate Blockers
 
 - the current contract is selected, but its five-parameter values and site policy are not encoded into runnable inputs yet
+- the accepted one-event surface still turns a nominal five-parameter mix into a single realized event, so the scientific contract needs one more explicit narrowing step
 - the existing ExTeP runner templates still need one clean repaired-pilot config path mapped onto the new child line
 - smoke, fallback, and full-run plans still need to be written for the repaired pilot

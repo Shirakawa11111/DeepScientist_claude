@@ -41,6 +41,7 @@
 - the runner templates still do not call the extended defect-space builder for the repaired pilot
 - defect-site policy still needs one explicit decision and wiring path if center-gauged placement is kept
 - fracture-strength exposure may need a small workflow-facing patch if it must be consumed directly outside backend summaries
+- the accepted one-event comparison surface collapses the five-parameter defect mix into a categorical single-event realization, so the smoke-validation contract and the final scientific contract must be distinguished explicitly
 - smoke, fallback, and full-run plans are still incomplete for the repaired pilot
 
 ## 5. Concrete Code And Config Touchpoints
@@ -65,11 +66,12 @@
 ## 6. Next Actions
 
 1. freeze explicit values or ranges for the five-parameter defect-mix contract and site policy for `idea-da29eba2`
-2. adapt the prior pilot runner templates so they build configs through the extended defect-space path
-3. decide whether `fracture_strength` needs workflow-facing exposure before the main run
-4. write smoke, fallback, and full-run plans for the repaired pilot
-5. run a bounded smoke for the repaired pilot
-6. launch the full repaired pilot and re-run route judgment
+2. separate the smoke-validation preset from the final scientific repaired-pilot contract because `event_target_total ~= 1` degenerates a nominal mix into a one-event choice
+3. adapt the prior pilot runner templates so they build configs through the extended defect-space path
+4. decide whether `fracture_strength` needs workflow-facing exposure before the main run
+5. write smoke, fallback, and full-run plans for the repaired pilot
+6. run a bounded smoke for the repaired pilot
+7. launch the full repaired pilot and re-run route judgment
 
 ## 7. Success Criteria
 

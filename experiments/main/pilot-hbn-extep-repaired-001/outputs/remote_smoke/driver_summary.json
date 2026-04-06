@@ -1,0 +1,129 @@
+{
+  "mode": "prepare",
+  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001",
+  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001",
+  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
+  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+  "wrapper_exists": true,
+  "source_root_exists": true,
+  "settings": {
+    "b_n_bond_length": 1.446,
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "box_buffer_xy": 5.0,
+    "z_half_span": 20.0,
+    "geometry_builder": "true_hbn_supercell_builder",
+    "match_graphene_reference_extent": false,
+    "graphene_reference_data": "src/pristine_graphene_reference/graphene_minimized.data",
+    "random_seed": 42,
+    "edge_width": 5.0,
+    "tensile_protocol": "dynamic_symmetric_grip_pull",
+    "tensile_temperature_k": 5.0,
+    "tensile_timestep_ps": 0.001,
+    "tensile_erate": 0.0002,
+    "tensile_pre_relax_steps": 2000,
+    "tensile_pre_pull_equil_steps": 1000,
+    "tensile_steps": 20000,
+    "tensile_total_strain": 0.02,
+    "tensile_quasistatic_increments": 400,
+    "thickness_angstrom": 3.33,
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "mpi_ranks": 64,
+    "omp_threads": 2,
+    "use_omp_package": false,
+    "require_bn_extep": true,
+    "use_xpfc_poc": false,
+    "xpfc_output_subdir": "xpfc_poc",
+    "xpfc_structure_filename": "hbn_reconstructed_from_xpfc.data",
+    "xpfc_simulation_overrides": null
+  },
+  "contract_summary": {
+    "named_params": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.5,
+      "p_vbn": 0.2,
+      "p_as": 0.1,
+      "p_sw_like": 0.3
+    },
+    "decoded": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.5,
+      "p_sv": 0.4000000000000001,
+      "p_vb": 0.20000000000000004,
+      "p_vn": 0.20000000000000004,
+      "p_vbn": 0.2,
+      "p_as": 0.1,
+      "rho_loss": 0.00022234574763757643,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.00011117287381878823,
+      "rho_vn_evt": 0.00011117287381878823,
+      "rho_vbn_evt": 0.00011117287381878821,
+      "rho_as_evt": 5.558643690939411e-05,
+      "p_sw_like": 0.3,
+      "rho_sw_like_evt": 0.0001667593107281823
+    },
+    "site_policy": {
+      "pair_event_mode": "paired_center_gauge",
+      "x_fraction_range": [
+        0.35,
+        0.65
+      ],
+      "y_fraction_range": [
+        0.25,
+        0.75
+      ]
+    },
+    "smoke_intent": "Validate the repaired-pilot runner path through the five-parameter extended defect builder while preserving the accepted one-event surface.",
+    "single_event_caveat": "With event_target_total ~= 1, the five-parameter defect mix reduces to a categorical single-event realization. Full repaired-pilot claim selection still needs an explicit scientific contract beyond this smoke preset."
+  },
+  "config_preview": {
+    "material": "h-BN",
+    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "defect_event_density_range": [
+      0.0005558643690939411,
+      0.0005558643690939411
+    ],
+    "defect_family_parameters": {
+      "vacancy_boron_fraction": 0.5,
+      "bn_divacancy_fraction": 0.2,
+      "antisite_pair_fraction": 0.1,
+      "sw_like_fraction": 0.3
+    },
+    "derived_defect_fractions": {
+      "single_vacancy_fraction": 0.7000000000000001,
+      "b_vacancy_fraction": 0.35000000000000003,
+      "n_vacancy_fraction": 0.35000000000000003,
+      "bn_divacancy_fraction": 0.2,
+      "antisite_pair_fraction": 0.1,
+      "sw_like_fraction": 0.3
+    },
+    "derived_defect_metrics": {
+      "rho_evt": 0.0005558643690939411,
+      "rho_loss": 0.0003057254030016676,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.0001945525291828794,
+      "rho_vn_evt": 0.0001945525291828794,
+      "rho_vbn_evt": 0.00011117287381878821,
+      "rho_as_evt": 5.558643690939411e-05,
+      "rho_sw_like_evt": 0.0001667593107281823
+    },
+    "edge_types": {},
+    "defect_site_policy": {
+      "pair_event_mode": "paired_center_gauge",
+      "x_fraction_range": [
+        0.35,
+        0.65
+      ],
+      "y_fraction_range": [
+        0.25,
+        0.75
+      ]
+    }
+  }
+}
