@@ -277,10 +277,62 @@
       "reply_schema": {},
       "created_at": "2026-04-06T18:20:09+00:00",
       "updated_at": "2026-04-06T18:20:09+00:00"
+    },
+    {
+      "interaction_id": "milestone-56f5f5f8",
+      "artifact_id": "milestone-56f5f5f8",
+      "kind": "milestone",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:23:03+00:00",
+      "updated_at": "2026-04-06T18:23:03+00:00"
+    },
+    {
+      "interaction_id": "progress-b50c42ef",
+      "artifact_id": "progress-b50c42ef",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经从基线收口切到方向选择阶段。下一步我会先把当前仓库里可复用的 h-BN / XPFC / multiscale 证据和文献阅读要求对齐，缩成少量真正值得比较的候选路线，而不是直接进入实现。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:23:19+00:00",
+      "updated_at": "2026-04-06T18:23:19+00:00"
+    },
+    {
+      "interaction_id": "progress-0e931805",
+      "artifact_id": "progress-0e931805",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经把方向选择阶段的第一份 durable survey 起点写好了，并把候选路线压成了 3 条真正值得比较的主线：1）ExTeP 缺陷空间主线，2）ExTeP 主线加协议稳健性，3）XPFC 辅助桥接。当前判断是 ExTeP 主线暂时最强，但我不会现在就拍板；下一步会补外部文献簇，把这个判断和约 30 篇相关论文对齐后，再做正式方向选择。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:27:42+00:00",
+      "updated_at": "2026-04-06T18:27:42+00:00"
+    },
+    {
+      "interaction_id": "progress-c8ec800a",
+      "artifact_id": "progress-c8ec800a",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经把外部文献搜索的入口打开了。下一步会先拉出 3 个最关键的论文簇：h-BN 缺陷力学、binary PFC/XPFC 或相场晶体重建、以及 continuum-to-atomistic 映射；先把这几簇收准，再扩展到约 30 篇相关文献。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:28:09+00:00",
+      "updated_at": "2026-04-06T18:28:09+00:00"
     }
   ],
-  "last_outbound_interaction_id": "progress-716e4b90",
-  "latest_thread_interaction_id": "progress-716e4b90",
-  "default_reply_interaction_id": "progress-716e4b90",
+  "last_outbound_interaction_id": "progress-c8ec800a",
+  "latest_thread_interaction_id": "progress-c8ec800a",
+  "default_reply_interaction_id": "progress-c8ec800a",
   "last_reply_message_id": "msg-d85e576c"
 }

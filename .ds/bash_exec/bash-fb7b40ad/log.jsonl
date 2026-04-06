@@ -1,0 +1,2 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-fb7b40ad ts=2026-04-06T18:23:43+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:23:43+00:00"}
+{"seq": 2, "stream": "system", "line": "__DS_BASH_STATUS__ status=failed bash_id=bash-fb7b40ad ts=2026-04-06T18:23:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=1 reason=\"none\"", "timestamp": "2026-04-06T18:23:44+00:00"}

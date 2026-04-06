@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-04-06T18:30:39+00:00",
+  "items": [
+    {
+      "arxiv_id": "1006.1332",
+      "display_name": "Phase field crystal dynamics for binary systems: Derivation from dynamical density functional theory, amplitude equation formalism, and applications to alloy heterostructures",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/1006.1332.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Phase field crystal dynamics for binary systems: Derivation from dynamical density functional theory, amplitude equation formalism, and applications to alloy heterostructures",
+      "abstract": "The dynamics of phase field crystal (PFC) modeling is derived from dynamical density functional theory (DDFT), for both single-component and binary systems. The derivation is based on a truncation up to the three-point direct correlation functions in DDFT, and the lowest order approximation using scale analysis. The complete amplitude equation formalism for binary PFC is developed to describe the coupled dynamics of slowly varying complex amplitudes of structural profile, zeroth-mode average atomic density, and system concentration field. Effects of noise (corresponding to stochastic amplitude equations) and species-dependent atomic mobilities are also incorporated in this formalism. Results of a sample application to the study of surface segregation and interface intermixing in alloy heterostructures and strained layer growth are presented, showing the effects of different atomic sizes and mobilities of alloy components. A phenomenon of composition overshooting at the interface is found, which can be connected to the surface segregation and enrichment of one of the atomic components observed in recent experiments of alloying heterostructures.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_abstract",
+      "overview_source": "arxiv_abstract",
+      "metadata_source": "arxiv_abstract",
+      "published_at": "2010",
+      "primary_class": "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>",
+      "bibtex": "@misc{zhifeng201010061332,\n      title={Phase field crystal dynamics for binary systems: Derivation from dynamical density functional theory, amplitude equation formalism, and applications to alloy heterostructures},\n      author={Huang, Zhi-Feng and Elder, K. R. and Provatas, Nikolas},\n      year={2010},\n      eprint={1006.1332},\n      archivePrefix={arXiv},\n      primaryClass={<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>}\n}",
+      "abs_url": "https://arxiv.org/abs/1006.1332",
+      "pdf_url": "https://arxiv.org/pdf/1006.1332.pdf",
+      "created_at": "2026-04-06T18:29:53+00:00",
+      "updated_at": "2026-04-06T18:30:10+00:00",
+      "authors": [
+        "Huang, Zhi-Feng",
+        "Elder, K. R.",
+        "Provatas, Nikolas"
+      ],
+      "categories": [
+        "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>",
+        "Statistical Mechanics (cond-mat.stat-mech)"
+      ],
+      "tags": [],
+      "version": null,
+      "path": "literature/arxiv/pdfs/1006.1332.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/1006.1332.pdf"
+    },
+    {
+      "arxiv_id": "0910.0714",
+      "display_name": "Amplitude expansion of the binary phase field crystal model",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/0910.0714.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Amplitude expansion of the binary phase field crystal model",
+      "abstract": "Amplitude representations of a binary phase field crystal model are developed for a two dimensional triangular lattice and three dimensional BCC and FCC crystal structures. The relationship between these amplitude equations and the standard phase field models for binary alloy solidification with elasticity are derived, providing an explicit connection between phase field crystal and phase field models. Sample simulations of solute migration at grain boundaries, eutectic solidification and quantum dot formation on nano-membranes are also presented.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_abstract",
+      "overview_source": "arxiv_abstract",
+      "metadata_source": "arxiv_abstract",
+      "published_at": "2009",
+      "primary_class": "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>",
+      "bibtex": "@misc{r200909100714,\n      title={Amplitude expansion of the binary phase field crystal model},\n      author={Elder, K. R. and Huang, Zhi-Feng and Provatas, Nikolas},\n      year={2009},\n      eprint={0910.0714},\n      archivePrefix={arXiv},\n      primaryClass={<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>}\n}",
+      "abs_url": "https://arxiv.org/abs/0910.0714",
+      "pdf_url": "https://arxiv.org/pdf/0910.0714.pdf",
+      "created_at": "2026-04-06T18:30:10+00:00",
+      "updated_at": "2026-04-06T18:30:27+00:00",
+      "authors": [
+        "Elder, K. R.",
+        "Huang, Zhi-Feng",
+        "Provatas, Nikolas"
+      ],
+      "categories": [
+        "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>"
+      ],
+      "tags": [],
+      "version": null,
+      "path": "literature/arxiv/pdfs/0910.0714.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/0910.0714.pdf"
+    },
+    {
+      "arxiv_id": "1301.2104",
+      "display_name": "Mechanics and Tunable Bandgap by Straining in Single-Layer Hexagonal Boron-Nitride",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/1301.2104.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Mechanics and Tunable Bandgap by Straining in Single-Layer Hexagonal Boron-Nitride",
+      "abstract": "Current interest in two-dimensional materials extends from graphene to others systems like single-layer hexagonal boron-nitride (h-BN), for the possibility of making heterogeneous structures to achieve exceptional properties that cannot be realized in <a href=\"http://graphene.The\" rel=\"external noopener nofollow\" class=\"link-external link-http\">this http URL</a> electrically insulating h-BN and semi-metal graphene may open good opportunities to realize a semiconductor by manipulating the morphology and composition of such heterogeneous <a href=\"http://structures.Here\" rel=\"external noopener nofollow\" class=\"link-external link-http\">this http URL</a> we report the mechanical properties of h-BN and its band structures tuned by mechanical straining by using the density functional theory <a href=\"http://calculations.The\" rel=\"external noopener nofollow\" class=\"link-external link-http\">this http URL</a> elastic properties, both the Young's modulus and bending rigidity for h-BN, are <a href=\"http://isotropic.We\" rel=\"external noopener nofollow\" class=\"link-external link-http\">this http URL</a> reveal that there is a bi-linear dependence of band gap on the applied tensile strains in h-BN. Mechanical strain can tune single-layer h-BN from an insulator to a semiconductor, with a band gap in the 4.7eV to 1.5eV range.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_abstract",
+      "overview_source": "arxiv_abstract",
+      "metadata_source": "arxiv_abstract",
+      "published_at": "2013",
+      "primary_class": "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>",
+      "bibtex": "@misc{jiangtao201313012104,\n      title={Mechanics and Tunable Bandgap by Straining in Single-Layer Hexagonal Boron-Nitride},\n      author={Wu, Jiangtao and Wang, Baolin and Wei, Yujie and Yang, Ronggui and Dresselhaus, Mildred},\n      year={2013},\n      eprint={1301.2104},\n      archivePrefix={arXiv},\n      primaryClass={<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>}\n}",
+      "abs_url": "https://arxiv.org/abs/1301.2104",
+      "pdf_url": "https://arxiv.org/pdf/1301.2104.pdf",
+      "created_at": "2026-04-06T18:30:26+00:00",
+      "updated_at": "2026-04-06T18:30:39+00:00",
+      "authors": [
+        "Wu, Jiangtao",
+        "Wang, Baolin",
+        "Wei, Yujie",
+        "Yang, Ronggui",
+        "Dresselhaus, Mildred"
+      ],
+      "categories": [
+        "<span class=\"primary-subject\">Materials Science (cond-mat.mtrl-sci)</span>"
+      ],
+      "tags": [],
+      "version": null,
+      "path": "literature/arxiv/pdfs/1301.2104.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/1301.2104.pdf"
+    }
+  ]
+}

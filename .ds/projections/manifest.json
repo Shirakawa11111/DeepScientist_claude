@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-04-06T18:23:03+00:00",
+  "updated_at": "2026-04-06T18:31:19+00:00",
   "projections": {
     "details": {
       "projection_id": "details.v1",
@@ -8,9 +8,9 @@
       "progress_current": 3,
       "progress_total": 3,
       "current_step": null,
-      "source_signature": "49b55d03b150e250227fbe0f1a5d9de4dd94cf5a474aef094b38f92e05644e19",
-      "generated_at": "2026-04-06T18:23:03+00:00",
-      "last_success_at": "2026-04-06T18:23:03+00:00",
+      "source_signature": "e8805e52a2b0090aaa5b3fc2ff66476ac78c2561a5136c1cbb260d88f32e51ea",
+      "generated_at": "2026-04-06T18:31:19+00:00",
+      "last_success_at": "2026-04-06T18:31:19+00:00",
       "error": null
     },
     "canvas": {
@@ -19,9 +19,9 @@
       "progress_current": 3,
       "progress_total": 3,
       "current_step": null,
-      "source_signature": "682b3f61c5b5b2323de3798f6dd5bead0dcfb0789d057b943e24deed41546fd7",
-      "generated_at": "2026-04-06T18:23:03+00:00",
-      "last_success_at": "2026-04-06T18:23:03+00:00",
+      "source_signature": "b3ae2f284f8b275b96ef0c05ff9d855fafc737035709c7118a22daedd08ce4e3",
+      "generated_at": "2026-04-06T18:31:19+00:00",
+      "last_success_at": "2026-04-06T18:31:19+00:00",
       "error": null
     },
     "git_canvas": {
@@ -30,7 +30,7 @@
       "progress_current": 2,
       "progress_total": 3,
       "current_step": "Computing commit canvas",
-      "source_signature": "defe11905da307186a20fa3301902281957f1aea3033f64f54f7239507192f99",
+      "source_signature": "d756ec2376bd10b15ad2ff510290f4b665ea6d5a743bc0e10490c7fc7d3455db",
       "generated_at": null,
       "last_success_at": null,
       "error": null

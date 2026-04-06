@@ -1,0 +1,35 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-299eff5a ts=2026-04-06T18:23:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 2, "stream": "stdout", "line": "rg: revision_support: No such file or directory (os error 2)", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 3, "stream": "stdout", "line": "rg: src: No such file or directory (os error 2)", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 4, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/source_snapshot/baseline_vs_closed_loop_comparison.csv", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 5, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/source_snapshot/run_status.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 6, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/source_snapshot/smoke_result.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 7, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/source_snapshot/baseline_vs_closed_loop_comparison.csv", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 8, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/source_snapshot/run_status.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 9, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/source_snapshot/smoke_result.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 10, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/json/metric_contract.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 11, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/json/metric_contract.json", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 12, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/verification.md", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 13, "stream": "stdout", "line": "baselines/imported/hbn-local-poc-20260406/attachment.yaml", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 14, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/verification.md", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 15, "stream": "stdout", "line": "./baselines/imported/hbn-local-poc-20260406/attachment.yaml", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 16, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/run_remote_smoke.sh", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 17, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/run_remote_smoke.sh", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 18, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_smoke.stdout.log", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 19, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_smoke.stdout.log", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 20, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_run_meta.txt", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 21, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 22, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_monolayer_minimized.data", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 23, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_run_meta.txt", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 24, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 25, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_monolayer_minimized.data", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 26, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/input/hbn_with_defects_and_edges.data", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 27, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/input/hbn_with_defects_and_edges.data", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 28, "stream": "stdout", "line": "./baselines/local/hbn-local-poc-20260406-remote-smoke/input/minimize.in", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 29, "stream": "stdout", "line": "__DS_BASH_CR__./baselines/local/hbn-local-poc-20260406-remote-smoke/input/BN.extep", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 30, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 31, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/input/minimize.in", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 32, "stream": "stdout", "line": "baselines/local/hbn-local-poc-20260406-remote-smoke/input/BN.extep", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 33, "stream": "stdout", "line": "./artifacts/reports/hbn-local-poc-smoke-monitoring-20260406.md", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 34, "stream": "stdout", "line": "./artifacts/reports/intake-audit-hbn-local-poc-20260406.md", "timestamp": "2026-04-06T18:23:44+00:00"}
+{"seq": 35, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-299eff5a ts=2026-04-06T18:23:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:23:44+00:00"}

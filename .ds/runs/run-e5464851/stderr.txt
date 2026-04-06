@@ -1,0 +1,12 @@
+2026-04-06T18:18:47.248868Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/codex-home/shell_snapshots/019d6404-bfa3-73c2-a08f-2aa0ca7bb893.tmp-1775499526054964000": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-04-06T18:24:12.636750Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/codex-home/shell_snapshots/019d6409-b6f1-7051-8d6b-b5cd56e7b6b7.tmp-1775499851508043000": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-04-06T18:24:17.523559Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/codex-home/shell_snapshots/019d6409-cb0f-7610-a58c-b9a267beea4a.tmp-1775499856656702000": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-04-06T18:31:04.988907Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61670: No such process (os error 3)
+2026-04-06T18:31:04.993174Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61671: No such process (os error 3)
+2026-04-06T18:31:04.995372Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61669: No such process (os error 3)
+2026-04-06T18:31:04.997067Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61891: No such process (os error 3)
+2026-04-06T18:31:04.999771Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61893: No such process (os error 3)
+2026-04-06T18:31:05.005655Z  WARN codex_rmcp_client::rmcp_client: Failed to kill MCP process group 61892: No such process (os error 3)
+2026-04-06T18:31:19.734789Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 59780: Operation not permitted (os error 1)
+2026-04-06T18:31:19.734921Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 59779: Operation not permitted (os error 1)
+2026-04-06T18:31:19.734935Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 59781: Operation not permitted (os error 1)

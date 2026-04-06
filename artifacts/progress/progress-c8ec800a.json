@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-c8ec800a",
+  "id": "progress-c8ec800a",
+  "quest_id": "002",
+  "created_at": "2026-04-06T18:28:09+00:00",
+  "updated_at": "2026-04-06T18:28:09+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "main",
+  "head_commit": "a20d037e472f78c1e976c07c9760a63603054d5f",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "message": "我已经把外部文献搜索的入口打开了。下一步会先拉出 3 个最关键的论文簇：h-BN 缺陷力学、binary PFC/XPFC 或相场晶体重建、以及 continuum-to-atomistic 映射；先把这几簇收准，再扩展到约 30 篇相关文献。",
+  "summary": "我已经把外部文献搜索的入口打开了。下一步会先拉出 3 个最关键的论文簇：h-BN 缺陷力学、binary PFC/XPFC 或相场晶体重建、以及 continuum-to-atomistic 映射；先把这几簇收准，再扩展到约 30 篇相关文献。",
+  "summary_preview": "我已经把外部文献搜索的入口打开了。下一步会先拉出 3 个最关键的论文簇：h-BN 缺陷力学、binary PFC/XPFC 或相场晶体重建、以及 continuum-to-atomistic 映射；先把这几簇收准，再扩展到约 30 篇相关文献。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-c8ec800a",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-c8ec800a",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
