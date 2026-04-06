@@ -1,0 +1,123 @@
+case:
+  name: cu_single
+  local_root: /Users/bojingkai/Desktop/单晶铜拉伸模拟/runs
+  remote_host: rc@192.168.196.40
+  remote_root: /home/rc/BO/Multi-physcial-coupled-field/sim
+  omp_threads: 128
+  cpu_offset: 0
+  damask_grid_bin: /home/rc/anaconda3/envs/damask302/bin/DAMASK_grid
+
+geometry:
+  cells: [300, 3, 300]
+  size_um: [300.0, 3.0, 300.0]
+  origin_um: [0.0, 0.0, 0.0]
+
+orientation:
+  lattice: cF
+  sample_axes_crystal:
+    RD: [1, 1, 1]
+    TD: [-1, -1, 2]
+  perturbation:
+    enabled: false
+    distribution: gaussian_axis_angle
+    frame: sample
+    material_grid: [1, 1, 1]
+    stddev_deg: 0.0
+    seed: 20260313
+
+material:
+  phase_name: Cu
+  homogenization_name: SX
+  lattice: cF
+  rho: 8960.0
+  homogenization_mechanical_type: pass
+  mechanical_output: [F, P, F_p, O]
+  plastic_output: [xi_sl, gamma_sl]
+  elastic:
+    type: Hooke
+    C_11: 168900000000.0
+    C_11,T: -33320000.0
+    C_11,T^2: -10740.0
+    C_12: 121800000000.0
+    C_12,T: -14020000.0
+    C_12,T^2: -9003.0
+    C_44: 75800000000.0
+    C_44,T: -25550000.0
+    C_44,T^2: -2188.0
+    T_ref: 293.15
+  plastic:
+    type: phenopowerlaw
+    N_sl: [12]
+    dot_gamma_0_sl: [0.003]
+    n_sl: [20]
+    a_sl: [0.6]
+    xi_0_sl: [300000000.0]
+    xi_inf_sl: [500000000.0]
+    h_0_sl-sl: [330000000.0]
+    h_sl-sl: [1, 1, 5.123, 0.574, 1.123, 1.123, 1]
+
+numerics:
+  grid:
+    mechanical:
+      N_iter_max: 300
+
+load:
+  solver_mechanical: spectral_basic
+  cycles: 100
+  steps:
+    - name: tension
+      boundary_conditions:
+        mechanical:
+          dot_F:
+            - [0.00025, 0, 0]
+            - [0, x, 0]
+            - [0, 0, x]
+          P:
+            - [x, x, x]
+            - [x, 0, x]
+            - [x, x, 0]
+      discretization:
+        t: 52.0
+        N: 5
+      f_out: 100
+    - name: reverse
+      boundary_conditions:
+        mechanical:
+          dot_F:
+            - [-0.00025, 0, 0]
+            - [0, x, 0]
+            - [0, 0, x]
+          P:
+            - [x, x, x]
+            - [x, 0, x]
+            - [x, x, 0]
+      discretization:
+        t: 104.0
+        N: 10
+      f_out: 100
+    - name: return
+      boundary_conditions:
+        mechanical:
+          dot_F:
+            - [0.00025, 0, 0]
+            - [0, x, 0]
+            - [0, 0, x]
+          P:
+            - [x, x, x]
+            - [x, 0, x]
+            - [x, x, 0]
+      discretization:
+        t: 52.0
+        N: 5
+      f_out: 5
+
+postprocess:
+  font_family: Arial
+  slice_axis: y
+  loading_direction_label: "[111]"
+  hysteresis:
+    strain_source: F
+    stress_source: P
+    component: [0, 0]
+    strain_measure: engineering
+    stress_unit: MPa

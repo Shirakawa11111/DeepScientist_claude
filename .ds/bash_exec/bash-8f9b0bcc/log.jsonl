@@ -1,0 +1,66 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-8f9b0bcc ts=2026-04-06T18:13:19+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:13:19+00:00"}
+{"seq": 2, "stream": "stdout", "line": "751:    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 3, "stream": "stdout", "line": "        baseline_inventory_rel_path: str | None,", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 4, "stream": "stdout", "line": "        open_source_manifest_rel_path: str | None,", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 5, "stream": "stdout", "line": "    ) -> str:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 6, "stream": "stdout", "line": "        bundle_label = self._notification_text(title) or \"paper\"", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 7, "stream": "stdout", "line": "        lines = [f\"Paper bundle `{bundle_label}` is ready on branch `{paper_branch or 'paper'}`.\"]", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 8, "stream": "stdout", "line": "        overview_lines: list[str] = []", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 9, "stream": "stdout", "line": "        if source_branch:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 10, "stream": "stdout", "line": "            overview_lines.append(f\"- Source branch: `{source_branch}`\")", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 11, "stream": "stdout", "line": "        if source_run_id:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 12, "stream": "stdout", "line": "            overview_lines.append(f\"- Source run: `{source_run_id}`\")", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 13, "stream": "stdout", "line": "        if selected_outline_ref:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 14, "stream": "stdout", "line": "            overview_lines.append(f\"- Selected outline: `{selected_outline_ref}`\")", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 15, "stream": "stdout", "line": "        if overview_lines:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 16, "stream": "stdout", "line": "            lines.extend([\"\", \"Overview:\", *overview_lines])", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 17, "stream": "stdout", "line": "        self._append_notification_section(lines, \"Summary\", summary)", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 18, "stream": "stdout", "line": "        self._append_notification_file_section(", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 19, "stream": "stdout", "line": "            lines,", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 20, "stream": "stdout", "line": "            [", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 21, "stream": "stdout", "line": "                (\"Bundle manifest\", manifest_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 22, "stream": "stdout", "line": "                (\"Draft\", draft_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 23, "stream": "stdout", "line": "                (\"Writing plan\", writing_plan_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 24, "stream": "stdout", "line": "                (\"References\", references_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 25, "stream": "stdout", "line": "                (\"Claim-evidence map\", claim_evidence_map_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 26, "stream": "stdout", "line": "                (\"Evidence ledger\", evidence_ledger_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 27, "stream": "stdout", "line": "                (\"Compile report\", compile_report_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 28, "stream": "stdout", "line": "                (\"PDF\", pdf_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 29, "stream": "stdout", "line": "                (\"LaTeX root\", latex_root_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 30, "stream": "stdout", "line": "                (\"Baseline inventory\", baseline_inventory_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 31, "stream": "stdout", "line": "                (\"Open-source manifest\", open_source_manifest_rel_path),", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 32, "stream": "stdout", "line": "            ],", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 33, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 34, "stream": "stdout", "line": "        self._append_notification_section(", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 35, "stream": "stdout", "line": "            lines,", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 36, "stream": "stdout", "line": "            \"Next route\",", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 37, "stream": "stdout", "line": "            \"Finalize the paper package, review the bundle artifacts, and publish or close the quest when ready.\",", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 38, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 39, "stream": "stdout", "line": "        return \"\\n\".join(lines)", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 40, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 41, "stream": "stdout", "line": "    def _load_metric_contract_payload(self, quest_root: Path, metric_contract_json_rel_path: str | None) -> dict[str, Any] | None:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 42, "stream": "stdout", "line": "        rel_path = str(metric_contract_json_rel_path or \"\").strip()", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 43, "stream": "stdout", "line": "        if not rel_path:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 44, "stream": "stdout", "line": "            return None", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 45, "stream": "stdout", "line": "        try:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 46, "stream": "stdout", "line": "            resolved_path = resolve_within(quest_root, rel_path)", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 47, "stream": "stdout", "line": "        except ValueError:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 48, "stream": "stdout", "line": "            return None", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 49, "stream": "stdout", "line": "        if not resolved_path.exists():", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 50, "stream": "stdout", "line": "            return None", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 51, "stream": "stdout", "line": "        payload = read_json(resolved_path, {})", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 52, "stream": "stdout", "line": "        return payload if isinstance(payload, dict) and payload else None", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 53, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 54, "stream": "stdout", "line": "    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 55, "stream": "stdout", "line": "        if not isinstance(metric_directions, dict):", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 56, "stream": "stdout", "line": "            return {}", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 57, "stream": "stdout", "line": "        normalized: dict[str, str] = {}", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 58, "stream": "stdout", "line": "        for raw_metric_id, raw_direction in metric_directions.items():", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 59, "stream": "stdout", "line": "            metric_id = str(raw_metric_id or \"\").strip()", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 60, "stream": "stdout", "line": "            if not metric_id:", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 61, "stream": "stdout", "line": "                continue", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 62, "stream": "stdout", "line": "            normalized[metric_id] = normalize_metric_direction(raw_direction, metric_id=metric_id)", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 63, "stream": "stdout", "line": "        return normalized", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 64, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 65, "stream": "stdout", "line": "    def _apply_metric_directions_to_contract(", "timestamp": "2026-04-06T18:13:20+00:00"}
+{"seq": 66, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-8f9b0bcc ts=2026-04-06T18:13:20+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:13:20+00:00"}

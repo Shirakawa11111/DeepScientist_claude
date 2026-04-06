@@ -1,0 +1,158 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-da2fee9e ts=2026-04-06T18:01:30+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:01:30+00:00"}
+{"seq": 2, "stream": "stdout", "line": "# Initialization", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 3, "stream": "stdout", "line": "log ./output/graphene.data.lammps", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 4, "stream": "stdout", "line": "units           metal", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 5, "stream": "stdout", "line": "dimension       3", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 6, "stream": "stdout", "line": "boundary        p p p", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 7, "stream": "stdout", "line": "atom_style      atomic", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 8, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 9, "stream": "stdout", "line": "# Read structure data", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 10, "stream": "stdout", "line": "read_data       ./output/graphene_with_defects_and_edges.data", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 11, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 12, "stream": "stdout", "line": "# Adjust simulation box", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 13, "stream": "stdout", "line": "change_box      all z final -20 20", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 14, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 15, "stream": "stdout", "line": "# Interatomic potential", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 16, "stream": "stdout", "line": "pair_style      airebo 3.0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 17, "stream": "stdout", "line": "pair_coeff      * * CH.airebo C", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 18, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 19, "stream": "stdout", "line": "# Neighbor settings", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 20, "stream": "stdout", "line": "neighbor        2.0 bin", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 21, "stream": "stdout", "line": "neigh_modify    every 1 delay 0 check yes", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 22, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 23, "stream": "stdout", "line": "# Fix and minimize", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 24, "stream": "stdout", "line": "group boundary_atoms id <= 10", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 25, "stream": "stdout", "line": "fix freeze_boundary boundary_atoms setforce 0.0 0.0 0.0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 26, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 27, "stream": "stdout", "line": "min_style       sd", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 28, "stream": "stdout", "line": "minimize        1e-10 1e-10 1000 10000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 29, "stream": "stdout", "line": "min_style       cg", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 30, "stream": "stdout", "line": "minimize        1e-10 1e-10 10000 100000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 31, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 32, "stream": "stdout", "line": "unfix freeze_boundary", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 33, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 34, "stream": "stdout", "line": "# Equilibration", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 35, "stream": "stdout", "line": "fix 1 all nvt temp 5.0 5.0 0.01", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 36, "stream": "stdout", "line": "run 50000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 37, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 38, "stream": "stdout", "line": "# Relaxation", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 39, "stream": "stdout", "line": "unfix 1", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 40, "stream": "stdout", "line": "reset_timestep 0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 41, "stream": "stdout", "line": "fix 2 all nvt temp 5.0 5.0 0.01", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 42, "stream": "stdout", "line": "run 100000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 43, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 44, "stream": "stdout", "line": "# Write output", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 45, "stream": "stdout", "line": "write_data      ./output/graphene_minimized.data", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 46, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 47, "stream": "stdout", "line": "__CUT__", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 48, "stream": "stdout", "line": "# DATE: 2017-11-28 CONTRIBUTOR: J.H. Los, J.M.H. Kroes CITATION: Los et al. Phys. Rev. B 96, 184108 (2017)", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 49, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 50, "stream": "stdout", "line": "# B and N mixture, parameterized for ExTeP potential", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 51, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 52, "stream": "stdout", "line": "# ExTeP parameters for various elements and mixtures", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 53, "stream": "stdout", "line": "# multiple entries can be added to this file, LAMMPS reads the ones it needs", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 54, "stream": "stdout", "line": "# these entries are in LAMMPS \"metal\" units:", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 55, "stream": "stdout", "line": "#   A,B = eV; lambda1,lambda2,lambda3 = 1/Angstroms; R,D = Angstroms", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 56, "stream": "stdout", "line": "#   other quantities are unitless", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 57, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 58, "stream": "stdout", "line": "# format of a single entry (one or more lines):", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 59, "stream": "stdout", "line": "#I  J   K   m, gamma*, lambda3, c,         d,         h,      n,         gamma,      lambda2,   B,            R,   D,   lambda1,   A", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 60, "stream": "stdout", "line": "B   B   B   3  1.0     0.0      26617.3000 141.2000  -0.1300  1.1422470  0.01498959  2.5211820  2768.7363631  2.0  0.2  2.6857244  3376.3350735", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 61, "stream": "stdout", "line": "N   N   N   3  1.0     0.0         23.5000   3.7500  -0.4000  0.6650000  0.01925100  2.6272721  2563.5603417  2.0  0.2  2.8293093  2978.9527928", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 62, "stream": "stdout", "line": "B   B   N   3  1.0     0.0      26617.3000 141.2000  -0.1300  1.1422470  0.01498959  2.5211820  2768.7363631  2.0  0.2  2.6857244  3376.3350735", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 63, "stream": "stdout", "line": "N   N   B   3  1.0     0.0         23.5000   3.7500  -0.4000  0.6650000  0.01925100  2.6272721  2563.5603417  2.0  0.2  2.8293093  2978.9527928", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 64, "stream": "stdout", "line": "B   N   B   3  1.0   0.0e0  306.586555205e0  10.e0  -0.7218e0  0.6576543657e0  0.0027024851e0  2.69335e0  2595.6860833266e0  2.e0  0.2e0  2.95e0  3330.0655849887e0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 65, "stream": "stdout", "line": "B   N   N   3  1.0   0.0e0  306.586555205e0  10.e0  -0.7218e0  0.6576543657e0  0.0027024851e0  2.69335e0  2595.6860833266e0  2.e0  0.2e0  2.95e0  3330.0655849887e0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 66, "stream": "stdout", "line": "N   B   B   3  1.0   0.0e0  306.586555205e0  10.e0  -0.7218e0  0.6576543657e0  0.0027024851e0  2.69335e0  2595.6860833266e0  2.e0  0.2e0  2.95e0  3330.0655849887e0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 67, "stream": "stdout", "line": "N   B   N   3  1.0   0.0e0  306.586555205e0  10.e0  -0.7218e0  0.6576543657e0  0.0027024851e0  2.69335e0  2595.6860833266e0  2.e0  0.2e0  2.95e0  3330.0655849887e0", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 68, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 69, "stream": "stdout", "line": "#     1.9925\t  Bicubic Splines Parameters", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 70, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 71, "stream": "stdout", "line": "#   F_corr   [ B,  B]", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 72, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 73, "stream": "stdout", "line": "#t1 t2  i   j           val       dx        dy        dxy", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 74, "stream": "stdout", "line": "  B   B     0    0    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 75, "stream": "stdout", "line": "  B   B     0    1    0.0054    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 76, "stream": "stdout", "line": "  B   B     0    2    0.0182    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 77, "stream": "stdout", "line": "  B   B     0    3   -0.0034    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 78, "stream": "stdout", "line": "  B   B     0    4   -0.0034    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 79, "stream": "stdout", "line": "  B   B     1    0    0.0054    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 80, "stream": "stdout", "line": "  B   B     1    1    0.0100    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 81, "stream": "stdout", "line": "  B   B     1    2    0.0062    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 82, "stream": "stdout", "line": "  B   B     1    3    0.0154    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 83, "stream": "stdout", "line": "  B   B     1    4    0.0154    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 84, "stream": "stdout", "line": "  B   B     2    0    0.0182    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 85, "stream": "stdout", "line": "  B   B     2    1    0.0062    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 86, "stream": "stdout", "line": "  B   B     2    2    0.0154    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 87, "stream": "stdout", "line": "  B   B     2    3   -0.0390    0.0000   -0.0727    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 88, "stream": "stdout", "line": "__DS_BASH_CR__  B   B     2    4   -0.0390    0.0000   -0.0727    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 89, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 90, "stream": "stdout", "line": "  B   B     3    0   -0.0034    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 91, "stream": "stdout", "line": "  B   B     3    1    0.0154    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 92, "stream": "stdout", "line": "  B   B     3    2   -0.0390   -0.0727    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 93, "stream": "stdout", "line": "  B   B     3    3   -0.1300    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 94, "stream": "stdout", "line": "  B   B     3    4   -0.1300    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 95, "stream": "stdout", "line": "  B   B     4    0   -0.0034    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 96, "stream": "stdout", "line": "  B   B     4    1    0.0154    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 97, "stream": "stdout", "line": "  B   B     4    2   -0.0390   -0.0727    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 98, "stream": "stdout", "line": "  B   B     4    3   -0.1300    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 99, "stream": "stdout", "line": "  B   B     4    4   -0.1300    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 100, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 101, "stream": "stdout", "line": "#   F_corr   [ B,  N]", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 102, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 103, "stream": "stdout", "line": "#t1 t2  i   j          val        dx        dy        dxy", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 104, "stream": "stdout", "line": "  B   N     0    0    0.0170    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 105, "stream": "stdout", "line": "  B   N     0    1    0.0078    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 106, "stream": "stdout", "line": "  B   N     0    2    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 107, "stream": "stdout", "line": "  B   N     0    3   -0.0860    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 108, "stream": "stdout", "line": "  B   N     0    4   -0.0860    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 109, "stream": "stdout", "line": "  B   N     1    0   -0.0090    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 110, "stream": "stdout", "line": "  B   N     1    1    0.0090    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 111, "stream": "stdout", "line": "  B   N     1    2   -0.0068    0.0000   -0.0214    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 112, "stream": "stdout", "line": "  B   N     1    3   -0.0338    0.0000    0.0388    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 113, "stream": "stdout", "line": "  B   N     1    4   -0.0338    0.0000    0.0388    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 114, "stream": "stdout", "line": "  B   N     2    0    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 115, "stream": "stdout", "line": "  B   N     2    1   -0.0198    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 116, "stream": "stdout", "line": "  B   N     2    2    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 117, "stream": "stdout", "line": "  B   N     2    3   -0.0084    0.0000    0.0169    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 118, "stream": "stdout", "line": "  B   N     2    4   -0.0084    0.0000    0.0169    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 119, "stream": "stdout", "line": "  B   N     3    0   -0.0750    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 120, "stream": "stdout", "line": "  B   N     3    1   -0.0168    0.0306    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 121, "stream": "stdout", "line": "  B   N     3    2   -0.0138    0.0084    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 122, "stream": "stdout", "line": "  B   N     3    3    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 123, "stream": "stdout", "line": "  B   N     3    4    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 124, "stream": "stdout", "line": "  B   N     4    0   -0.0750    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 125, "stream": "stdout", "line": "  B   N     4    1   -0.0168    0.0306    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 126, "stream": "stdout", "line": "  B   N     4    2   -0.0138    0.0084    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 127, "stream": "stdout", "line": "  B   N     4    3    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 128, "stream": "stdout", "line": "  B   N     4    4    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 129, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 130, "stream": "stdout", "line": "#   F_corr   [ N,  N]", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 131, "stream": "stdout", "line": "#", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 132, "stream": "stdout", "line": "#t1 t2  i   j          val        dx        dy        dxy", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 133, "stream": "stdout", "line": "  N   N     0    0    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 134, "stream": "stdout", "line": "  N   N     0    1   -0.0282    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 135, "stream": "stdout", "line": "  N   N     0    2   -0.0018    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 136, "stream": "stdout", "line": "  N   N     0    3   -0.0004    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 137, "stream": "stdout", "line": "  N   N     0    4   -0.0004    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 138, "stream": "stdout", "line": "  N   N     1    0   -0.0282    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 139, "stream": "stdout", "line": "  N   N     1    1    0.0200    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 140, "stream": "stdout", "line": "  N   N     1    2    0.0180    0.0162   -0.0027    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 141, "stream": "stdout", "line": "  N   N     1    3    0.0146    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 142, "stream": "stdout", "line": "  N   N     1    4    0.0146    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 143, "stream": "stdout", "line": "  N   N     2    0   -0.0018    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 144, "stream": "stdout", "line": "  N   N     2    1    0.0180   -0.0027    0.0162    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 145, "stream": "stdout", "line": "  N   N     2    2    0.0306    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 146, "stream": "stdout", "line": "  N   N     2    3    0.0060    0.0000   -0.0073    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 147, "stream": "stdout", "line": "  N   N     2    4    0.0060    0.0000   -0.0073    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 148, "stream": "stdout", "line": "  N   N     3    0   -0.0004    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 149, "stream": "stdout", "line": "  N   N     3    1    0.0146    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 150, "stream": "stdout", "line": "  N   N     3    2    0.0060   -0.0073    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 151, "stream": "stdout", "line": "  N   N     3    3    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 152, "stream": "stdout", "line": "  N   N     3    4    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 153, "stream": "stdout", "line": "  N   N     4    0   -0.0004    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 154, "stream": "stdout", "line": "  N   N     4    1    0.0146    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 155, "stream": "stdout", "line": "  N   N     4    2    0.0060   -0.0073    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 156, "stream": "stdout", "line": "  N   N     4    3    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 157, "stream": "stdout", "line": "  N   N     4    4    0.0000    0.0000    0.0000    0.0000", "timestamp": "2026-04-06T18:01:31+00:00"}
+{"seq": 158, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-da2fee9e ts=2026-04-06T18:01:31+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:01:31+00:00"}

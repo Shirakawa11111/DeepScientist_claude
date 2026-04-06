@@ -1,8 +1,9 @@
 {
   "branch": "main",
-  "head": "e20864e200206a9e8823d2e5e53a008b140f83f7",
+  "head": "eb952a25d474d3f92291d1cfb9be2630f39bd989",
   "lines": [
-    "* e20864e (HEAD -> main) artifact: decision decision-495a7824",
+    "* eb952a2 (HEAD -> main) artifact: milestone milestone-96dbdea7",
+    "* e20864e artifact: decision decision-495a7824",
     "* f8f3996 quest: initialize 002"
   ]
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI UX Pro Max"
+  short_description: "Opinionated UI/UX design-system guidance"
+  default_prompt: "Use $ui-ux-pro-max to turn this product request into a concrete design system and frontend direction."

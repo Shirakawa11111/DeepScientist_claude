@@ -1,0 +1,92 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-6df767bf ts=2026-04-06T18:05:53+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+__DS_BASH_CR__
+__DS_BASH_CR__minimize.in                                     0%    0     0.0KB/s   --:-- ETA
+minimize.in                                   100%  429     7.5KB/s   00:00    
+__DS_BASH_CR__
+__DS_BASH_CR__BN.extep                                        0%    0     0.0KB/s   --:-- ETA
+BN.extep                                      100% 6575    69.4KB/s   00:00    
+__DS_BASH_CR__
+__DS_BASH_CR__hbn_with_defects_and_edges.data                 0%    0     0.0KB/s   --:-- ETA
+hbn_with_defects_and_edges.data               100%  157KB   1.6MB/s   00:00    
+LAMMPS (2 Aug 2023 - Update 1)
+  using 2 OpenMP thread(s) per MPI task
+using multi-threaded neighbor list subroutines
+Reading data file ...
+  orthogonal box = (-5 -5 -20) to (133.694 78.884091 20)
+  8 by 4 by 2 MPI processor grid
+  reading atoms ...
+  3598 atoms
+  read_data CPU = 0.012 seconds
+Reading ExTeP potential file BN.extep with DATE: 2017-11-28
+No /omp style for force computation currently active
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.2
+  ghost atom cutoff = 4.2
+  binsize = 2.1, bins = 67 40 20
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair extep, perpetual
+      attributes: full, newton on, ghost, omp
+      pair build: full/bin/ghost/omp
+      stencil: full/ghost/bin/3d
+      bin: standard
+Setting up cg style minimization ...
+  Unit style    : metal
+  Current step  : 0
+Per MPI rank memory allocation (min/avg/max) = 4.955 | 5.026 | 5.094 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -23612.728      0             -23612.728      251.60914    
+       248   0             -23656.146      0             -23656.146      2.3548899    
+Loop time of 0.17772 on 128 procs for 248 steps with 3598 atoms
+
+192.7% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -23612.7282316647  -23656.1461267467  -23656.1461290783
+  Force two-norm initial, final = 75.790916 0.012985445
+  Force max component initial, final = 33.007483 0.0019630094
+  Final line search alpha, max atom move = 1 0.0019630094
+  Iterations, force evaluations = 248 495
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0037021  | 0.052227   | 0.12531    |  21.1 | 29.39
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.012866   | 0.037264   | 0.082415   |   9.7 | 20.97
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0.00044496 | 0.0018357  | 0.0055053  |   2.5 |  1.03
+Other   |            | 0.08639    |            |       | 48.61
+
+Nlocal:        56.2188 ave         137 max           0 min
+Histogram: 32 0 0 0 0 4 0 16 0 12
+Nghost:        163.719 ave         276 max          58 min
+Histogram: 4 16 0 16 0 4 12 0 0 12
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:      975.062 ave        2470 max           0 min
+Histogram: 32 0 0 0 2 2 4 12 0 12
+
+Total # of neighbors = 62404
+Ave neighs/atom = 17.34408
+Neighbor list builds = 0
+Dangerous builds = 0
+System init for write_data ...
+No /omp style for force computation currently active
+Total wall time: 0:00:00
+__DS_BASH_CR__
+__DS_BASH_CR__hbn_extep_minimize.log                          0%    0     0.0KB/s   --:-- ETA
+hbn_extep_minimize.log                        100% 3046    28.6KB/s   00:00    
+__DS_BASH_CR__
+__DS_BASH_CR__hbn_monolayer_minimized.data                    0%    0     0.0KB/s   --:-- ETA
+hbn_monolayer_minimized.data                  100%  218KB   1.8MB/s   00:00    
+__DS_BASH_CR__
+__DS_BASH_CR__remote_smoke.stdout.log                         0%    0     0.0KB/s   --:-- ETA
+remote_smoke.stdout.log                       100% 2881    26.1KB/s   00:00    
+__DS_BASH_CR__
+__DS_BASH_CR__remote_run_meta.txt                             0%    0     0.0KB/s   --:-- ETA
+remote_run_meta.txt                           100%  122     1.2KB/s   00:00    
+__DS_BASH_STATUS__ status=completed bash_id=bash-6df767bf ts=2026-04-06T18:06:10+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

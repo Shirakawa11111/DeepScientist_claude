@@ -1,0 +1,129 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-385a207a ts=2026-04-06T18:12:34+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+def extract_numeric_metric_map(
+    *,
+    metric_rows: object = None,
+    metrics_summary: object = None,
+) -> dict[str, float]:
+    metrics: OrderedDict[str, float] = OrderedDict()
+    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        metric_id = str(row.get("metric_id") or "").strip()
+        numeric_value = to_number(row.get("numeric_value", row.get("value")))
+        if not metric_id or numeric_value is None:
+            continue
+        metrics[metric_id] = numeric_value
+    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+        numeric_value = to_number(value)
+        if metric_id and numeric_value is not None and metric_id not in metrics:
+            metrics[metric_id] = numeric_value
+    return dict(metrics)
+
+
+def extract_metric_raw_value_map(
+    *,
+    metric_rows: object = None,
+    metrics_summary: object = None,
+) -> dict[str, Any]:
+    values: OrderedDict[str, Any] = OrderedDict()
+    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        metric_id = str(row.get("metric_id") or "").strip()
+        if not metric_id:
+            continue
+        values[metric_id] = row.get("value")
+    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+        if metric_id not in values:
+            values[metric_id] = value
+    return dict(values)
+
+
+def extract_metric_meta_map(
+    *,
+    metric_contract: object = None,
+    metric_rows: object = None,
+    metrics_summary: object = None,
+) -> dict[str, dict[str, Any]]:
+    contract = normalize_metric_contract(
+        metric_contract,
+        metrics_summary=metrics_summary,
+        metric_rows=metric_rows,
+    )
+    meta_map: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    for item in contract.get("metrics", []):
+        if not isinstance(item, dict):
+            continue
+        metric_id = str(item.get("metric_id") or "").strip()
+        if not metric_id:
+            continue
+        meta_map[metric_id] = {
+            **item,
+            "metric_id": metric_id,
+            "direction": normalize_metric_direction(item.get("direction"), metric_id=metric_id),
+            "label": str(item.get("label") or metric_id).strip() or metric_id,
+        }
+
+    for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary):
+        if not isinstance(row, dict):
+            continue
+        metric_id = str(row.get("metric_id") or "").strip()
+        if not metric_id:
+            continue
+        current = dict(meta_map.get(metric_id) or _normalize_metric_entry({}, fallback_id=metric_id))
+        label = str(row.get("label") or row.get("name") or current.get("label") or metric_id).strip() or metric_id
+        decimals = row.get("decimals") if isinstance(row.get("decimals"), int) else current.get("decimals")
+        meta_map[metric_id] = {
+            **current,
+            "metric_id": metric_id,
+            "label": label,
+            "direction": normalize_metric_direction(row.get("direction") or current.get("direction"), metric_id=metric_id),
+            "unit": str(row.get("unit") or current.get("unit") or "").strip() or None,
+            "decimals": decimals,
+            "chart_group": str(row.get("chart_group") or current.get("chart_group") or "default").strip() or "default",
+        }
+
+    for metric_id in extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary).keys():
+        meta_map.setdefault(metric_id, _normalize_metric_entry({}, fallback_id=metric_id))
+    return dict(meta_map)
+
+
+def extract_metric_comparison_map(
+    baseline_comparisons: object,
+) -> dict[str, dict[str, Any]]:
+    comparisons = baseline_comparisons if isinstance(baseline_comparisons, dict) else {}
+    return {
+        str(item.get("metric_id") or "").strip(): item
+        for item in comparisons.get("items", [])
+        if isinstance(item, dict) and item.get("metric_id")
+    }
+
+
+def extract_metric_delta_map(
+    *,
+    metric_rows: object = None,
+    baseline_comparisons: object = None,
+) -> dict[str, float]:
+    delta_map: OrderedDict[str, float] = OrderedDict()
+    for metric_id, item in extract_metric_comparison_map(baseline_comparisons).items():
+        delta_value = to_number(item.get("delta"))
+        if delta_value is not None:
+            delta_map[metric_id] = delta_value
+    for row in normalize_metric_rows(metric_rows):
+        if not isinstance(row, dict):
+            continue
+        metric_id = str(row.get("metric_id") or "").strip()
+        if not metric_id or metric_id in delta_map:
+            continue
+        delta_value = to_number(row.get("delta"))
+        if delta_value is not None:
+            delta_map[metric_id] = delta_value
+    return dict(delta_map)
+
+
+def resolve_primary_metric_id(
+    *,
+    metric_contract: object = None,
+__DS_BASH_STATUS__ status=completed bash_id=bash-385a207a ts=2026-04-06T18:12:34+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

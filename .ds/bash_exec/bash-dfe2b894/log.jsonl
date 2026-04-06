@@ -1,0 +1,57 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-dfe2b894 ts=2026-04-06T18:07:59+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:07:59+00:00"}
+{"seq": 2, "stream": "stdout", "line": "# Verification", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 3, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 4, "stream": "stdout", "line": "## Baseline", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 5, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 6, "stream": "stdout", "line": "- baseline id: `hbn-local-poc-20260406`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 7, "stream": "stdout", "line": "- variant id: `sw_bn_like_single`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 8, "stream": "stdout", "line": "- route: `import + remote smoke verification`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 9, "stream": "stdout", "line": "- verification date: `2026-04-06`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 10, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 11, "stream": "stdout", "line": "## Evidence Used", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 12, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 13, "stream": "stdout", "line": "- imported metric contract:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 14, "stream": "stdout", "line": "  - `baselines/imported/hbn-local-poc-20260406/json/metric_contract.json`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 15, "stream": "stdout", "line": "- imported baseline snapshots:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 16, "stream": "stdout", "line": "  - `source_snapshot/smoke_result.json`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 17, "stream": "stdout", "line": "  - `source_snapshot/run_status.json`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 18, "stream": "stdout", "line": "  - `source_snapshot/baseline_vs_closed_loop_comparison.csv`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 19, "stream": "stdout", "line": "- new remote smoke outputs:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 20, "stream": "stdout", "line": "  - `../../local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 21, "stream": "stdout", "line": "  - `../../local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_monolayer_minimized.data`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 22, "stream": "stdout", "line": "  - `../../local/hbn-local-poc-20260406-remote-smoke/outputs/remote_smoke.stdout.log`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 23, "stream": "stdout", "line": "  - `../../local/hbn-local-poc-20260406-remote-smoke/outputs/remote_run_meta.txt`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 24, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 25, "stream": "stdout", "line": "## Verification Result", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 26, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 27, "stream": "stdout", "line": "- status: `passed_with_scope_note`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 28, "stream": "stdout", "line": "- remote host: `nanolab2023`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 29, "stream": "stdout", "line": "- remote command shape:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 30, "stream": "stdout", "line": "__DS_BASH_CR__  - `module load mpi/openmpi-x86_64`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 31, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 32, "stream": "stdout", "line": "  - `OMP_NUM_THREADS=2 mpirun -np 64 lmp_openmpi -in minimize.in -pk omp 2 -sf omp`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 33, "stream": "stdout", "line": "- key observations:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 34, "stream": "stdout", "line": "  - direct remote LAMMPS smoke exited with code `0`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 35, "stream": "stdout", "line": "  - `hbn_extep_minimize.log` and `hbn_monolayer_minimized.data` were produced and mirrored back into the quest", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 36, "stream": "stdout", "line": "  - the minimization ran `248` iterations and reduced the total energy from `-23612.7282316647` to `-23656.1461290783`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 37, "stream": "stdout", "line": "  - the staged input and minimized output both report `3598 atoms` and `2 atom types`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 38, "stream": "stdout", "line": "  - no `read_data`, `pair_coeff`, or minimization failure appeared in the mirrored logs", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 39, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 40, "stream": "stdout", "line": "## Trust Judgment", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 41, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 42, "stream": "stdout", "line": "This imported baseline candidate is now trustworthy enough to open the baseline gate for downstream idea selection and comparison work.", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 43, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 44, "stream": "stdout", "line": "The acceptance scope is explicit:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 45, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 46, "stream": "stdout", "line": "- the canonical comparison surface still comes from the imported snapshot and metric contract", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 47, "stream": "stdout", "line": "- the new remote smoke validates the direct h-BN ExTeP minimization command path on the user-provided MPI server", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 48, "stream": "stdout", "line": "- this verification does not fully reproduce the higher-level Python workflow or tensile post-processing path, so those layers remain reuse-with-audit evidence rather than freshly rerun evidence", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 49, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 50, "stream": "stdout", "line": "That scope is acceptable for the current baseline gate because the main unresolved trust gap was the direct LAMMPS command path, and that gap is now closed with durable evidence.", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 51, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 52, "stream": "stdout", "line": "## Next Anchor", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 53, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 54, "stream": "stdout", "line": "- recommended next stage: `idea`", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 55, "stream": "stdout", "line": "- next task:", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 56, "stream": "stdout", "line": "  - start the literature-grounded route-selection pass on top of this accepted imported baseline", "timestamp": "2026-04-06T18:08:00+00:00"}
+{"seq": 57, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-dfe2b894 ts=2026-04-06T18:08:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:08:00+00:00"}

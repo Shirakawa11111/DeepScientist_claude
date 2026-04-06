@@ -1,0 +1,215 @@
+model = "gpt-5.4"
+model_reasoning_effort = "xhigh"
+model_context_window = 1050000
+model_auto_compact_token_limit = 1000000
+personality = "pragmatic"
+
+[projects."/Users/bojingkai/Desktop/基于深度学习的STEM降噪"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/单晶铜拉伸模拟"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/report"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/多尺度模拟多目标优化论文/manuscript"]
+trust_level = "untrusted"
+
+[projects."/Users/bojingkai/Desktop/照片"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/3D重建算法论文"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/Oxford"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/20250612-2"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai"]
+trust_level = "untrusted"
+
+[projects."/Users/bojingkai/Desktop/多尺度模拟多目标优化论文"]
+trust_level = "trusted"
+
+[projects."/Users/bojingkai/Desktop/claw_bot"]
+trust_level = "trusted"
+
+[notice]
+"hide_gpt-5.1-codex-max_migration_prompt" = true
+hide_rate_limit_model_nudge = true
+
+[notice.model_migrations]
+"gpt-5.1-codex-max" = "gpt-5.2-codex"
+
+[features]
+multi_agent = true
+
+# BEGIN DEEPSCIENTIST BUILTINS
+[mcp_servers.memory]
+transport = "stdio"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+args = ["-m", "deepscientist.mcp.server", "--namespace", "memory"]
+tool_timeout_sec = 180000
+
+[mcp_servers.memory.env]
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_QUEST_ID = "002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_RUN_ID = "run-0f1abab4"
+DS_WORKER_ID = "run-0f1abab4"
+DS_ACTIVE_ANCHOR = "baseline"
+DS_CONVERSATION_ID = "quest:002"
+DS_AGENT_ROLE = "pi"
+DS_TEAM_MODE = "single"
+
+[mcp_servers.memory.tools.write]
+approval_mode = "approve"
+
+[mcp_servers.memory.tools.read]
+approval_mode = "approve"
+
+[mcp_servers.memory.tools.search]
+approval_mode = "approve"
+
+[mcp_servers.memory.tools.list_recent]
+approval_mode = "approve"
+
+[mcp_servers.memory.tools.promote_to_global]
+approval_mode = "approve"
+
+[mcp_servers.artifact]
+transport = "stdio"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+args = ["-m", "deepscientist.mcp.server", "--namespace", "artifact"]
+tool_timeout_sec = 180000
+
+[mcp_servers.artifact.env]
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_QUEST_ID = "002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_RUN_ID = "run-0f1abab4"
+DS_WORKER_ID = "run-0f1abab4"
+DS_ACTIVE_ANCHOR = "baseline"
+DS_CONVERSATION_ID = "quest:002"
+DS_AGENT_ROLE = "pi"
+DS_TEAM_MODE = "single"
+
+[mcp_servers.artifact.tools.record]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.checkpoint]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.prepare_branch]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.activate_branch]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.submit_idea]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.list_research_branches]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.resolve_runtime_refs]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_paper_contract_health]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_quest_state]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_global_status]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_method_scoreboard]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_optimization_frontier]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.read_quest_documents]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_conversation_context]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.get_analysis_campaign]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.record_main_experiment]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.create_analysis_campaign]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.submit_paper_outline]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.list_paper_outlines]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.submit_paper_bundle]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.record_analysis_slice]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.publish_baseline]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.attach_baseline]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.confirm_baseline]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.waive_baseline]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.arxiv]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.refresh_summary]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.render_git_graph]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.interact]
+approval_mode = "approve"
+
+[mcp_servers.artifact.tools.complete_quest]
+approval_mode = "approve"
+
+[mcp_servers.bash_exec]
+transport = "stdio"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+args = ["-m", "deepscientist.mcp.server", "--namespace", "bash_exec"]
+tool_timeout_sec = 180000
+
+[mcp_servers.bash_exec.env]
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DS_QUEST_ID = "002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_RUN_ID = "run-0f1abab4"
+DS_WORKER_ID = "run-0f1abab4"
+DS_ACTIVE_ANCHOR = "baseline"
+DS_CONVERSATION_ID = "quest:002"
+DS_AGENT_ROLE = "pi"
+DS_TEAM_MODE = "single"
+
+[mcp_servers.bash_exec.tools.bash_exec]
+approval_mode = "approve"
+# END DEEPSCIENTIST BUILTINS

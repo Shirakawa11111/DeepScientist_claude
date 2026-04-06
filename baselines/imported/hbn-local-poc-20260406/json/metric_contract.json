@@ -1,124 +1,398 @@
 {
+  "schema_version": 1,
+  "kind": "baseline_metric_contract",
   "baseline_id": "hbn-local-poc-20260406",
-  "status": "candidate",
   "variant_id": "sw_bn_like_single",
-  "source_commit": "749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6",
-  "source_kind": "external_local_worktree",
-  "source_snapshot_dir": "baselines/imported/hbn-local-poc-20260406/source_snapshot",
-  "comparison_surface": {
-    "case_name": "sw_like_single",
-    "geometry_source": "true_hbn_supercell_builder",
-    "cell_numbers": [
-      30,
-      30
-    ],
-    "defect_family": "SW_BN_like",
-    "event_actual_total": 1,
-    "xpfc_enabled_closed_loop": true
-  },
-  "required_metric_ids": [
-    "youngs_modulus_gpa",
-    "fracture_strength_gpa",
-    "toughness_gj_m3",
-    "formation_energy_proxy_ev",
-    "formation_energy_per_event_ev",
-    "event_actual_total",
-    "input_atoms",
-    "input_b",
-    "input_n",
-    "minimized_atoms",
-    "minimized_b",
-    "minimized_n",
-    "workflow_state",
-    "is_valid",
-    "validity_status"
-  ],
-  "metrics_summary": {
-    "youngs_modulus_gpa": {
-      "baseline_value": 728.8887494071296,
-      "closed_loop_value": 706.0754364727956,
-      "source": "baseline_vs_closed_loop_comparison.csv"
+  "source_mode": "imported",
+  "baseline_root_rel_path": "baselines/imported/hbn-local-poc-20260406",
+  "written_at": "2026-04-06T18:15:56+00:00",
+  "metric_contract": {
+    "comparison_surface": {
+      "case_name": "sw_like_single",
+      "geometry_source": "true_hbn_supercell_builder",
+      "cell_numbers": [
+        30,
+        30
+      ],
+      "defect_family": "SW_BN_like",
+      "event_actual_total": 1,
+      "xpfc_enabled_closed_loop": true
     },
-    "fracture_strength_gpa": {
-      "baseline_value": 16.276708,
-      "closed_loop_value": 14.696723,
-      "source": "baseline_vs_closed_loop_comparison.csv"
+    "verification_state": {
+      "existing_external_outputs_audited": true,
+      "fresh_smoke_rerun_completed": false,
+      "fresh_smoke_rerun_status": "superseded_by_direct_remote_lammps_smoke",
+      "direct_remote_lammps_smoke_completed": true,
+      "direct_remote_lammps_smoke_status": "passed",
+      "notes": [
+        "Two fresh smoke launches initially looked stalled because import-heavy startup emitted no early logs.",
+        "The fresh Python smoke route was superseded by a narrower direct remote LAMMPS smoke on the user-provided MPI server.",
+        "The direct remote smoke passed on nanolab2023 with 64 MPI ranks x 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header."
+      ]
     },
-    "toughness_gj_m3": {
-      "baseline_value": 0.165273999945,
-      "closed_loop_value": 0.162833812535,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "formation_energy_proxy_ev": {
-      "baseline_value": 8.09387403619985,
-      "closed_loop_value": 745.6474033073973,
-      "source": "baseline_vs_closed_loop_comparison.csv",
-      "note": "Closed-loop proxy is much larger and remains audit-only until the rerun completes."
-    },
-    "formation_energy_per_event_ev": {
-      "baseline_value": 8.09387403619985,
-      "closed_loop_value": 745.6474033073973,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "event_actual_total": {
-      "baseline_value": 1,
-      "closed_loop_value": 1,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "input_atoms": {
-      "baseline_value": 3598,
-      "closed_loop_value": 3598,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "input_b": {
-      "baseline_value": 1799,
-      "closed_loop_value": 1799,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "input_n": {
-      "baseline_value": 1799,
-      "closed_loop_value": 1799,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "minimized_atoms": {
-      "baseline_value": 3598,
-      "closed_loop_value": 3498,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "minimized_b": {
-      "baseline_value": 1799,
-      "closed_loop_value": 1732,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "minimized_n": {
-      "baseline_value": 1799,
-      "closed_loop_value": 1766,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "workflow_state": {
-      "baseline_value": "backend_completed",
-      "closed_loop_value": "backend_completed",
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "is_valid": {
-      "baseline_value": true,
-      "closed_loop_value": true,
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    },
-    "validity_status": {
-      "baseline_value": "SMOKE_BASELINE",
-      "closed_loop_value": "VALID",
-      "source": "baseline_vs_closed_loop_comparison.csv"
-    }
-  },
-  "verification_state": {
-    "existing_external_outputs_audited": true,
-    "fresh_smoke_rerun_completed": false,
-    "fresh_smoke_rerun_status": "slow_start_under_monitoring",
-    "notes": [
-      "Two fresh smoke launches initially looked stalled because import-heavy startup emitted no early logs.",
-      "A subsequent import-time run proved continued progress through pandas, matplotlib, PIL, and scipy imports.",
-      "Do not confirm the baseline gate until the fresh smoke rerun finishes or the rerun is downgraded with a written reason."
+    "contract_id": "hbn-local-poc-20260406",
+    "primary_metric_id": "youngs_modulus_gpa",
+    "metrics": [
+      {
+        "metric_id": "youngs_modulus_gpa",
+        "label": "youngs_modulus_gpa",
+        "direction": "maximize",
+        "description": "Young's modulus from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "fracture_strength_gpa",
+        "label": "fracture_strength_gpa",
+        "direction": "maximize",
+        "description": "Fracture strength from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "toughness_gj_m3",
+        "label": "toughness_gj_m3",
+        "direction": "maximize",
+        "description": "Toughness from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "formation_energy_proxy_ev",
+        "label": "formation_energy_proxy_ev",
+        "direction": "minimize",
+        "description": "Baseline-side formation-energy proxy from the imported comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "formation_energy_per_event_ev",
+        "label": "formation_energy_per_event_ev",
+        "direction": "minimize",
+        "description": "Baseline-side per-event formation energy from the imported comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "event_actual_total",
+        "label": "event_actual_total",
+        "direction": "maximize",
+        "description": "Defect-event count in the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_atoms",
+        "label": "input_atoms",
+        "direction": "maximize",
+        "description": "Input atom count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_b",
+        "label": "input_b",
+        "direction": "maximize",
+        "description": "Input boron count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_n",
+        "label": "input_n",
+        "direction": "maximize",
+        "description": "Input nitrogen count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_atoms",
+        "label": "minimized_atoms",
+        "direction": "maximize",
+        "description": "Minimized atom count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_b",
+        "label": "minimized_b",
+        "direction": "maximize",
+        "description": "Minimized boron count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_n",
+        "label": "minimized_n",
+        "direction": "maximize",
+        "description": "Minimized nitrogen count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "is_valid",
+        "label": "is_valid",
+        "direction": "maximize",
+        "description": "Validity flag for the accepted baseline case represented as 1 for valid.",
+        "derivation": "Derived from the imported baseline comparison snapshot boolean baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      }
     ]
-  }
+  },
+  "primary_metric": {
+    "metric_id": "youngs_modulus_gpa",
+    "value": 728.8887494071296,
+    "direction": "maximize"
+  },
+  "metrics_summary": {
+    "youngs_modulus_gpa": 728.8887494071296,
+    "fracture_strength_gpa": 16.276708,
+    "toughness_gj_m3": 0.165273999945,
+    "formation_energy_proxy_ev": 8.09387403619985,
+    "formation_energy_per_event_ev": 8.09387403619985,
+    "event_actual_total": 1.0,
+    "input_atoms": 3598.0,
+    "input_b": 1799.0,
+    "input_n": 1799.0,
+    "minimized_atoms": 3598.0,
+    "minimized_b": 1799.0,
+    "minimized_n": 1799.0,
+    "is_valid": 1.0
+  },
+  "metric_details": [
+    {
+      "metric_id": "youngs_modulus_gpa",
+      "label": "youngs_modulus_gpa",
+      "direction": "maximize",
+      "description": "Young's modulus from the imported baseline comparison snapshot.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 728.8887494071296
+    },
+    {
+      "metric_id": "fracture_strength_gpa",
+      "label": "fracture_strength_gpa",
+      "direction": "maximize",
+      "description": "Fracture strength from the imported baseline comparison snapshot.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 16.276708
+    },
+    {
+      "metric_id": "toughness_gj_m3",
+      "label": "toughness_gj_m3",
+      "direction": "maximize",
+      "description": "Toughness from the imported baseline comparison snapshot.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 0.165273999945
+    },
+    {
+      "metric_id": "formation_energy_proxy_ev",
+      "label": "formation_energy_proxy_ev",
+      "direction": "minimize",
+      "description": "Baseline-side formation-energy proxy from the imported comparison snapshot.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 8.09387403619985
+    },
+    {
+      "metric_id": "formation_energy_per_event_ev",
+      "label": "formation_energy_per_event_ev",
+      "direction": "minimize",
+      "description": "Baseline-side per-event formation energy from the imported comparison snapshot.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 8.09387403619985
+    },
+    {
+      "metric_id": "event_actual_total",
+      "label": "event_actual_total",
+      "direction": "maximize",
+      "description": "Defect-event count in the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1.0
+    },
+    {
+      "metric_id": "input_atoms",
+      "label": "input_atoms",
+      "direction": "maximize",
+      "description": "Input atom count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 3598.0
+    },
+    {
+      "metric_id": "input_b",
+      "label": "input_b",
+      "direction": "maximize",
+      "description": "Input boron count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1799.0
+    },
+    {
+      "metric_id": "input_n",
+      "label": "input_n",
+      "direction": "maximize",
+      "description": "Input nitrogen count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1799.0
+    },
+    {
+      "metric_id": "minimized_atoms",
+      "label": "minimized_atoms",
+      "direction": "maximize",
+      "description": "Minimized atom count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 3598.0
+    },
+    {
+      "metric_id": "minimized_b",
+      "label": "minimized_b",
+      "direction": "maximize",
+      "description": "Minimized boron count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1799.0
+    },
+    {
+      "metric_id": "minimized_n",
+      "label": "minimized_n",
+      "direction": "maximize",
+      "description": "Minimized nitrogen count for the accepted baseline case.",
+      "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1799.0
+    },
+    {
+      "metric_id": "is_valid",
+      "label": "is_valid",
+      "direction": "maximize",
+      "description": "Validity flag for the accepted baseline case represented as 1 for valid.",
+      "derivation": "Derived from the imported baseline comparison snapshot boolean baseline_value.",
+      "source_ref": "baseline_vs_closed_loop_comparison.csv",
+      "required": true,
+      "unit": null,
+      "decimals": null,
+      "chart_group": "default",
+      "origin_path": null,
+      "value": 1.0
+    }
+  ]
 }

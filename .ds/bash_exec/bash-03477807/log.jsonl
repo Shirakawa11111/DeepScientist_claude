@@ -1,0 +1,6 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-03477807 ts=2026-04-06T18:00:59+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:00:59+00:00"}
+{"seq": 2, "stream": "stdout", "line": "nanolab2023", "timestamp": "2026-04-06T18:01:01+00:00"}
+{"seq": 3, "stream": "stdout", "line": "128", "timestamp": "2026-04-06T18:01:01+00:00"}
+{"seq": 4, "stream": "stdout", "line": "/home/rc", "timestamp": "2026-04-06T18:01:01+00:00"}
+{"seq": 5, "stream": "stdout", "line": "/usr/lib64/openmpi/bin/lmp_openmpi", "timestamp": "2026-04-06T18:01:01+00:00"}
+{"seq": 6, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-03477807 ts=2026-04-06T18:01:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:01:01+00:00"}

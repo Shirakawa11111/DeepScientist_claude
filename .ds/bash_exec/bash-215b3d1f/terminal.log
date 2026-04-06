@@ -1,0 +1,747 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-215b3d1f ts=2026-04-06T18:10:54+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+36:  "metrics_summary": {
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/config/baselines/index.jsonl
+1:{"registry_kind": "baseline", "schema_version": 1, "entry_id": "tds_forward_month1_scaffold", "baseline_id": "tds_forward_month1_scaffold", "status": "quest_confirmed", "created_at": "2026-04-05T20:06:21+00:00", "updated_at": "2026-04-05T20:06:23+00:00", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold", "summary": "Confirm the month-one scaffold baseline on the init_only Section 4.4 comparator variant and open the baseline gate with explicit caveats.", "baseline_kind": "local", "primary_metric": {"metric_id": "section_4_4_shared_surface_shape_nrmse", "value": 0.4629936855654831, "direction": "maximize"}, "metrics_summary": {"no_trap_analytical_normalized_curve_error": 0.0010646, "mf_to_oriani_high_frequency_curve_error_nu_1e8": 0.0, "mf_to_oriani_high_frequency_curve_error_nu_1e10": 0.0, "fig9_blue_curve_nrmse": 0.31331467385292183, "drexler_fig6d_blue_curve_nrmse": 0.3687228670457453, "section_4_4_shared_surface_shape_nrmse": 0.4629936855654831, "section_4_4_shared_surface_peak_gap_C": -378.623188405797, "section_4_4_shared_surface_area_ratio": 0.7553830145801548}, "baseline_variants": [{"variant_id": "oriani_multi_trap_section_4_4_init_only", "label": "oriani_multi_trap_section_4_4_init_only", "metrics_summary": {"no_trap_analytical_normalized_curve_error": 0.0010646, "mf_to_oriani_high_frequency_curve_error_nu_1e8": 0.0, "mf_to_oriani_high_frequency_curve_error_nu_1e10": 0.0, "fig9_blue_curve_nrmse": 0.31331467385292183, "drexler_fig6d_blue_curve_nrmse": 0.3687228670457453, "section_4_4_shared_surface_shape_nrmse": 0.4629936855654831, "section_4_4_shared_surface_peak_gap_C": -378.623188405797, "section_4_4_shared_surface_area_ratio": 0.7553830145801548}}], "default_variant_id": "oriani_multi_trap_section_4_4_init_only", "metric_contract": {"accepted_variant_id": "oriani_multi_trap_section_4_4_init_only", "canonical_package_contract_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold/json/metric_contract.json", "secondary_source_faithful_baseline": "tds_simulator_matlab_v1_04_nodes_fix", "caveats": ["Stricter literature-fit tightening remains follow-up work rather than a gate blocker.", "Source-linked Fig. 7 preset recovery remains unresolved and is carried forward as an explicit caveat.", "Later beta*NL and CLo seam audits remain repair evidence, not the accepted baseline variant."], "contract_id": "month_one_five_case_forward_tds_baseline", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "metrics": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "No-trap analytical normalized curve error", "direction": "minimize", "description": "Normalized curve error between the scaffold no-trap simulation and the analytical no-trap solution on the solver grid.", "derivation": "Computed by baseline/scripts/run_smoke.py via normalized_curve_error on the trap-free benchmark case.", "source_ref": "Quest-local month-one structural benchmark contract for the analytical no-trap case.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF to Oriani high-frequency curve error at nu=1e8 Hz", "direction": "minimize", "description": "Normalized curve error between the McNabb-Foster replay and the Oriani reference at the first accepted quasi-equilibrium high-frequency point.", "derivation": "Computed by baseline/scripts/run_smoke.py from the documented jump-frequency sweep in the month-one smoke suite.", "source_ref": "Quest-local month-one convergence benchmark for McNabb-Foster to Oriani collapse.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF to Oriani high-frequency curve error at nu=1e10 Hz", "direction": "minimize", "description": "Normalized curve error between the McNabb-Foster replay and the Oriani reference at the highest checked quasi-equilibrium frequency.", "derivation": "Computed by baseline/scripts/run_smoke.py from the documented jump-frequency sweep in the month-one smoke suite.", "source_ref": "Quest-local month-one convergence benchmark for McNabb-Foster to Oriani collapse.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig. 9 blue-curve NRMSE", "direction": "maximize", "description": "Plot-fraction NRMSE between the confirmed init_only local replay and the blue TDS Simulator curve in Fig. 9.", "derivation": "Computed by baseline/scripts/compare_fig9_oriani_multi_trap.py on the registered init_only Section 4.4 benchmark case.", "source_ref": "TDS Simulator paper Section 4.4 Fig. 9 blue curve.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/tds_simulator_validation/digitized/fig9_oriani_multi_trap/fig9_oriani_multi_trap_init_only_compare.json", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig. 6d blue-curve NRMSE", "direction": "maximize", "description": "Normalized-flux NRMSE between the confirmed init_only local replay and the blue whole-spectrum curve extracted from Drexler Fig. 6d.", "derivation": "Computed by baseline/scripts/compare_fig6d_oriani_multi_trap.py on the registered init_only Section 4.4 benchmark case with the OCR-calibrated 0-600 C axis.", "source_ref": "Drexler et al. 2021 Fig. 6d blue whole-spectrum curve, cited by TDS Simulator Section 4.4.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/drexler_kissinger_2021/digitized/drexler_fig6d_multi_trap/fig6d_oriani_multi_trap_init_only_compare.json", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4.4 same-surface shape NRMSE", "direction": "maximize", "description": "Normalized curve error between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve on the same temperature surface.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the init_only local replay and the corrected official MATLAB Section 4.4 export.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4.4 same-surface peak gap C", "direction": "maximize", "description": "Difference in dominant peak temperature between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the same local-versus-official temperature grid used for the shape comparison.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4.4 same-surface area ratio", "direction": "maximize", "description": "Ratio of normalized curve area between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the integrated normalized local and official curves.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default"}]}, "metric_details": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "No-trap analytical normalized curve error", "direction": "minimize", "description": "Normalized curve error between the scaffold no-trap simulation and the analytical no-trap solution on the solver grid.", "derivation": "Computed by baseline/scripts/run_smoke.py via normalized_curve_error on the trap-free benchmark case.", "source_ref": "Quest-local month-one structural benchmark contract for the analytical no-trap case.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.0010646}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF to Oriani high-frequency curve error at nu=1e8 Hz", "direction": "minimize", "description": "Normalized curve error between the McNabb-Foster replay and the Oriani reference at the first accepted quasi-equilibrium high-frequency point.", "derivation": "Computed by baseline/scripts/run_smoke.py from the documented jump-frequency sweep in the month-one smoke suite.", "source_ref": "Quest-local month-one convergence benchmark for McNabb-Foster to Oriani collapse.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.0}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF to Oriani high-frequency curve error at nu=1e10 Hz", "direction": "minimize", "description": "Normalized curve error between the McNabb-Foster replay and the Oriani reference at the highest checked quasi-equilibrium frequency.", "derivation": "Computed by baseline/scripts/run_smoke.py from the documented jump-frequency sweep in the month-one smoke suite.", "source_ref": "Quest-local month-one convergence benchmark for McNabb-Foster to Oriani collapse.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/run_smoke.py", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.0}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig. 9 blue-curve NRMSE", "direction": "maximize", "description": "Plot-fraction NRMSE between the confirmed init_only local replay and the blue TDS Simulator curve in Fig. 9.", "derivation": "Computed by baseline/scripts/compare_fig9_oriani_multi_trap.py on the registered init_only Section 4.4 benchmark case.", "source_ref": "TDS Simulator paper Section 4.4 Fig. 9 blue curve.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/tds_simulator_validation/digitized/fig9_oriani_multi_trap/fig9_oriani_multi_trap_init_only_compare.json", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.31331467385292183}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig. 6d blue-curve NRMSE", "direction": "maximize", "description": "Normalized-flux NRMSE between the confirmed init_only local replay and the blue whole-spectrum curve extracted from Drexler Fig. 6d.", "derivation": "Computed by baseline/scripts/compare_fig6d_oriani_multi_trap.py on the registered init_only Section 4.4 benchmark case with the OCR-calibrated 0-600 C axis.", "source_ref": "Drexler et al. 2021 Fig. 6d blue whole-spectrum curve, cited by TDS Simulator Section 4.4.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/drexler_kissinger_2021/digitized/drexler_fig6d_multi_trap/fig6d_oriani_multi_trap_init_only_compare.json", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.3687228670457453}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4.4 same-surface shape NRMSE", "direction": "maximize", "description": "Normalized curve error between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve on the same temperature surface.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the init_only local replay and the corrected official MATLAB Section 4.4 export.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.4629936855654831}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4.4 same-surface peak gap C", "direction": "maximize", "description": "Difference in dominant peak temperature between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the same local-versus-official temperature grid used for the shape comparison.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": -378.623188405797}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4.4 same-surface area ratio", "direction": "maximize", "description": "Ratio of normalized curve area between the confirmed init_only local replay and the corrected official MATLAB Section 4.4 curve.", "derivation": "Computed by baseline/scripts/audit_local_vs_official_section_4_4.py from the integrated normalized local and official curves.", "source_ref": "Quest-local corrected official MATLAB Section 4.4 export versus the local init_only replay.", "origin_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/artifacts/reports/report-fc26c73b.json", "unit": null, "decimals": null, "chart_group": "default", "required": true, "value": 0.7553830145801548}], "source_mode": "local", "source_quest_id": "001", "source_baseline_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold", "confirmed_at": "2026-04-05T20:06:23+00:00", "selected_variant_id": "oriani_multi_trap_section_4_4_init_only", "materializable": true, "availability": "ready"}
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/config/baselines/entries/tds_forward_month1_scaffold.yaml
+12:primary_metric:
+16:metrics_summary:
+28:  metrics_summary:
+49:  primary_metric_id: section_4_4_shared_surface_shape_nrmse
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/logs/connectors/local/outbox.jsonl
+44:{"sent_at": "2026-04-04T19:03:31+00:00", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "quest_id": "001", "conversation_id": "local:default", "kind": "assistant", "message": "这轮我继续留在 `baseline`，但把一个真实阻塞先拆掉了。现在求解器已经支持 `rest-time` 的预热 hold 段，相关改动在 [schema.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/src/tds_forward/schema.py), [benchmarks.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/src/tds_forward/benchmarks.py) 和 [test_smoke.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/tests/test_smoke.py)。验证是正向的：单测 `8` 项通过，现有 smoke 也通过；同一个 Oriani 单陷阱 scaffold 上，加 `1800 s` hold 后，峰值通量从 `9.963e18` 降到 `9.784e18 mol m^-2 s^-1`。这部分已经写回 [verification.md](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/verification.md) 和 [metric_contract.json](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/json/metric_contract.json)。\n\n我还把本地 `TDS Simulator` 的 Fig. 7/8/9 导成了可复用资产：脚本在 [extract_tds_simulator_validation_assets.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/extract_tds_simulator_validation_assets.py)，导出清单在 [manifest.json](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/tds_simulator_validation/manifest.json)。现在每张图都有 PNG、SVG、plot 区域 drawing JSON 和元数据，后面可以直接做 source-curve digitization，不用再从整篇 PDF 重新定位。`baseline gate` 仍然保持 `pending`；下一步已经 durably 定成：基于这些新资产恢复 Fig. 7/8/9 曲线，并把 Oriani 单陷阱 benchmark 重参数化到 Fig. 7 的 source surface，再考虑 `confirm_baseline(...)`。", "response_phase": "final", "importance": "normal", "attachments": [{"kind": "runner_result", "run_id": "run-55c8bfe3", "skill_id": "baseline", "runner": "codex", "model": "gpt-5.4", "exit_code": 0, "history_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/codex_history/run-55c8bfe3", "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/runs/run-55c8bfe3"}]}
+477:{"sent_at": "2026-04-05T21:10:41+00:00", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "quest_id": "001", "conversation_id": "local:default", "kind": "milestone", "message": "Main experiment `inverse-one-trap-knn-smoke-v1` finished on branch `run/inverse-one-trap-knn-smoke-v1`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Mixed\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nKeep this run as the first executable inverse pilot on the current line. Do not reset the idea or discard the pilot. The next route should refine the ambiguity definition while preserving the same bounded one-trap forward contract, then rerun the inverse pilot before widening to two-trap cases.\n\nFiles:\n- Run log: `.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RUN.md`\n- Result: `.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RESULT.json`", "response_phase": "ack", "importance": "info", "artifact_id": "milestone-4af736ed", "interaction_id": "milestone-4af736ed", "expects_reply": false, "reply_mode": "threaded", "options": [], "surface_actions": [], "connector_hints": {}, "allow_free_text": true, "reply_schema": {}, "reply_to_interaction_id": null, "attachments": [{"kind": "main_experiment_recorded", "run_id": "inverse-one-trap-knn-smoke-v1", "branch": "run/inverse-one-trap-knn-smoke-v1", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RESULT.json", "verdict": "mixed", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.11499, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.081107, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.031125, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.232739, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": -0.444593, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": -0.07175, "point_count": 1, "direction": "minimize", "style": "branded"}]}]}
+487:{"sent_at": "2026-04-05T22:55:47+00:00", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "quest_id": "001", "conversation_id": "local:default", "kind": "milestone", "message": "Main experiment `ambiguity-one-trap-local-calibration-v1` finished on branch `run/ambiguity-one-trap-local-calibration-v1`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Mixed\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nKeep this line and this rerun as durable positive evidence that the ambiguity problem is calibratable on the same bounded one-trap contract. Do not claim the ambiguity issue is fully solved yet: the sign is fixed, but the gap is still too small to treat the uncertainty signal as strong. The next route should explicitly judge whether one more local-strengthening pass is worth it or whether the line is already strong enough to widen to a harder setting with the caveat recorded.\n\nFiles:\n- Run log: `.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RUN.md`\n- Result: `.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RESULT.json`", "response_phase": "ack", "importance": "info", "artifact_id": "milestone-5da24603", "interaction_id": "milestone-5da24603", "expects_reply": false, "reply_mode": "threaded", "options": [], "surface_actions": [], "connector_hints": {}, "allow_free_text": true, "reply_schema": {}, "reply_to_interaction_id": null, "attachments": [{"kind": "main_experiment_recorded", "run_id": "ambiguity-one-trap-local-calibration-v1", "branch": "run/ambiguity-one-trap-local-calibration-v1", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RESULT.json", "verdict": "mixed", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.114531, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.080502, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.030541, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.23255, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.222017, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": 0.001482, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_spread_mean", "label": "Ambiguity Neighbor Spread Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-neighbor-spread-mean-timeline.png", "baseline_value": null, "latest_value": 0.17962, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_residual_mean", "label": "Ambiguity Neighbor Residual Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-neighbor-residual-mean-timeline.png", "baseline_value": null, "latest_value": 0.15241, "point_count": 1, "direction": "maximize", "style": "branded"}]}]}
+520:{"sent_at": "2026-04-06T05:15:15+00:00", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "quest_id": "001", "conversation_id": "local:default", "kind": "milestone", "message": "Main experiment `ambiguity-one-trap-regime-aware-sharpening-v2` finished on branch `run/ambiguity-one-trap-regime-aware-sharpening-v2`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Success\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nThis bounded main run is a real positive result for the selected idea: the regime-aware ambiguity head no longer behaves like a smoke-only fix and now survives the 48/12 main split without degrading inverse recovery. The claim is still bounded to the current one-trap synthetic contract, so the next honest step is not broad paper writing from memory alone but an explicit route choice about supplementary strengthening versus direct evidence packaging.\n\nFiles:\n- Run log: `.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RUN.md`\n- Result: `.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RESULT.json`", "response_phase": "ack", "importance": "info", "artifact_id": "milestone-3cacfe88", "interaction_id": "milestone-3cacfe88", "expects_reply": false, "reply_mode": "threaded", "options": [], "surface_actions": [], "connector_hints": {}, "allow_free_text": true, "reply_schema": {}, "reply_to_interaction_id": null, "attachments": [{"kind": "main_experiment_recorded", "run_id": "ambiguity-one-trap-regime-aware-sharpening-v2", "branch": "run/ambiguity-one-trap-regime-aware-sharpening-v2", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RESULT.json", "verdict": "success", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.114531, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.080502, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.030541, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.23255, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.294568, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": 0.04488, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_spread_error_corr", "label": "Ambiguity Neighbor Spread Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-neighbor-spread-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.083554, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_residual_error_corr", "label": "Ambiguity Neighbor Residual Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-neighbor-residual-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.331681, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_local_sparsity_error_corr", "label": "Ambiguity Local Sparsity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-local-sparsity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.041392, "point_count": 1, "direction": "minimize", "style": "branded"}]}]}
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/logs/connectors/telegram/outbox.jsonl
+39:{"sent_at": "2026-04-04T19:03:31+00:00", "conversation_id": "telegram:direct:5717971233", "reply_to_message_id": null, "kind": "assistant", "text": "这轮我继续留在 `baseline`，但把一个真实阻塞先拆掉了。现在求解器已经支持 `rest-time` 的预热 hold 段，相关改动在 [schema.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/src/tds_forward/schema.py), [benchmarks.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/src/tds_forward/benchmarks.py) 和 [test_smoke.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/tests/test_smoke.py)。验证是正向的：单测 `8` 项通过，现有 smoke 也通过；同一个 Oriani 单陷阱 scaffold 上，加 `1800 s` hold 后，峰值通量从 `9.963e18` 降到 `9.784e18 mol m^-2 s^-1`。这部分已经写回 [verification.md](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/verification.md) 和 [metric_contract.json](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/json/metric_contract.json)。\n\n我还把本地 `TDS Simulator` 的 Fig. 7/8/9 导成了可复用资产：脚本在 [extract_tds_simulator_validation_assets.py](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/scripts/extract_tds_simulator_validation_assets.py)，导出清单在 [manifest.json](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/tds_simulator_validation/manifest.json)。现在每张图都有 PNG、SVG、plot 区域 drawing JSON 和元数据，后面可以直接做 source-curve digitization，不用再从整篇 PDF 重新定位。`baseline gate` 仍然保持 `pending`；下一步已经 durably 定成：基于这些新资产恢复 Fig. 7/8/9 曲线，并把 Oriani 单陷阱 benchmark 重参数化到 Fig. 7 的 source surface，再考虑 `confirm_baseline(...)`。", "attachments": [{"kind": "runner_result", "run_id": "run-55c8bfe3", "skill_id": "baseline", "runner": "codex", "model": "gpt-5.4", "exit_code": 0, "history_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/codex_history/run-55c8bfe3", "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/runs/run-55c8bfe3"}], "surface_actions": [], "connector_hints": {}, "quest_id": "001", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "importance": "normal", "response_phase": "final", "delivery": {"ok": true, "status_code": 200, "response": "{\"ok\":true,\"result\":{\"message_id\":43,\"from\":{\"id\":8205241119,\"is_bot\":true,\"first_name\":\"Sciencedeeepresearch\",\"username\":\"Scibjk_bot\"},\"chat\":{\"id\":5717971233,\"first_name\":\"Mr BU\",\"username\":\"MOYUMOMOKAN\",\"type\":\"private\"},\"date\":1775329411,\"text\":\"\\u8fd9\\u8f6e\\u6211\\u7ee7\\u7eed\\u7559\\u5728 `baseline`\\uff0c\\u4f46\\u628a\\u4e00\\u4e2a\\u771f\\u5b9e\\u963b\\u585e\\u5148\\u62c6\\u6389\\u4e86\\u3002\\u73b0\\u5728\\u6c42\\u89e3\\u5668\\u5df2\\u7ecf\\u652f\\u6301 `rest-time` \\u7684\\u9884\\u70ed hold \\u6bb5\\uff0c\\u76f8\\u51", "transport": "telegram-http", "queued": false}}
+478:{"sent_at": "2026-04-05T21:10:41+00:00", "conversation_id": "telegram:direct:5717971233", "reply_to_message_id": null, "kind": "milestone", "text": "Main experiment `inverse-one-trap-knn-smoke-v1` finished on branch `run/inverse-one-trap-knn-smoke-v1`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Mixed\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nKeep this run as the first executable inverse pilot on the current line. Do not reset the idea or discard the pilot. The next route should refine the ambiguity definition while preserving the same bounded one-trap forward contract, then rerun the inverse pilot before widening to two-trap cases.\n\nFiles:\n- Run log: `.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RUN.md`\n- Result: `.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RESULT.json`", "attachments": [{"kind": "main_experiment_recorded", "run_id": "inverse-one-trap-knn-smoke-v1", "branch": "run/inverse-one-trap-knn-smoke-v1", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/RESULT.json", "verdict": "mixed", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.11499, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.081107, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.031125, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.232739, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": -0.444593, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/inverse-one-trap-knn-smoke-v1/experiments/main/inverse-one-trap-knn-smoke-v1/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": -0.07175, "point_count": 1, "direction": "minimize", "style": "branded"}]}], "surface_actions": [], "connector_hints": {}, "quest_id": "001", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "importance": "info", "response_phase": "ack", "delivery": {"ok": true, "status_code": 200, "response": "{\"ok\":true,\"result\":{\"message_id\":488,\"from\":{\"id\":8205241119,\"is_bot\":true,\"first_name\":\"Sciencedeeepresearch\",\"username\":\"Scibjk_bot\"},\"chat\":{\"id\":5717971233,\"first_name\":\"Mr BU\",\"username\":\"MOYUMOMOKAN\",\"type\":\"private\"},\"date\":1775423442,\"text\":\"Main experiment `inverse-one-trap-knn-smoke-v1` finished on branch `run/inverse-one-trap-knn-smoke-v1`.\\n\\nOutcome:\\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\\n- Verdict: Mixed\\n- Breakthrough level: none\\n- Rec", "transport": "telegram-http", "queued": false}}
+488:{"sent_at": "2026-04-05T22:55:47+00:00", "conversation_id": "telegram:direct:5717971233", "reply_to_message_id": null, "kind": "milestone", "text": "Main experiment `ambiguity-one-trap-local-calibration-v1` finished on branch `run/ambiguity-one-trap-local-calibration-v1`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Mixed\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nKeep this line and this rerun as durable positive evidence that the ambiguity problem is calibratable on the same bounded one-trap contract. Do not claim the ambiguity issue is fully solved yet: the sign is fixed, but the gap is still too small to treat the uncertainty signal as strong. The next route should explicitly judge whether one more local-strengthening pass is worth it or whether the line is already strong enough to widen to a harder setting with the caveat recorded.\n\nFiles:\n- Run log: `.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RUN.md`\n- Result: `.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RESULT.json`", "attachments": [{"kind": "main_experiment_recorded", "run_id": "ambiguity-one-trap-local-calibration-v1", "branch": "run/ambiguity-one-trap-local-calibration-v1", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/RESULT.json", "verdict": "mixed", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.114531, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.080502, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.030541, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.23255, "point_count": 2, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.222017, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": 0.001482, "point_count": 2, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_spread_mean", "label": "Ambiguity Neighbor Spread Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-neighbor-spread-mean-timeline.png", "baseline_value": null, "latest_value": 0.17962, "point_count": 1, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_residual_mean", "label": "Ambiguity Neighbor Residual Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-local-calibration-v1/experiments/main/ambiguity-one-trap-local-calibration-v1/connector-charts/ambiguity-neighbor-residual-mean-timeline.png", "baseline_value": null, "latest_value": 0.15241, "point_count": 1, "direction": "maximize", "style": "branded"}]}], "surface_actions": [], "connector_hints": {}, "quest_id": "001", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "importance": "info", "response_phase": "ack", "delivery": {"ok": true, "status_code": 200, "response": "{\"ok\":true,\"result\":{\"message_id\":498,\"from\":{\"id\":8205241119,\"is_bot\":true,\"first_name\":\"Sciencedeeepresearch\",\"username\":\"Scibjk_bot\"},\"chat\":{\"id\":5717971233,\"first_name\":\"Mr BU\",\"username\":\"MOYUMOMOKAN\",\"type\":\"private\"},\"date\":1775429748,\"text\":\"Main experiment `ambiguity-one-trap-local-calibration-v1` finished on branch `run/ambiguity-one-trap-local-calibration-v1`.\\n\\nOutcome:\\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\\n- Verdict: Mixed\\n- Breakthroug", "transport": "telegram-http", "queued": false}}
+521:{"sent_at": "2026-04-06T05:15:15+00:00", "conversation_id": "telegram:direct:5717971233", "reply_to_message_id": null, "kind": "milestone", "text": "Main experiment `ambiguity-one-trap-regime-aware-sharpening-v2` finished on branch `run/ambiguity-one-trap-regime-aware-sharpening-v2`.\n\nOutcome:\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\n- Verdict: Success\n- Breakthrough level: none\n- Recommended next route: Revise Idea\n\nConclusion:\nThis bounded main run is a real positive result for the selected idea: the regime-aware ambiguity head no longer behaves like a smoke-only fix and now survives the 48/12 main split without degrading inverse recovery. The claim is still bounded to the current one-trap synthetic contract, so the next honest step is not broad paper writing from memory alone but an explicit route choice about supplementary strengthening versus direct evidence packaging.\n\nFiles:\n- Run log: `.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RUN.md`\n- Result: `.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RESULT.json`", "attachments": [{"kind": "main_experiment_recorded", "run_id": "ambiguity-one-trap-regime-aware-sharpening-v2", "branch": "run/ambiguity-one-trap-regime-aware-sharpening-v2", "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2", "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RUN.md", "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/RESULT.json", "verdict": "success", "primary_metric_id": "section_4_4_shared_surface_shape_nrmse", "delta_vs_baseline": 0.0, "breakthrough": false, "breakthrough_level": "none", "need_research_paper": true, "recommended_next_route": "revise_idea", "evaluation_summary": null, "connector_metric_charts": [{"metric_id": "no_trap_analytical_normalized_curve_error", "label": "NO Trap Analytical Normalized Curve Error", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/no-trap-analytical-normalized-curve-error-timeline.png", "baseline_value": 0.0010646, "latest_value": 0.0010646, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e8", "label": "MF TO Oriani High Frequency Curve Error NU 1E8", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e8-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "mf_to_oriani_high_frequency_curve_error_nu_1e10", "label": "MF TO Oriani High Frequency Curve Error NU 1e10", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/mf-to-oriani-high-frequency-curve-error-nu-1e10-timeline.png", "baseline_value": 0.0, "latest_value": 0.0, "point_count": 4, "direction": "minimize", "style": "branded"}, {"metric_id": "fig9_blue_curve_nrmse", "label": "Fig9 Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/fig9-blue-curve-nrmse-timeline.png", "baseline_value": 0.31331467385292183, "latest_value": 0.31331467385292183, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "drexler_fig6d_blue_curve_nrmse", "label": "Drexler Fig6d Blue Curve Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/drexler-fig6d-blue-curve-nrmse-timeline.png", "baseline_value": 0.3687228670457453, "latest_value": 0.3687228670457453, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_shape_nrmse", "label": "Section 4 4 Shared Surface Shape Nrmse", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-shape-nrmse-timeline.png", "baseline_value": 0.4629936855654831, "latest_value": 0.4629936855654831, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_peak_gap_C", "label": "Section 4 4 Shared Surface Peak GAP C", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-peak-gap-c-timeline.png", "baseline_value": -378.623188405797, "latest_value": -378.623188405797, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "section_4_4_shared_surface_area_ratio", "label": "Section 4 4 Shared Surface Area Ratio", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/section-4-4-shared-surface-area-ratio-timeline.png", "baseline_value": 0.7553830145801548, "latest_value": 0.7553830145801548, "point_count": 4, "direction": "maximize", "style": "branded"}, {"metric_id": "forward_curve_rmse_mean", "label": "Forward Curve Rmse Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/forward-curve-rmse-mean-timeline.png", "baseline_value": null, "latest_value": 0.005981, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_normalized_mae_mean", "label": "Inverse Normalized MAE Mean", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-normalized-mae-mean-timeline.png", "baseline_value": null, "latest_value": 0.114531, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_density_norm_mae", "label": "Inverse Density Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-density-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.080502, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_binding_energy_norm_mae", "label": "Inverse Binding Energy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-binding-energy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.030541, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "inverse_initial_occupancy_norm_mae", "label": "Inverse Initial Occupancy Norm MAE", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/inverse-initial-occupancy-norm-mae-timeline.png", "baseline_value": null, "latest_value": 0.23255, "point_count": 3, "direction": "maximize", "style": "branded"}, {"metric_id": "ambiguity_error_corr", "label": "Ambiguity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.294568, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_error_gap", "label": "Ambiguity Error GAP", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-error-gap-timeline.png", "baseline_value": null, "latest_value": 0.04488, "point_count": 3, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_spread_error_corr", "label": "Ambiguity Neighbor Spread Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-neighbor-spread-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.083554, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_neighbor_residual_error_corr", "label": "Ambiguity Neighbor Residual Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-neighbor-residual-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.331681, "point_count": 1, "direction": "minimize", "style": "branded"}, {"metric_id": "ambiguity_local_sparsity_error_corr", "label": "Ambiguity Local Sparsity Error Corr", "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/.ds/worktrees/ambiguity-one-trap-regime-aware-sharpening-v2/experiments/main/ambiguity-one-trap-regime-aware-sharpening-v2/connector-charts/ambiguity-local-sparsity-error-corr-timeline.png", "baseline_value": null, "latest_value": 0.041392, "point_count": 1, "direction": "minimize", "style": "branded"}]}], "surface_actions": [], "connector_hints": {}, "quest_id": "001", "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001", "importance": "info", "response_phase": "ack", "delivery": {"ok": true, "status_code": 200, "response": "{\"ok\":true,\"result\":{\"message_id\":531,\"from\":{\"id\":8205241119,\"is_bot\":true,\"first_name\":\"Sciencedeeepresearch\",\"username\":\"Scibjk_bot\"},\"chat\":{\"id\":5717971233,\"first_name\":\"Mr BU\",\"username\":\"MOYUMOMOKAN\",\"type\":\"private\"},\"date\":1775452516,\"text\":\"Main experiment `ambiguity-one-trap-regime-aware-sharpening-v2` finished on branch `run/ambiguity-one-trap-regime-aware-sharpening-v2`.\\n\\nOutcome:\\n- Metric: section_4_4_shared_surface_shape_nrmse=0.463, baseline=0.463, delta=0\\n- Verdict: Success\\", "transport": "telegram-http", "queued": false}}
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/gitops/diff.py
+606:        "metrics_summary": record.get("metrics_summary") or result_payload.get("metrics_summary") or {},
+646:    if payload.get("metrics_summary"):
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/imported/tds_forward_month1_scaffold/attachment.yaml
+16:  primary_metric:
+20:  metrics_summary: &id001
+32:    metrics_summary: *id001
+46:    primary_metric_id: section_4_4_shared_surface_shape_nrmse
+280:  metrics_summary: *id001
+285:    by confirm_baseline.
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/runners/codex.py
+62:        "confirm_baseline",
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/artifact/guidance.py
+151:                "The quest calls `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` durably.",
+158:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline stage gate after acceptance."),
+436:                    "The canonical gate is opened through `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)`.",
+445:                    _artifact_call("artifact.confirm_baseline(...)", "Open the downstream gate after the accepted baseline is clear."),
+703:                "`artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` is recorded durably.",
+711:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline gate."),
+727:                "`artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` is recorded.",
+735:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline stage gate."),
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/artifact/service.py
+66:    normalize_metrics_summary,
+368:        primary_metric_id: str | None,
+382:        if primary_metric_id and primary_value is not None:
+383:            metric_text = f"{primary_metric_id}={self._format_metric_value(primary_value, decimals)}"
+751:    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:
+752:        if not isinstance(metric_directions, dict):
+755:        for raw_metric_id, raw_direction in metric_directions.items():
+762:    def _apply_metric_directions_to_contract(
+766:        metric_directions: object,
+768:        metrics_summary: object = None,
+770:        primary_metric: object = None,
+776:            metrics_summary=metrics_summary,
+778:            primary_metric=primary_metric,
+781:        normalized_primary_metric = dict(primary_metric or {}) if isinstance(primary_metric, dict) else None
+782:        overrides = self._normalize_metric_directions(metric_directions)
+784:            return normalized_contract, normalized_primary_metric
+815:        primary_metric_id = str(
+816:            (normalized_primary_metric or {}).get("metric_id")
+817:            or (normalized_primary_metric or {}).get("name")
+818:            or (normalized_primary_metric or {}).get("id")
+819:            or normalized_contract.get("primary_metric_id")
+822:        if normalized_primary_metric and primary_metric_id in overrides:
+823:            normalized_primary_metric = {
+824:                **normalized_primary_metric,
+825:                "direction": overrides[primary_metric_id],
+831:        }, normalized_primary_metric
+837:        baseline_primary_metric: object,
+840:        metrics_summary: object,
+847:            metrics_summary=metrics_summary,
+849:            primary_metric=baseline_primary_metric,
+858:            metrics_summary=metrics_summary,
+860:            primary_metric=baseline_contract.get("primary_metric_id"),
+912:            if key in {"contract_id", "primary_metric_id", "metrics", "evaluation_protocol"}:
+1828:            metrics_summary = (
+1829:                normalize_metrics_summary(raw.get("metrics_summary"))
+1830:                if isinstance(raw.get("metrics_summary"), dict)
+1840:                    "metrics_summary": metrics_summary,
+2813:        metrics_summary: dict[str, Any] | None = None,
+2834:        for metric_id, value in (metrics_summary or {}).items():
+3583:        metrics_summary: dict[str, Any] | None,
+3584:        primary_metric: dict[str, Any] | None,
+3587:        normalized_metrics = normalize_metrics_summary(metrics_summary or existing.get("metrics_summary"))
+3596:                    "metrics_summary": normalized_metrics,
+3615:            metrics_summary=normalized_metrics,
+3616:            primary_metric=primary_metric or existing.get("primary_metric"),
+3630:            "primary_metric": primary_metric or existing.get("primary_metric"),
+3631:            "metrics_summary": normalized_metrics,
+3692:        metrics_summary = selected_baseline_metrics(entry, variant_id)
+3693:        if not metrics_summary and isinstance(selected_variant, dict):
+3694:            metrics_summary = normalize_metrics_summary(selected_variant.get("metrics_summary"))
+3704:            "primary_metric": entry.get("primary_metric"),
+3705:            "metrics_summary": metrics_summary,
+3798:            "primary_metric": entry.get("primary_metric"),
+3799:            "metrics_summary": entry.get("metrics_summary") or {},
+3809:            "Use `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` first."
+4965:                    "primary_metric_id": details.get("primary_metric_id"),
+5632:        primary_metric_id: str | None,
+5635:        metric_id = str(primary_metric_id or "").strip()
+5641:            summary = normalize_metrics_summary(record.get("metrics_summary"))
+6150:                    "primary_metric": record.get("primary_metric"),
+6151:                    "metrics_summary": record.get("metrics_summary", {}),
+7904:        metrics_summary: dict[str, Any] | None = None,
+7974:        normalized_metrics_summary = normalize_metrics_summary(metrics_summary)
+7975:        normalized_metric_rows = normalize_metric_rows(metric_rows or [], metrics_summary=normalized_metrics_summary)
+7976:        if not normalized_metrics_summary:
+7977:            normalized_metrics_summary = {
+7984:        baseline_primary_metric = baseline_entry.get("primary_metric")
+7989:            payload_primary_metric = baseline_contract_payload.get("primary_metric")
+7990:            if isinstance(payload_primary_metric, dict) and payload_primary_metric:
+7991:                baseline_primary_metric = payload_primary_metric
+7995:                baseline_primary_metric=baseline_primary_metric,
+7998:                metrics_summary=normalized_metrics_summary,
+8006:                metrics_summary=normalized_metrics_summary,
+8008:                primary_metric=baseline_primary_metric,
+8018:                metrics_summary=normalized_metrics_summary,
+8023:            metrics_summary=normalized_metrics_summary,
+8030:            primary_metric_id=comparisons.get("primary_metric_id"),
+8050:        primary_metric_id = str(progress_eval.get("primary_metric_id") or comparisons.get("primary_metric_id") or "").strip() or None
+8068:        if primary_metric_id and primary_value is not None:
+8070:                f"{primary_metric_id}={self._format_metric_value(primary_value, decimals)}"
+8072:        if primary_metric_id and primary_baseline is not None and primary_delta is not None:
+8117:        if normalized_metrics_summary:
+8118:            for metric_id, value in normalized_metrics_summary.items():
+8203:            "metrics_summary": normalized_metrics_summary,
+8251:                    "primary_metric_id": primary_metric_id,
+8272:                "metrics_summary": normalized_metrics_summary,
+8312:                primary_metric_id=primary_metric_id,
+8335:                    "primary_metric_id": primary_metric_id,
+8398:                    metrics_summary=normalized_metrics_summary,
+8457:            "metrics_summary": normalized_metrics_summary,
+9680:        normalized_metrics_summary = {
+9687:            metrics_summary=normalized_metrics_summary,
+9767:                if entry.get("metrics_summary"):
+9768:                    result_lines.append(f"  - Metrics: `{entry['metrics_summary']}`")
+9798:            "metrics_summary": normalized_metrics_summary,
+9895:                "metrics_summary": normalized_metrics_summary,
+9962:            updated["metrics_summary"] = normalized_metrics_summary
+9991:                    metrics_summary=normalized_metrics_summary,
+10033:                        "metrics_summary": entry.get("metrics_summary"),
+10381:    def confirm_baseline(
+10392:        metric_directions: dict[str, str] | None = None,
+10393:        metrics_summary: dict[str, Any] | None = None,
+10394:        primary_metric: dict[str, Any] | None = None,
+10446:                    metrics_summary=metrics_summary,
+10447:                    primary_metric=primary_metric,
+10478:                metrics_summary=metrics_summary,
+10479:                primary_metric=primary_metric,
+10488:        source_metrics_summary = (
+10489:            selected_variant.get("metrics_summary")
+10490:            if isinstance(selected_variant, dict) and selected_variant.get("metrics_summary") is not None
+10491:            else entry.get("metrics_summary")
+10493:        entry_metric_contract, entry_primary_metric = self._apply_metric_directions_to_contract(
+10495:            metric_directions=metric_directions,
+10497:            metrics_summary=source_metrics_summary,
+10498:            primary_metric=entry.get("primary_metric"),
+10504:            "primary_metric": entry_primary_metric or entry.get("primary_metric"),
+10509:                metrics_summary=source_metrics_summary,
+10510:                primary_metric=entry.get("primary_metric"),
+10515:                metrics_summary=source_metrics_summary,
+10516:                primary_metric=entry.get("primary_metric"),
+10521:            "metrics_summary": canonical_baseline["metrics_summary"],
+10528:                "metrics_summary": canonical_baseline["metrics_summary"],
+10535:                        "metrics_summary": canonical_baseline["metrics_summary"],
+10543:        primary_metric_id = str(
+10544:            (entry.get("primary_metric") or {}).get("metric_id")
+10545:            or (entry.get("primary_metric") or {}).get("name")
+10546:            or (entry.get("primary_metric") or {}).get("id")
+10547:            or (canonical_baseline["metric_contract"] or {}).get("primary_metric_id")
+10550:        if primary_metric_id and primary_metric_id in canonical_baseline["metrics_summary"]:
+10551:            primary_metric_meta = next(
+10555:                    if isinstance(item, dict) and str(item.get("metric_id") or "").strip() == primary_metric_id
+10559:            entry["primary_metric"] = {
+10560:                **(dict(entry.get("primary_metric") or {}) if isinstance(entry.get("primary_metric"), dict) else {}),
+10561:                "metric_id": primary_metric_id,
+10562:                "value": canonical_baseline["metrics_summary"][primary_metric_id],
+10563:                "direction": primary_metric_meta.get("direction")
+10564:                or (entry.get("primary_metric") or {}).get("direction"),
+10605:                "primary_metric": entry.get("primary_metric"),
+10606:                "metrics_summary": entry.get("metrics_summary") or {},
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/artifact/metrics.py
+69:def normalize_metrics_summary(summary: object) -> dict[str, Any]:
+137:    metrics_summary: object = None,
+138:    primary_metric: object = None,
+144:    summary = normalize_metrics_summary(metrics_summary)
+149:    origin_value = _resolve_origin_path_value(metrics_summary, origin_path)
+153:    if isinstance(primary_metric, dict):
+154:        primary_metric_id = str(
+155:            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+157:        if primary_metric_id == normalized_metric_id:
+158:            primary_number = to_number(primary_metric.get("value"))
+161:    elif isinstance(primary_metric, str) and primary_metric.strip() == normalized_metric_id:
+169:    metrics_summary: object = None,
+170:    primary_metric: object = None,
+176:        metrics_summary=None,
+177:        primary_metric=primary_metric,
+193:                metrics_summary=metrics_summary,
+194:                primary_metric=primary_metric,
+213:        for metric_id, value in extract_numeric_metric_map(metrics_summary=metrics_summary).items():
+229:        "metrics_summary": dict(canonical_metrics),
+232:        "source_leaf_map": flatten_metric_leaf_map(metrics_summary),
+239:    metrics_summary: object = None,
+240:    primary_metric: object = None,
+244:        metrics_summary=metrics_summary,
+245:        primary_metric=primary_metric,
+249:    canonical_metrics = canonical["metrics_summary"]
+286:            error_code="baseline_metric_values_missing",
+329:    metrics_summary: object = None,
+343:    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get("metrics_summary"))
+346:        metrics_summary=baseline_metrics_summary,
+347:        primary_metric=baseline_payload.get("primary_metric"),
+353:        metrics_summary=baseline_metrics_summary,
+359:        if not metric_id or metric_id not in baseline_metrics_summary:
+365:            "baseline_value": baseline_metrics_summary.get(metric_id),
+382:    run_numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+386:        metrics_summary=metrics_summary,
+430:            for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+528:    metrics_summary: object = None,
+530:    primary_metric: object = None,
+541:    summary_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+549:            for metric_id in extract_numeric_metric_map(metrics_summary=variant.get("metrics_summary")).keys():
+552:    primary_metric_id = str(contract_payload.get("primary_metric_id") or "").strip()
+553:    if not primary_metric_id:
+554:        if isinstance(primary_metric, dict):
+555:            primary_metric_id = str(
+556:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+558:        elif isinstance(primary_metric, str):
+559:            primary_metric_id = primary_metric.strip()
+560:    if not primary_metric_id and summary_metrics:
+561:        primary_metric_id = next(iter(summary_metrics.keys()))
+562:    if not primary_metric_id and metrics_by_id:
+563:        primary_metric_id = next(iter(metrics_by_id.keys()))
+565:    if primary_metric_id:
+566:        metrics_by_id.setdefault(primary_metric_id, _normalize_metric_entry({}, fallback_id=primary_metric_id))
+571:        if key not in {"contract_id", "primary_metric_id", "metrics"}
+576:        "primary_metric_id": primary_metric_id or None,
+585:    def with_primary_metric(summary: dict[str, float], primary_metric: object) -> dict[str, float]:
+587:        if isinstance(primary_metric, dict):
+589:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+591:            value = to_number(primary_metric.get("value"))
+607:        summary = with_primary_metric(
+608:            extract_numeric_metric_map(metrics_summary=selected_variant.get("metrics_summary")),
+609:            selected_variant.get("primary_metric"),
+613:    return with_primary_metric(
+614:        extract_numeric_metric_map(metrics_summary=entry.get("metrics_summary")),
+615:        entry.get("primary_metric"),
+623:    def metrics_with_primary(summary: object, primary_metric: object) -> dict[str, float]:
+624:        resolved = OrderedDict(extract_numeric_metric_map(metrics_summary=summary))
+625:        if isinstance(primary_metric, dict):
+627:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+629:            value = to_number(primary_metric.get("value"))
+643:        metrics_summary = metrics_with_primary(variant.get("metrics_summary"), variant.get("primary_metric"))
+644:        for metric_id, value in metrics_summary.items():
+658:    for metric_id, value in metrics_with_primary(entry.get("metrics_summary"), entry.get("primary_metric")).items():
+684:    primary_metric_id: str | None = None
+763:            metrics_summary=selected_baseline_metrics(normalized_entry, variant_id),
+764:            primary_metric=normalized_entry.get("primary_metric"),
+767:        if primary_metric_id is None:
+768:            candidate_primary = str(contract.get("primary_metric_id") or "").strip() or None
+770:                primary_metric_id = candidate_primary
+773:            metrics_summary=selected_baseline_metrics(normalized_entry, variant_id),
+852:        "primary_metric_id": primary_metric_id,
+868:    metrics_summary: object = None,
+893:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+907:    metrics_summary: object = None,
+910:    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+919:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+929:    metrics_summary: object = None,
+932:    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+940:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+950:    metrics_summary: object = None,
+954:        metrics_summary=metrics_summary,
+971:    for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary):
+990:    for metric_id in extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary).keys():
+1028:def resolve_primary_metric_id(
+1032:    metrics_summary: object = None,
+1033:    primary_metric: object = None,
+1037:    numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+1043:        metrics_summary=metrics_summary,
+1045:        primary_metric=primary_metric,
+1049:        (progress_eval or {}).get("primary_metric_id") if isinstance(progress_eval, dict) else None,
+1050:        (baseline_comparisons or {}).get("primary_metric_id") if isinstance(baseline_comparisons, dict) else None,
+1051:        contract.get("primary_metric_id"),
+1056:    if isinstance(primary_metric, dict):
+1058:            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+1062:    elif isinstance(primary_metric, str):
+1063:        candidate = primary_metric.strip()
+1077:        metrics_summary=payload.get("metrics_summary"),
+1082:    metric_id = resolve_primary_metric_id(
+1085:        metrics_summary=payload.get("metrics_summary"),
+1086:        primary_metric=payload.get("primary_metric"),
+1099:        metrics_summary=payload.get("metrics_summary"),
+1125:    metrics_summary: object,
+1130:    run_summary = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+1131:    baseline_summary = extract_numeric_metric_map(metrics_summary=baseline_metrics)
+1132:    contract = normalize_metric_contract(metric_contract, metrics_summary=run_summary, metric_rows=metric_rows)
+1137:        metrics_summary=run_summary,
+1186:    primary_metric_id = resolve_primary_metric_id(
+1188:        metrics_summary=run_summary,
+1190:    primary_item = next((item for item in items if item["metric_id"] == primary_metric_id), None)
+1193:        primary_metric_id = primary_item["metric_id"]
+1199:        "primary_metric_id": primary_metric_id,
+1218:            "primary_metric_id": None,
+1246:        "primary_metric_id": primary.get("metric_id"),
+1283:        metrics_summary=record.get("metrics_summary"),
+1292:        metrics_summary=record.get("metrics_summary"),
+1328:        metrics_summary=baseline_metrics,
+1329:        primary_metric=(baseline_entry or {}).get("primary_metric"),
+1332:    primary_metric_id = str(contract.get("primary_metric_id") or "").strip() or None
+1334:        candidate = resolve_primary_metric_id(
+1337:            metrics_summary=record.get("metrics_summary"),
+1342:            primary_metric_id = candidate
+1348:        metrics_summary=baseline_metrics,
+1393:            metrics_summary=record.get("metrics_summary"),
+1397:            metrics_summary=record.get("metrics_summary"),
+1408:            metrics_summary=record.get("metrics_summary"),
+1434:        "primary_metric_id": primary_metric_id,
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/quest/stage_views.py
+870:        metrics_summary = latest_payload.get("metrics_summary") or entry.get("metrics_summary") or {}
+872:        primary_metric = latest_payload.get("primary_metric") or entry.get("primary_metric")
+911:                _field("Primary Metric", primary_metric or "Not recorded"),
+913:                _field("Metrics Summary", metrics_summary or "Not recorded"),
+927:                    "primary_metric": primary_metric,
+929:                    "metrics_summary": metrics_summary,
+1264:        latest_metrics_summary = latest_experiment_payload.get("metrics_summary") or latest_result_payload.get("metrics_summary") or {}
+1345:                _field("Latest Metrics", latest_metrics_summary or "Not recorded"),
+1414:                        "metrics_summary": latest_metrics_summary,
+1478:        metrics_summary = payload.get("metrics_summary") or result_payload.get("metrics_summary") or {}
+1517:                _field("Metrics Summary", metrics_summary or "Not recorded"),
+1531:                    "metrics_summary": metrics_summary,
+1639:                    "metric_summary": run_payload.get("metrics_summary") or {},
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/daemon/api/handlers.py
+486:            confirm = self.app.artifact_service.confirm_baseline(
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/daemon/app.py
+1606:                self.artifact_service.confirm_baseline(
+6053:        metrics = latest.get("metrics") or latest.get("metrics_summary") or {}
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/mcp/server.py
+30:    "confirm_baseline": (
+845:        metrics_summary: dict[str, Any] | None = None,
+870:                metrics_summary=metrics_summary,
+1066:        name="confirm_baseline",
+1072:    def confirm_baseline(
+1079:        metric_directions: dict[str, str] | None = None,
+1080:        metrics_summary: dict[str, Any] | None = None,
+1081:        primary_metric: dict[str, Any] | None = None,
+1086:            result = service.confirm_baseline(
+1095:                metric_directions=metric_directions,
+1096:                metrics_summary=metrics_summary,
+1097:                primary_metric=primary_metric,
+1101:            return finalize_state_changing_artifact_tool(result, tool_name="confirm_baseline")
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/registries/baseline.py
+7:from ..artifact.metrics import normalize_metric_contract, normalize_metrics_summary
+95:            metrics_summary=entry.get("metrics_summary") or existing.get("metrics_summary"),
+96:            primary_metric=entry.get("primary_metric") or existing.get("primary_metric"),
+109:            "metrics_summary": normalize_metrics_summary(entry.get("metrics_summary") or existing.get("metrics_summary")),
+173:            metrics_summary = normalize_metrics_summary(attachment_entry.get("metrics_summary"))
+182:                        "metrics_summary": metrics_summary,
+218:                    metrics_summary=metrics_summary,
+219:                    primary_metric=attachment_entry.get("primary_metric"),
+222:                "primary_metric": attachment_entry.get("primary_metric"),
+223:                "metrics_summary": metrics_summary,
+365:            "primary_metric",
+366:            "metrics_summary",
+387:                    "metrics_summary": normalize_metrics_summary(variant.get("metrics_summary")),
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/quest.yaml
+19:    by confirm_baseline.
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/gitops/diff.py
+606:        "metrics_summary": record.get("metrics_summary") or result_payload.get("metrics_summary") or {},
+646:    if payload.get("metrics_summary"):
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/runners/codex.py
+62:        "confirm_baseline",
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/artifact/guidance.py
+151:                "The quest calls `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` durably.",
+158:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline stage gate after acceptance."),
+436:                    "The canonical gate is opened through `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)`.",
+445:                    _artifact_call("artifact.confirm_baseline(...)", "Open the downstream gate after the accepted baseline is clear."),
+703:                "`artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` is recorded durably.",
+711:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline gate."),
+727:                "`artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` is recorded.",
+735:                _artifact_call("artifact.confirm_baseline(...)", "Open the canonical baseline stage gate."),
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/artifact/service.py
+66:    normalize_metrics_summary,
+368:        primary_metric_id: str | None,
+382:        if primary_metric_id and primary_value is not None:
+383:            metric_text = f"{primary_metric_id}={self._format_metric_value(primary_value, decimals)}"
+751:    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:
+752:        if not isinstance(metric_directions, dict):
+755:        for raw_metric_id, raw_direction in metric_directions.items():
+762:    def _apply_metric_directions_to_contract(
+766:        metric_directions: object,
+768:        metrics_summary: object = None,
+770:        primary_metric: object = None,
+776:            metrics_summary=metrics_summary,
+778:            primary_metric=primary_metric,
+781:        normalized_primary_metric = dict(primary_metric or {}) if isinstance(primary_metric, dict) else None
+782:        overrides = self._normalize_metric_directions(metric_directions)
+784:            return normalized_contract, normalized_primary_metric
+815:        primary_metric_id = str(
+816:            (normalized_primary_metric or {}).get("metric_id")
+817:            or (normalized_primary_metric or {}).get("name")
+818:            or (normalized_primary_metric or {}).get("id")
+819:            or normalized_contract.get("primary_metric_id")
+822:        if normalized_primary_metric and primary_metric_id in overrides:
+823:            normalized_primary_metric = {
+824:                **normalized_primary_metric,
+825:                "direction": overrides[primary_metric_id],
+831:        }, normalized_primary_metric
+837:        baseline_primary_metric: object,
+__DS_BASH_CR__840:        metrics_summary: object,
+
+847:            metrics_summary=metrics_summary,
+849:            primary_metric=baseline_primary_metric,
+858:            metrics_summary=metrics_summary,
+860:            primary_metric=baseline_contract.get("primary_metric_id"),
+912:            if key in {"contract_id", "primary_metric_id", "metrics", "evaluation_protocol"}:
+1828:            metrics_summary = (
+1829:                normalize_metrics_summary(raw.get("metrics_summary"))
+1830:                if isinstance(raw.get("metrics_summary"), dict)
+1840:                    "metrics_summary": metrics_summary,
+2813:        metrics_summary: dict[str, Any] | None = None,
+2834:        for metric_id, value in (metrics_summary or {}).items():
+3583:        metrics_summary: dict[str, Any] | None,
+3584:        primary_metric: dict[str, Any] | None,
+3587:        normalized_metrics = normalize_metrics_summary(metrics_summary or existing.get("metrics_summary"))
+3596:                    "metrics_summary": normalized_metrics,
+3615:            metrics_summary=normalized_metrics,
+3616:            primary_metric=primary_metric or existing.get("primary_metric"),
+3630:            "primary_metric": primary_metric or existing.get("primary_metric"),
+3631:            "metrics_summary": normalized_metrics,
+3692:        metrics_summary = selected_baseline_metrics(entry, variant_id)
+3693:        if not metrics_summary and isinstance(selected_variant, dict):
+3694:            metrics_summary = normalize_metrics_summary(selected_variant.get("metrics_summary"))
+3704:            "primary_metric": entry.get("primary_metric"),
+3705:            "metrics_summary": metrics_summary,
+3798:            "primary_metric": entry.get("primary_metric"),
+3799:            "metrics_summary": entry.get("metrics_summary") or {},
+3809:            "Use `artifact.confirm_baseline(...)` or `artifact.waive_baseline(...)` first."
+4965:                    "primary_metric_id": details.get("primary_metric_id"),
+5632:        primary_metric_id: str | None,
+5635:        metric_id = str(primary_metric_id or "").strip()
+5641:            summary = normalize_metrics_summary(record.get("metrics_summary"))
+6150:                    "primary_metric": record.get("primary_metric"),
+6151:                    "metrics_summary": record.get("metrics_summary", {}),
+7904:        metrics_summary: dict[str, Any] | None = None,
+7974:        normalized_metrics_summary = normalize_metrics_summary(metrics_summary)
+7975:        normalized_metric_rows = normalize_metric_rows(metric_rows or [], metrics_summary=normalized_metrics_summary)
+7976:        if not normalized_metrics_summary:
+7977:            normalized_metrics_summary = {
+7984:        baseline_primary_metric = baseline_entry.get("primary_metric")
+7989:            payload_primary_metric = baseline_contract_payload.get("primary_metric")
+7990:            if isinstance(payload_primary_metric, dict) and payload_primary_metric:
+7991:                baseline_primary_metric = payload_primary_metric
+7995:                baseline_primary_metric=baseline_primary_metric,
+7998:                metrics_summary=normalized_metrics_summary,
+8006:                metrics_summary=normalized_metrics_summary,
+8008:                primary_metric=baseline_primary_metric,
+8018:                metrics_summary=normalized_metrics_summary,
+8023:            metrics_summary=normalized_metrics_summary,
+8030:            primary_metric_id=comparisons.get("primary_metric_id"),
+8050:        primary_metric_id = str(progress_eval.get("primary_metric_id") or comparisons.get("primary_metric_id") or "").strip() or None
+8068:        if primary_metric_id and primary_value is not None:
+8070:                f"{primary_metric_id}={self._format_metric_value(primary_value, decimals)}"
+8072:        if primary_metric_id and primary_baseline is not None and primary_delta is not None:
+8117:        if normalized_metrics_summary:
+8118:            for metric_id, value in normalized_metrics_summary.items():
+8203:            "metrics_summary": normalized_metrics_summary,
+8251:                    "primary_metric_id": primary_metric_id,
+8272:                "metrics_summary": normalized_metrics_summary,
+8312:                primary_metric_id=primary_metric_id,
+8335:                    "primary_metric_id": primary_metric_id,
+8398:                    metrics_summary=normalized_metrics_summary,
+8457:            "metrics_summary": normalized_metrics_summary,
+9680:        normalized_metrics_summary = {
+9687:            metrics_summary=normalized_metrics_summary,
+9767:                if entry.get("metrics_summary"):
+9768:                    result_lines.append(f"  - Metrics: `{entry['metrics_summary']}`")
+9798:            "metrics_summary": normalized_metrics_summary,
+9895:                "metrics_summary": normalized_metrics_summary,
+9962:            updated["metrics_summary"] = normalized_metrics_summary
+9991:                    metrics_summary=normalized_metrics_summary,
+10033:                        "metrics_summary": entry.get("metrics_summary"),
+10381:    def confirm_baseline(
+10392:        metric_directions: dict[str, str] | None = None,
+10393:        metrics_summary: dict[str, Any] | None = None,
+10394:        primary_metric: dict[str, Any] | None = None,
+10446:                    metrics_summary=metrics_summary,
+10447:                    primary_metric=primary_metric,
+10478:                metrics_summary=metrics_summary,
+10479:                primary_metric=primary_metric,
+10488:        source_metrics_summary = (
+10489:            selected_variant.get("metrics_summary")
+10490:            if isinstance(selected_variant, dict) and selected_variant.get("metrics_summary") is not None
+10491:            else entry.get("metrics_summary")
+10493:        entry_metric_contract, entry_primary_metric = self._apply_metric_directions_to_contract(
+10495:            metric_directions=metric_directions,
+10497:            metrics_summary=source_metrics_summary,
+10498:            primary_metric=entry.get("primary_metric"),
+10504:            "primary_metric": entry_primary_metric or entry.get("primary_metric"),
+10509:                metrics_summary=source_metrics_summary,
+10510:                primary_metric=entry.get("primary_metric"),
+10515:                metrics_summary=source_metrics_summary,
+10516:                primary_metric=entry.get("primary_metric"),
+10521:            "metrics_summary": canonical_baseline["metrics_summary"],
+10528:                "metrics_summary": canonical_baseline["metrics_summary"],
+10535:                        "metrics_summary": canonical_baseline["metrics_summary"],
+10543:        primary_metric_id = str(
+10544:            (entry.get("primary_metric") or {}).get("metric_id")
+10545:            or (entry.get("primary_metric") or {}).get("name")
+10546:            or (entry.get("primary_metric") or {}).get("id")
+10547:            or (canonical_baseline["metric_contract"] or {}).get("primary_metric_id")
+10550:        if primary_metric_id and primary_metric_id in canonical_baseline["metrics_summary"]:
+10551:            primary_metric_meta = next(
+10555:                    if isinstance(item, dict) and str(item.get("metric_id") or "").strip() == primary_metric_id
+10559:            entry["primary_metric"] = {
+10560:                **(dict(entry.get("primary_metric") or {}) if isinstance(entry.get("primary_metric"), dict) else {}),
+10561:                "metric_id": primary_metric_id,
+10562:                "value": canonical_baseline["metrics_summary"][primary_metric_id],
+10563:                "direction": primary_metric_meta.get("direction")
+10564:                or (entry.get("primary_metric") or {}).get("direction"),
+10605:                "primary_metric": entry.get("primary_metric"),
+10606:                "metrics_summary": entry.get("metrics_summary") or {},
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/artifact/metrics.py
+69:def normalize_metrics_summary(summary: object) -> dict[str, Any]:
+137:    metrics_summary: object = None,
+138:    primary_metric: object = None,
+144:    summary = normalize_metrics_summary(metrics_summary)
+149:    origin_value = _resolve_origin_path_value(metrics_summary, origin_path)
+153:    if isinstance(primary_metric, dict):
+154:        primary_metric_id = str(
+155:            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+157:        if primary_metric_id == normalized_metric_id:
+158:            primary_number = to_number(primary_metric.get("value"))
+161:    elif isinstance(primary_metric, str) and primary_metric.strip() == normalized_metric_id:
+169:    metrics_summary: object = None,
+170:    primary_metric: object = None,
+176:        metrics_summary=None,
+177:        primary_metric=primary_metric,
+193:                metrics_summary=metrics_summary,
+194:                primary_metric=primary_metric,
+213:        for metric_id, value in extract_numeric_metric_map(metrics_summary=metrics_summary).items():
+229:        "metrics_summary": dict(canonical_metrics),
+232:        "source_leaf_map": flatten_metric_leaf_map(metrics_summary),
+239:    metrics_summary: object = None,
+240:    primary_metric: object = None,
+244:        metrics_summary=metrics_summary,
+245:        primary_metric=primary_metric,
+249:    canonical_metrics = canonical["metrics_summary"]
+286:            error_code="baseline_metric_values_missing",
+329:    metrics_summary: object = None,
+343:    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get("metrics_summary"))
+346:        metrics_summary=baseline_metrics_summary,
+347:        primary_metric=baseline_payload.get("primary_metric"),
+353:        metrics_summary=baseline_metrics_summary,
+359:        if not metric_id or metric_id not in baseline_metrics_summary:
+365:            "baseline_value": baseline_metrics_summary.get(metric_id),
+382:    run_numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+386:        metrics_summary=metrics_summary,
+430:            for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+528:    metrics_summary: object = None,
+530:    primary_metric: object = None,
+541:    summary_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+549:            for metric_id in extract_numeric_metric_map(metrics_summary=variant.get("metrics_summary")).keys():
+552:    primary_metric_id = str(contract_payload.get("primary_metric_id") or "").strip()
+553:    if not primary_metric_id:
+554:        if isinstance(primary_metric, dict):
+555:            primary_metric_id = str(
+556:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+558:        elif isinstance(primary_metric, str):
+559:            primary_metric_id = primary_metric.strip()
+560:    if not primary_metric_id and summary_metrics:
+561:        primary_metric_id = next(iter(summary_metrics.keys()))
+562:    if not primary_metric_id and metrics_by_id:
+563:        primary_metric_id = next(iter(metrics_by_id.keys()))
+565:    if primary_metric_id:
+566:        metrics_by_id.setdefault(primary_metric_id, _normalize_metric_entry({}, fallback_id=primary_metric_id))
+571:        if key not in {"contract_id", "primary_metric_id", "metrics"}
+576:        "primary_metric_id": primary_metric_id or None,
+585:    def with_primary_metric(summary: dict[str, float], primary_metric: object) -> dict[str, float]:
+587:        if isinstance(primary_metric, dict):
+589:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+591:            value = to_number(primary_metric.get("value"))
+607:        summary = with_primary_metric(
+608:            extract_numeric_metric_map(metrics_summary=selected_variant.get("metrics_summary")),
+609:            selected_variant.get("primary_metric"),
+613:    return with_primary_metric(
+614:        extract_numeric_metric_map(metrics_summary=entry.get("metrics_summary")),
+615:        entry.get("primary_metric"),
+623:    def metrics_with_primary(summary: object, primary_metric: object) -> dict[str, float]:
+624:        resolved = OrderedDict(extract_numeric_metric_map(metrics_summary=summary))
+625:        if isinstance(primary_metric, dict):
+627:                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+629:            value = to_number(primary_metric.get("value"))
+643:        metrics_summary = metrics_with_primary(variant.get("metrics_summary"), variant.get("primary_metric"))
+644:        for metric_id, value in metrics_summary.items():
+658:    for metric_id, value in metrics_with_primary(entry.get("metrics_summary"), entry.get("primary_metric")).items():
+684:    primary_metric_id: str | None = None
+763:            metrics_summary=selected_baseline_metrics(normalized_entry, variant_id),
+764:            primary_metric=normalized_entry.get("primary_metric"),
+767:        if primary_metric_id is None:
+768:            candidate_primary = str(contract.get("primary_metric_id") or "").strip() or None
+770:                primary_metric_id = candidate_primary
+773:            metrics_summary=selected_baseline_metrics(normalized_entry, variant_id),
+852:        "primary_metric_id": primary_metric_id,
+868:    metrics_summary: object = None,
+893:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+907:    metrics_summary: object = None,
+910:    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+919:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+929:    metrics_summary: object = None,
+932:    rows = normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+940:    for metric_id, value in normalize_metrics_summary(metrics_summary).items():
+950:    metrics_summary: object = None,
+954:        metrics_summary=metrics_summary,
+971:    for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary):
+990:    for metric_id in extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary).keys():
+1028:def resolve_primary_metric_id(
+1032:    metrics_summary: object = None,
+1033:    primary_metric: object = None,
+1037:    numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+1043:        metrics_summary=metrics_summary,
+1045:        primary_metric=primary_metric,
+1049:        (progress_eval or {}).get("primary_metric_id") if isinstance(progress_eval, dict) else None,
+1050:        (baseline_comparisons or {}).get("primary_metric_id") if isinstance(baseline_comparisons, dict) else None,
+1051:        contract.get("primary_metric_id"),
+1056:    if isinstance(primary_metric, dict):
+1058:            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+1062:    elif isinstance(primary_metric, str):
+1063:        candidate = primary_metric.strip()
+1077:        metrics_summary=payload.get("metrics_summary"),
+1082:    metric_id = resolve_primary_metric_id(
+1085:        metrics_summary=payload.get("metrics_summary"),
+1086:        primary_metric=payload.get("primary_metric"),
+1099:        metrics_summary=payload.get("metrics_summary"),
+1125:    metrics_summary: object,
+1130:    run_summary = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+1131:    baseline_summary = extract_numeric_metric_map(metrics_summary=baseline_metrics)
+1132:    contract = normalize_metric_contract(metric_contract, metrics_summary=run_summary, metric_rows=metric_rows)
+1137:        metrics_summary=run_summary,
+1186:    primary_metric_id = resolve_primary_metric_id(
+1188:        metrics_summary=run_summary,
+1190:    primary_item = next((item for item in items if item["metric_id"] == primary_metric_id), None)
+1193:        primary_metric_id = primary_item["metric_id"]
+1199:        "primary_metric_id": primary_metric_id,
+1218:            "primary_metric_id": None,
+1246:        "primary_metric_id": primary.get("metric_id"),
+1283:        metrics_summary=record.get("metrics_summary"),
+1292:        metrics_summary=record.get("metrics_summary"),
+1328:        metrics_summary=baseline_metrics,
+1329:        primary_metric=(baseline_entry or {}).get("primary_metric"),
+1332:    primary_metric_id = str(contract.get("primary_metric_id") or "").strip() or None
+1334:        candidate = resolve_primary_metric_id(
+1337:            metrics_summary=record.get("metrics_summary"),
+1342:            primary_metric_id = candidate
+1348:        metrics_summary=baseline_metrics,
+1393:            metrics_summary=record.get("metrics_summary"),
+1397:            metrics_summary=record.get("metrics_summary"),
+1408:            metrics_summary=record.get("metrics_summary"),
+1434:        "primary_metric_id": primary_metric_id,
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/quest/stage_views.py
+870:        metrics_summary = latest_payload.get("metrics_summary") or entry.get("metrics_summary") or {}
+872:        primary_metric = latest_payload.get("primary_metric") or entry.get("primary_metric")
+911:                _field("Primary Metric", primary_metric or "Not recorded"),
+913:                _field("Metrics Summary", metrics_summary or "Not recorded"),
+927:                    "primary_metric": primary_metric,
+929:                    "metrics_summary": metrics_summary,
+1264:        latest_metrics_summary = latest_experiment_payload.get("metrics_summary") or latest_result_payload.get("metrics_summary") or {}
+1345:                _field("Latest Metrics", latest_metrics_summary or "Not recorded"),
+1414:                        "metrics_summary": latest_metrics_summary,
+1478:        metrics_summary = payload.get("metrics_summary") or result_payload.get("metrics_summary") or {}
+1517:                _field("Metrics Summary", metrics_summary or "Not recorded"),
+1531:                    "metrics_summary": metrics_summary,
+1639:                    "metric_summary": run_payload.get("metrics_summary") or {},
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/daemon/api/handlers.py
+486:            confirm = self.app.artifact_service.confirm_baseline(
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/daemon/app.py
+1606:                self.artifact_service.confirm_baseline(
+6053:        metrics = latest.get("metrics") or latest.get("metrics_summary") or {}
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/mcp/server.py
+30:    "confirm_baseline": (
+845:        metrics_summary: dict[str, Any] | None = None,
+870:                metrics_summary=metrics_summary,
+1066:        name="confirm_baseline",
+1072:    def confirm_baseline(
+1079:        metric_directions: dict[str, str] | None = None,
+1080:        metrics_summary: dict[str, Any] | None = None,
+1081:        primary_metric: dict[str, Any] | None = None,
+1086:            result = service.confirm_baseline(
+1095:                metric_directions=metric_directions,
+1096:                metrics_summary=metrics_summary,
+1097:                primary_metric=primary_metric,
+1101:            return finalize_state_changing_artifact_tool(result, tool_name="confirm_baseline")
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/uv-cache/archive-v0/y4DvTe3kedso1echeipQI/deepscientist/registries/baseline.py
+7:from ..artifact.metrics import normalize_metric_contract, normalize_metrics_summary
+95:            metrics_summary=entry.get("metrics_summary") or existing.get("metrics_summary"),
+96:            primary_metric=entry.get("primary_metric") or existing.get("primary_metric"),
+109:            "metrics_summary": normalize_metrics_summary(entry.get("metrics_summary") or existing.get("metrics_summary")),
+173:            metrics_summary = normalize_metrics_summary(attachment_entry.get("metrics_summary"))
+182:                        "metrics_summary": metrics_summary,
+218:                    metrics_summary=metrics_summary,
+219:                    primary_metric=attachment_entry.get("primary_metric"),
+222:                "primary_metric": attachment_entry.get("primary_metric"),
+223:                "metrics_summary": metrics_summary,
+365:            "primary_metric",
+366:            "metrics_summary",
+387:                    "metrics_summary": normalize_metrics_summary(variant.get("metrics_summary")),
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold/json/metric_contract.json
+19:    "primary_metric_id": "section_4_4_shared_surface_shape_nrmse",
+119:  "primary_metric": {
+124:  "metrics_summary": {
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/json/metric_contract.json
+11:    "primary_metric": "section_4_4_shared_surface_shape_nrmse",
+12:    "metrics_summary": {
+
+/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baseline/reference/drexler_kissinger_2021/digitized/drexler_fig6d_multi_trap/fig6d_oriani_multi_trap_theta_lo_primary_compare.json
+81:  "output_csv": "baseline/reference/drexler_kissinger_2021/digitized/drexler_fig6d_multi_trap/fig6d_oriani_multi_trap_theta_lo_primary_metrics.csv"
+Process timed out and is being terminated.
+__DS_BASH_STATUS__ status=terminated bash_id=bash-215b3d1f ts=2026-04-06T18:11:14+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=-15 reason="timeout"

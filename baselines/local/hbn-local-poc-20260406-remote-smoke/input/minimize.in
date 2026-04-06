@@ -1,0 +1,19 @@
+# h-BN ExTeP minimization
+log             hbn_extep_minimize.log
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+read_data       hbn_with_defects_and_edges.data
+
+pair_style      extep
+pair_coeff      * * BN.extep B N
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+min_style       cg
+minimize        1e-10 1e-10 10000 100000
+
+write_data      hbn_monolayer_minimized.data

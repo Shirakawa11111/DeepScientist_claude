@@ -1,0 +1,304 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-8c8fdd59 ts=2026-04-06T18:13:45+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 2, "stream": "stdout", "line": "   320\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 3, "stream": "stdout", "line": "   321\t    return canonical", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 4, "stream": "stdout", "line": "   322\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 5, "stream": "stdout", "line": "   323\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 6, "stream": "stdout", "line": "   324\tdef validate_main_experiment_against_baseline_contract(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 7, "stream": "stdout", "line": "   325\t    *,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 8, "stream": "stdout", "line": "   326\t    baseline_contract_payload: object,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 9, "stream": "stdout", "line": "   327\t    run_metric_contract: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 10, "stream": "stdout", "line": "   328\t    metric_rows: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 11, "stream": "stdout", "line": "   329\t    metrics_summary: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 12, "stream": "stdout", "line": "   330\t    dataset_scope: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 13, "stream": "stdout", "line": "   331\t) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 14, "stream": "stdout", "line": "   332\t    baseline_payload = baseline_contract_payload if isinstance(baseline_contract_payload, dict) else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 15, "stream": "stdout", "line": "   333\t    if not baseline_payload:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 16, "stream": "stdout", "line": "   334\t        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 17, "stream": "stdout", "line": "   335\t            \"Canonical baseline metric contract JSON is missing, so main-experiment metric validation cannot run.\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 18, "stream": "stdout", "line": "   336\t            error_code=\"baseline_metric_contract_json_missing\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 19, "stream": "stdout", "line": "   337\t            details={", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 20, "stream": "stdout", "line": "   338\t                \"validation_stage\": \"main_experiment\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 21, "stream": "stdout", "line": "   339\t                \"baseline_metric_ids\": [],", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 22, "stream": "stdout", "line": "   340\t                \"baseline_metric_details\": [],", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 23, "stream": "stdout", "line": "   341\t            },", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 24, "stream": "stdout", "line": "   342\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 25, "stream": "stdout", "line": "   343\t    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get(\"metrics_summary\"))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 26, "stream": "stdout", "line": "   344\t    baseline_contract = normalize_metric_contract(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 27, "stream": "stdout", "line": "   345\t        baseline_payload.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 28, "stream": "stdout", "line": "   346\t        metrics_summary=baseline_metrics_summary,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 29, "stream": "stdout", "line": "   347\t        primary_metric=baseline_payload.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 30, "stream": "stdout", "line": "   348\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 31, "stream": "stdout", "line": "   349\t    baseline_details = []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 32, "stream": "stdout", "line": "   350\t    required_metric_ids: list[str] = []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 33, "stream": "stdout", "line": "   351\t    baseline_meta_map = extract_metric_meta_map(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 34, "stream": "stdout", "line": "   352\t        metric_contract=baseline_contract,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 35, "stream": "stdout", "line": "   353\t        metrics_summary=baseline_metrics_summary,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 36, "stream": "stdout", "line": "   354\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 37, "stream": "stdout", "line": "   355\t    for metric in baseline_contract.get(\"metrics\", []):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 38, "stream": "stdout", "line": "   356\t        if not isinstance(metric, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 39, "stream": "stdout", "line": "   357\t            continue", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 40, "stream": "stdout", "line": "   358\t        metric_id = str(metric.get(\"metric_id\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 41, "stream": "stdout", "line": "   359\t        if not metric_id or metric_id not in baseline_metrics_summary:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 42, "stream": "stdout", "line": "   360\t            continue", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 43, "stream": "stdout", "line": "   361\t        detail = {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 44, "stream": "stdout", "line": "   362\t            **metric,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 45, "stream": "stdout", "line": "   363\t            **_metric_explanation_fields(metric),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 46, "stream": "stdout", "line": "   364\t            \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 47, "stream": "stdout", "line": "   365\t            \"baseline_value\": baseline_metrics_summary.get(metric_id),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 48, "stream": "stdout", "line": "   366\t        }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 49, "stream": "stdout", "line": "   367\t        baseline_details.append(detail)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 50, "stream": "stdout", "line": "   368\t        if bool(metric.get(\"required\", True)) and not bool(metric.get(\"supplementary\", False)):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 51, "stream": "stdout", "line": "   369\t            required_metric_ids.append(metric_id)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 52, "stream": "stdout", "line": "   370\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 53, "stream": "stdout", "line": "   371\t    if not required_metric_ids:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 54, "stream": "stdout", "line": "   372\t        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 55, "stream": "stdout", "line": "   373\t            \"Canonical baseline metric contract does not expose any required numeric metrics for comparison.\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 56, "stream": "stdout", "line": "   374\t            error_code=\"baseline_metric_contract_empty\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 57, "stream": "stdout", "line": "   375\t            details={", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 58, "stream": "stdout", "line": "   376\t                \"validation_stage\": \"main_experiment\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 59, "stream": "stdout", "line": "   377\t                \"baseline_metric_ids\": [],", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 60, "stream": "stdout", "line": "   378\t                \"baseline_metric_details\": baseline_details,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 61, "stream": "stdout", "line": "   379\t            },", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 62, "stream": "stdout", "line": "   380\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 63, "stream": "stdout", "line": "   381\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 64, "stream": "stdout", "line": "   382\t    run_numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 65, "stream": "stdout", "line": "   383\t    run_meta_map = extract_metric_meta_map(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 66, "stream": "stdout", "line": "   384\t        metric_contract=run_metric_contract,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 67, "stream": "stdout", "line": "   385\t        metric_rows=metric_rows,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 68, "stream": "stdout", "line": "   386\t        metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 69, "stream": "stdout", "line": "   387\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 70, "stream": "stdout", "line": "   388\t    missing_metric_ids = [metric_id for metric_id in required_metric_ids if metric_id not in run_numeric_metrics]", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 71, "stream": "stdout", "line": "   389\t    extra_metric_ids = [metric_id for metric_id in run_numeric_metrics.keys() if metric_id not in required_metric_ids]", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 72, "stream": "stdout", "line": "   390\t    direction_mismatches: list[dict[str, Any]] = []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 73, "stream": "stdout", "line": "   391\t    for metric_id in required_metric_ids:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 74, "stream": "stdout", "line": "   392\t        if metric_id not in run_numeric_metrics:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 75, "stream": "stdout", "line": "   393\t            continue", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 76, "stream": "stdout", "line": "   394\t        baseline_direction = normalize_metric_direction(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 77, "stream": "stdout", "line": "   395\t            (baseline_meta_map.get(metric_id) or {}).get(\"direction\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 78, "stream": "stdout", "line": "   396\t            metric_id=metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 79, "stream": "stdout", "line": "   397\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 80, "stream": "stdout", "line": "   398\t        run_direction = normalize_metric_direction(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 81, "stream": "stdout", "line": "   399\t            (run_meta_map.get(metric_id) or {}).get(\"direction\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 82, "stream": "stdout", "line": "   400\t            metric_id=metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 83, "stream": "stdout", "line": "   401\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 84, "stream": "stdout", "line": "   402\t        if baseline_direction != run_direction:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 85, "stream": "stdout", "line": "   403\t            direction_mismatches.append(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 86, "stream": "stdout", "line": "   404\t                {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 87, "stream": "stdout", "line": "   405\t                    \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 88, "stream": "stdout", "line": "   406\t                    \"expected_direction\": baseline_direction,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 89, "stream": "stdout", "line": "   407\t                    \"actual_direction\": run_direction,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 90, "stream": "stdout", "line": "   408\t                }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 91, "stream": "stdout", "line": "   409\t            )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 92, "stream": "stdout", "line": "   410\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 93, "stream": "stdout", "line": "   411\t    expected_eval = (", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 94, "stream": "stdout", "line": "   412\t        dict(baseline_contract.get(\"evaluation_protocol\") or {})", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 95, "stream": "stdout", "line": "   413\t        if isinstance(baseline_contract.get(\"evaluation_protocol\"), dict)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 96, "stream": "stdout", "line": "   414\t        else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 97, "stream": "stdout", "line": "   415\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 98, "stream": "stdout", "line": "   416\t    actual_eval = (", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 99, "stream": "stdout", "line": "   417\t        dict((run_metric_contract or {}).get(\"evaluation_protocol\") or {})", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 100, "stream": "stdout", "line": "   418\t        if isinstance((run_metric_contract or {}).get(\"evaluation_protocol\"), dict)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 101, "stream": "stdout", "line": "   419\t        else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 102, "stream": "stdout", "line": "   420\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 103, "stream": "stdout", "line": "   421\t    expected_scope = str(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 104, "stream": "stdout", "line": "   422\t        expected_eval.get(\"scope_id\")", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 105, "stream": "stdout", "line": "   423\t        or expected_eval.get(\"dataset_scope\")", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 106, "stream": "stdout", "line": "   424\t        or dataset_scope", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 107, "stream": "stdout", "line": "   425\t        or \"\"", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 108, "stream": "stdout", "line": "   426\t    ).strip() or None", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 109, "stream": "stdout", "line": "   427\t    actual_scopes = sorted(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 110, "stream": "stdout", "line": "   428\t        {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 111, "stream": "stdout", "line": "   429\t            str(row.get(\"scope_id\") or row.get(\"scope\") or dataset_scope or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 112, "stream": "stdout", "line": "   430\t            for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 113, "stream": "stdout", "line": "   431\t            if isinstance(row, dict) and str(row.get(\"metric_id\") or \"\").strip() in required_metric_ids", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 114, "stream": "stdout", "line": "   432\t        }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 115, "stream": "stdout", "line": "   433\t        - {\"\"}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 116, "stream": "stdout", "line": "   434\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 117, "stream": "stdout", "line": "   435\t    scope_mismatch = bool(expected_scope and actual_scopes and any(scope != expected_scope for scope in actual_scopes))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 118, "stream": "stdout", "line": "   436\t    eval_protocol_mismatch: dict[str, Any] | None = None", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 119, "stream": "stdout", "line": "   437\t    if expected_eval and actual_eval:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 120, "stream": "stdout", "line": "   438\t        expected_code_hashes = expected_eval.get(\"code_hashes\") if isinstance(expected_eval.get(\"code_hashes\"), dict) else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 121, "stream": "stdout", "line": "__DS_BASH_CR__   439\t        actual_code_hashes = actual_eval.get(\"code_hashes\") if isinstance(actual_eval.get(\"code_hashes\"), dict) else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 122, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 123, "stream": "stdout", "line": "   440\t        expected_code_paths = expected_eval.get(\"code_paths\") if isinstance(expected_eval.get(\"code_paths\"), list) else []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 124, "stream": "stdout", "line": "   441\t        actual_code_paths = actual_eval.get(\"code_paths\") if isinstance(actual_eval.get(\"code_paths\"), list) else []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 125, "stream": "stdout", "line": "   442\t        if (", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 126, "stream": "stdout", "line": "   443\t            str(expected_eval.get(\"scope_id\") or expected_eval.get(\"dataset_scope\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 127, "stream": "stdout", "line": "   444\t            and str(expected_eval.get(\"scope_id\") or expected_eval.get(\"dataset_scope\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 128, "stream": "stdout", "line": "   445\t            != str(actual_eval.get(\"scope_id\") or actual_eval.get(\"dataset_scope\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 129, "stream": "stdout", "line": "   446\t        ) or (expected_code_hashes and actual_code_hashes and expected_code_hashes != actual_code_hashes) or (", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 130, "stream": "stdout", "line": "   447\t            expected_code_paths and actual_code_paths and expected_code_paths != actual_code_paths", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 131, "stream": "stdout", "line": "   448\t        ):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 132, "stream": "stdout", "line": "   449\t            eval_protocol_mismatch = {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 133, "stream": "stdout", "line": "   450\t                \"expected\": expected_eval,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 134, "stream": "stdout", "line": "   451\t                \"actual\": actual_eval,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 135, "stream": "stdout", "line": "   452\t            }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 136, "stream": "stdout", "line": "   453\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 137, "stream": "stdout", "line": "   454\t    if missing_metric_ids or direction_mismatches or scope_mismatch or eval_protocol_mismatch:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 138, "stream": "stdout", "line": "   455\t        details: dict[str, Any] = {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 139, "stream": "stdout", "line": "   456\t            \"validation_stage\": \"main_experiment\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 140, "stream": "stdout", "line": "   457\t            \"baseline_metric_ids\": required_metric_ids,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 141, "stream": "stdout", "line": "   458\t            \"baseline_metric_details\": baseline_details,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 142, "stream": "stdout", "line": "   459\t            \"missing_metric_ids\": missing_metric_ids,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 143, "stream": "stdout", "line": "   460\t            \"extra_metric_ids\": extra_metric_ids,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 144, "stream": "stdout", "line": "   461\t        }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 145, "stream": "stdout", "line": "   462\t        if direction_mismatches:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 146, "stream": "stdout", "line": "   463\t            details[\"direction_mismatches\"] = direction_mismatches", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 147, "stream": "stdout", "line": "   464\t        if scope_mismatch:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 148, "stream": "stdout", "line": "   465\t            details[\"evaluation_protocol_mismatch\"] = {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 149, "stream": "stdout", "line": "   466\t                \"expected_scope_id\": expected_scope,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 150, "stream": "stdout", "line": "   467\t                \"actual_scope_ids\": actual_scopes,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 151, "stream": "stdout", "line": "   468\t            }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 152, "stream": "stdout", "line": "   469\t        if eval_protocol_mismatch:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 153, "stream": "stdout", "line": "   470\t            details[\"evaluation_protocol_mismatch\"] = eval_protocol_mismatch", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 154, "stream": "stdout", "line": "   471\t        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 155, "stream": "stdout", "line": "   472\t            \"Main experiment must cover every required baseline metric and stay aligned with the canonical evaluation contract.\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 156, "stream": "stdout", "line": "   473\t            error_code=\"main_experiment_metric_validation_failed\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 157, "stream": "stdout", "line": "   474\t            details=details,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 158, "stream": "stdout", "line": "   475\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 159, "stream": "stdout", "line": "   476\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 160, "stream": "stdout", "line": "   477\t    return {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 161, "stream": "stdout", "line": "   478\t        \"baseline_metric_ids\": required_metric_ids,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 162, "stream": "stdout", "line": "   479\t        \"baseline_metric_details\": baseline_details,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 163, "stream": "stdout", "line": "   480\t        \"extra_metric_ids\": extra_metric_ids,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 164, "stream": "stdout", "line": "   481\t    }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 165, "stream": "stdout", "line": "   482\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 166, "stream": "stdout", "line": "   483\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 167, "stream": "stdout", "line": "   484\tdef _normalize_metric_entry(metric: object, *, fallback_id: str | None = None) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 168, "stream": "stdout", "line": "   485\t    if isinstance(metric, str):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 169, "stream": "stdout", "line": "   486\t        metric_id = as_metric_id(metric, fallback=fallback_id)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 170, "stream": "stdout", "line": "   487\t        return {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 171, "stream": "stdout", "line": "   488\t            \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 172, "stream": "stdout", "line": "   489\t            \"label\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 173, "stream": "stdout", "line": "   490\t            \"direction\": infer_metric_direction(metric_id),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 174, "stream": "stdout", "line": "   491\t            \"unit\": None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 175, "stream": "stdout", "line": "   492\t            \"decimals\": None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 176, "stream": "stdout", "line": "   493\t            \"chart_group\": \"default\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 177, "stream": "stdout", "line": "   494\t        }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 178, "stream": "stdout", "line": "   495\t    if not isinstance(metric, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 179, "stream": "stdout", "line": "   496\t        metric_id = as_metric_id(fallback_id)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 180, "stream": "stdout", "line": "   497\t        return {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 181, "stream": "stdout", "line": "   498\t            \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 182, "stream": "stdout", "line": "   499\t            \"label\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 183, "stream": "stdout", "line": "   500\t            \"direction\": infer_metric_direction(metric_id),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 184, "stream": "stdout", "line": "   501\t            \"unit\": None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 185, "stream": "stdout", "line": "   502\t            \"decimals\": None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 186, "stream": "stdout", "line": "   503\t            \"chart_group\": \"default\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 187, "stream": "stdout", "line": "   504\t        }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 188, "stream": "stdout", "line": "   505\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 189, "stream": "stdout", "line": "   506\t    metric_id = as_metric_id(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 190, "stream": "stdout", "line": "   507\t        metric.get(\"metric_id\") or metric.get(\"id\") or metric.get(\"name\") or fallback_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 191, "stream": "stdout", "line": "   508\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 192, "stream": "stdout", "line": "   509\t    direction = normalize_metric_direction(metric.get(\"direction\"), metric_id=metric_id)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 193, "stream": "stdout", "line": "   510\t    decimals_raw = metric.get(\"decimals\")", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 194, "stream": "stdout", "line": "   511\t    decimals = int(decimals_raw) if isinstance(decimals_raw, int) else None", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 195, "stream": "stdout", "line": "   512\t    chart_group = str(metric.get(\"chart_group\") or \"default\").strip() or \"default\"", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 196, "stream": "stdout", "line": "   513\t    return {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 197, "stream": "stdout", "line": "   514\t        **metric,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 198, "stream": "stdout", "line": "   515\t        \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 199, "stream": "stdout", "line": "   516\t        \"label\": str(metric.get(\"label\") or metric_id).strip() or metric_id,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 200, "stream": "stdout", "line": "   517\t        \"direction\": direction,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 201, "stream": "stdout", "line": "   518\t        \"unit\": str(metric.get(\"unit\") or \"\").strip() or None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 202, "stream": "stdout", "line": "   519\t        \"decimals\": decimals,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 203, "stream": "stdout", "line": "   520\t        \"chart_group\": chart_group,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 204, "stream": "stdout", "line": "   521\t    }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 205, "stream": "stdout", "line": "   522\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 206, "stream": "stdout", "line": "   523\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 207, "stream": "stdout", "line": "   524\tdef normalize_metric_contract(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 208, "stream": "stdout", "line": "   525\t    contract: object,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 209, "stream": "stdout", "line": "   526\t    *,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 210, "stream": "stdout", "line": "   527\t    baseline_id: str | None = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 211, "stream": "stdout", "line": "   528\t    metrics_summary: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 212, "stream": "stdout", "line": "   529\t    metric_rows: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 213, "stream": "stdout", "line": "   530\t    primary_metric: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 214, "stream": "stdout", "line": "   531\t    baseline_variants: object = None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 215, "stream": "stdout", "line": "   532\t) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 216, "stream": "stdout", "line": "   533\t    contract_payload = contract if isinstance(contract, dict) else {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 217, "stream": "stdout", "line": "   534\t    metrics_by_id: OrderedDict[str, dict[str, Any]] = OrderedDict()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 218, "stream": "stdout", "line": "   535\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 219, "stream": "stdout", "line": "   536\t    explicit_metrics = contract_payload.get(\"metrics\") if isinstance(contract_payload.get(\"metrics\"), list) else []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 220, "stream": "stdout", "line": "   537\t    for index, metric in enumerate(explicit_metrics):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 221, "stream": "stdout", "line": "   538\t        normalized = _normalize_metric_entry(metric, fallback_id=f\"metric_{index + 1}\")", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 222, "stream": "stdout", "line": "   539\t        metrics_by_id[normalized[\"metric_id\"]] = normalized", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 223, "stream": "stdout", "line": "   540\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 224, "stream": "stdout", "line": "   541\t    summary_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 225, "stream": "stdout", "line": "   542\t    for metric_id in summary_metrics.keys():", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 226, "stream": "stdout", "line": "   543\t        metrics_by_id.setdefault(metric_id, _normalize_metric_entry({}, fallback_id=metric_id))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 227, "stream": "stdout", "line": "   544\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 228, "stream": "stdout", "line": "   545\t    if isinstance(baseline_variants, list):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 229, "stream": "stdout", "line": "   546\t        for variant in baseline_variants:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 230, "stream": "stdout", "line": "   547\t            if not isinstance(variant, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 231, "stream": "stdout", "line": "   548\t                continue", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 232, "stream": "stdout", "line": "   549\t            for metric_id in extract_numeric_metric_map(metrics_summary=variant.get(\"metrics_summary\")).keys():", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 233, "stream": "stdout", "line": "   550\t                metrics_by_id.setdefault(metric_id, _normalize_metric_entry({}, fallback_id=metric_id))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 234, "stream": "stdout", "line": "   551\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 235, "stream": "stdout", "line": "   552\t    primary_metric_id = str(contract_payload.get(\"primary_metric_id\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 236, "stream": "stdout", "line": "   553\t    if not primary_metric_id:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 237, "stream": "stdout", "line": "   554\t        if isinstance(primary_metric, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 238, "stream": "stdout", "line": "   555\t            primary_metric_id = str(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 239, "stream": "stdout", "line": "   556\t                primary_metric.get(\"metric_id\") or primary_metric.get(\"name\") or primary_metric.get(\"id\") or \"\"", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 240, "stream": "stdout", "line": "   557\t            ).strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 241, "stream": "stdout", "line": "   558\t        elif isinstance(primary_metric, str):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 242, "stream": "stdout", "line": "   559\t            primary_metric_id = primary_metric.strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 243, "stream": "stdout", "line": "   560\t    if not primary_metric_id and summary_metrics:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 244, "stream": "stdout", "line": "   561\t        primary_metric_id = next(iter(summary_metrics.keys()))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 245, "stream": "stdout", "line": "   562\t    if not primary_metric_id and metrics_by_id:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 246, "stream": "stdout", "line": "   563\t        primary_metric_id = next(iter(metrics_by_id.keys()))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 247, "stream": "stdout", "line": "   564\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 248, "stream": "stdout", "line": "   565\t    if primary_metric_id:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 249, "stream": "stdout", "line": "   566\t        metrics_by_id.setdefault(primary_metric_id, _normalize_metric_entry({}, fallback_id=primary_metric_id))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 250, "stream": "stdout", "line": "   567\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 251, "stream": "stdout", "line": "   568\t    preserved_top_level = {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 252, "stream": "stdout", "line": "   569\t        key: value", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 253, "stream": "stdout", "line": "   570\t        for key, value in contract_payload.items()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 254, "stream": "stdout", "line": "   571\t        if key not in {\"contract_id\", \"primary_metric_id\", \"metrics\"}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 255, "stream": "stdout", "line": "   572\t    }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 256, "stream": "stdout", "line": "   573\t    return {", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 257, "stream": "stdout", "line": "   574\t        **preserved_top_level,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 258, "stream": "stdout", "line": "   575\t        \"contract_id\": str(contract_payload.get(\"contract_id\") or baseline_id or \"default\").strip() or \"default\",", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 259, "stream": "stdout", "line": "   576\t        \"primary_metric_id\": primary_metric_id or None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 260, "stream": "stdout", "line": "   577\t        \"metrics\": list(metrics_by_id.values()),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 261, "stream": "stdout", "line": "   578\t    }", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 262, "stream": "stdout", "line": "   579\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 263, "stream": "stdout", "line": "   580\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 264, "stream": "stdout", "line": "   581\tdef selected_baseline_metrics(entry: dict[str, Any] | None, selected_variant_id: str | None = None) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 265, "stream": "stdout", "line": "   582\t    if not isinstance(entry, dict) or not entry:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 266, "stream": "stdout", "line": "   583\t        return {}", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 267, "stream": "stdout", "line": "   584\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 268, "stream": "stdout", "line": "   585\t    def with_primary_metric(summary: dict[str, float], primary_metric: object) -> dict[str, float]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 269, "stream": "stdout", "line": "   586\t        resolved = OrderedDict(summary)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 270, "stream": "stdout", "line": "   587\t        if isinstance(primary_metric, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 271, "stream": "stdout", "line": "   588\t            metric_id = str(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 272, "stream": "stdout", "line": "   589\t                primary_metric.get(\"metric_id\") or primary_metric.get(\"name\") or primary_metric.get(\"id\") or \"\"", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 273, "stream": "stdout", "line": "   590\t            ).strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 274, "stream": "stdout", "line": "   591\t            value = to_number(primary_metric.get(\"value\"))", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 275, "stream": "stdout", "line": "   592\t            if metric_id and value is not None and metric_id not in resolved:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 276, "stream": "stdout", "line": "   593\t                resolved[metric_id] = value", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 277, "stream": "stdout", "line": "   594\t        return dict(resolved)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 278, "stream": "stdout", "line": "   595\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 279, "stream": "stdout", "line": "   596\t    variants = entry.get(\"baseline_variants\") if isinstance(entry.get(\"baseline_variants\"), list) else []", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 280, "stream": "stdout", "line": "   597\t    target_id = str(selected_variant_id or entry.get(\"default_variant_id\") or \"\").strip()", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 281, "stream": "stdout", "line": "   598\t    selected_variant = None", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 282, "stream": "stdout", "line": "   599\t    if target_id:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 283, "stream": "stdout", "line": "   600\t        selected_variant = next(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 284, "stream": "stdout", "line": "   601\t            (item for item in variants if isinstance(item, dict) and str(item.get(\"variant_id\") or \"\").strip() == target_id),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 285, "stream": "stdout", "line": "   602\t            None,", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 286, "stream": "stdout", "line": "   603\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 287, "stream": "stdout", "line": "   604\t    if selected_variant is None and variants:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 288, "stream": "stdout", "line": "   605\t        selected_variant = next((item for item in variants if isinstance(item, dict)), None)", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 289, "stream": "stdout", "line": "   606\t    if isinstance(selected_variant, dict):", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 290, "stream": "stdout", "line": "   607\t        summary = with_primary_metric(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 291, "stream": "stdout", "line": "   608\t            extract_numeric_metric_map(metrics_summary=selected_variant.get(\"metrics_summary\")),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 292, "stream": "stdout", "line": "   609\t            selected_variant.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 293, "stream": "stdout", "line": "   610\t        )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 294, "stream": "stdout", "line": "   611\t        if summary:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 295, "stream": "stdout", "line": "   612\t            return summary", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 296, "stream": "stdout", "line": "   613\t    return with_primary_metric(", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 297, "stream": "stdout", "line": "   614\t        extract_numeric_metric_map(metrics_summary=entry.get(\"metrics_summary\")),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 298, "stream": "stdout", "line": "   615\t        entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 299, "stream": "stdout", "line": "   616\t    )", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 300, "stream": "stdout", "line": "   617\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 301, "stream": "stdout", "line": "   618\t", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 302, "stream": "stdout", "line": "   619\tdef baseline_metric_lines(entry: dict[str, Any] | None, selected_variant_id: str | None = None) -> list[dict[str, Any]]:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 303, "stream": "stdout", "line": "   620\t    if not isinstance(entry, dict) or not entry:", "timestamp": "2026-04-06T18:13:46+00:00"}
+{"seq": 304, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-8c8fdd59 ts=2026-04-06T18:13:46+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:13:46+00:00"}

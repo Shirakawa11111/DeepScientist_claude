@@ -3,7 +3,7 @@
 ## Identity
 
 - baseline id: `hbn-local-poc-20260406`
-- route: `import`
+- route: `import + remote smoke verification`
 - owner stage: `baseline`
 
 ## Core
@@ -11,17 +11,18 @@
 - [x] baseline object and route are explicit
 - [x] dataset / split and metric contract are explicit enough to judge comparability
 - [x] `PLAN.md` captures the command path, expected outputs, acceptance condition, and fallback
-- [ ] smoke decision is explicit:
-  - fresh smoke rerun is under monitoring through an import-time diagnostic after two silent-start launches
-- [ ] real validation/run decision is explicit:
-  - keep the current closed-loop sw-like single artifact as audited evidence first, then decide whether a rerun is still worth the cost after smoke trust is established
+- [x] smoke decision is explicit:
+  - remote direct LAMMPS smoke is the active verification route
+  - use the staged `sw_like_single` h-BN ExTeP case and the user-provided `64` MPI x `2` OMP command shape
+- [x] real validation/run decision is explicit:
+  - this remote smoke is the current real validation step because it directly exercises the LAMMPS minimization path that the imported baseline depends on
 - [x] expected result files and required metrics are checked
-- [ ] baseline is accepted, blocked, or waived with a durable note
+- [x] baseline is accepted, blocked, or waived with a durable note
 
 ## Closeout
 
-- [ ] concise `1-2` sentence baseline summary written
-- [ ] next stage named explicitly
+- [x] concise `1-2` sentence baseline summary written
+- [x] next stage named explicitly
 
 ## Optional Expansion
 
@@ -33,9 +34,9 @@
 - [x] working directory confirmed
 - [x] environment route chosen
 - [x] key dependencies checked
-- [ ] model / data download path confirmed
+- [x] model / data download path confirmed
 - [ ] fallback source recorded for critical downloads
 - [x] monitoring cadence started
 - [x] health signals confirmed
 - [x] any execution deviation reflected back into `PLAN.md`
-- [ ] verification note written
+- [x] verification note written

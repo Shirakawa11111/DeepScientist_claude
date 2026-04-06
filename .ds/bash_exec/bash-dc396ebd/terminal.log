@@ -1,0 +1,5 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-dc396ebd ts=2026-04-06T18:02:21+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406
+/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406/sw_like_single
+/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406/sw_like_single/sw_like_motif_analysis
+__DS_BASH_STATUS__ status=completed bash_id=bash-dc396ebd ts=2026-04-06T18:02:22+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

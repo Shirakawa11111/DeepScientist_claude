@@ -1,0 +1,216 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-4300ff8f ts=2026-04-06T18:13:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+    37	def to_number(value: object) -> float | None:
+    38	    if value is None or isinstance(value, bool):
+    39	        return None
+    40	    if isinstance(value, (int, float)):
+    41	        return float(value)
+    42	    text = str(value).strip()
+    43	    if not text:
+    44	        return None
+    45	    try:
+    46	        return float(text)
+    47	    except ValueError:
+    48	        return None
+    49	
+    50	
+    51	def infer_metric_direction(metric_id: str) -> str:
+    52	    normalized = metric_id.strip().lower()
+    53	    if any(token in normalized for token in ("loss", "error", "wer", "cer", "perplex", "latency", "time")):
+    54	        return "minimize"
+    55	    return "maximize"
+    56	
+    57	
+    58	def normalize_metric_direction(value: object, *, metric_id: str | None = None) -> str:
+    59	    text = str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+    60	    if text in {"maximize", "max", "higher", "higher_better", "more_is_better", "greater_is_better"}:
+    61	        return "maximize"
+    62	    if text in {"minimize", "min", "lower", "lower_better", "less_is_better", "smaller_is_better"}:
+    63	        return "minimize"
+    64	    if metric_id:
+    65	        return infer_metric_direction(metric_id)
+    66	    return "maximize"
+    67	
+    68	
+    69	def normalize_metrics_summary(summary: object) -> dict[str, Any]:
+    70	    if not isinstance(summary, dict):
+    71	        return {}
+    72	    normalized: dict[str, Any] = {}
+    73	    for key, value in summary.items():
+    74	        metric_id = str(key or "").strip()
+    75	        if not metric_id:
+    76	            continue
+    77	        normalized[metric_id] = value
+    78	    return normalized
+    79	
+    80	
+    81	def flatten_metric_leaf_map(summary: object, *, separator: str = ".") -> dict[str, Any]:
+    82	    flattened: OrderedDict[str, Any] = OrderedDict()
+    83	
+    84	    def visit(value: object, path: tuple[str, ...]) -> None:
+    85	        if isinstance(value, dict):
+    86	            for key, child in value.items():
+    87	                normalized_key = str(key or "").strip()
+    88	                if not normalized_key:
+    89	                    continue
+    90	                visit(child, (*path, normalized_key))
+    91	            return
+    92	        if path:
+    93	            flattened[separator.join(path)] = value
+    94	
+    95	    if isinstance(summary, dict):
+    96	        for key, value in summary.items():
+    97	            normalized_key = str(key or "").strip()
+    98	            if not normalized_key:
+    99	                continue
+   100	            visit(value, (normalized_key,))
+   101	    return dict(flattened)
+   102	
+   103	
+   104	def _resolve_origin_path_value(summary: object, origin_path: object) -> Any:
+   105	    if not isinstance(summary, dict):
+   106	        return None
+   107	    normalized_path = str(origin_path or "").strip().replace("/", ".")
+   108	    if not normalized_path:
+   109	        return None
+   110	    current: Any = summary
+   111	    for part in normalized_path.split("."):
+   112	        normalized_part = str(part or "").strip()
+   113	        if not normalized_part:
+   114	            continue
+   115	        if not isinstance(current, dict) or normalized_part not in current:
+   116	            return None
+   117	        current = current[normalized_part]
+   118	    return current
+   119	
+   120	
+   121	def _metric_explanation_fields(metric: dict[str, Any]) -> dict[str, str | None]:
+   122	    description = str(metric.get("description") or metric.get("explanation") or "").strip() or None
+   123	    derivation = str(metric.get("derivation") or metric.get("how_derived") or "").strip() or None
+   124	    source_ref = str(metric.get("source_ref") or metric.get("source") or "").strip() or None
+   125	    origin_path = str(metric.get("origin_path") or metric.get("source_path") or "").strip() or None
+   126	    return {
+   127	        "description": description,
+   128	        "derivation": derivation,
+   129	        "source_ref": source_ref,
+   130	        "origin_path": origin_path,
+   131	    }
+   132	
+   133	
+   134	def resolve_metric_value_from_summary(
+   135	    metric_id: str,
+   136	    *,
+   137	    metrics_summary: object = None,
+   138	    primary_metric: object = None,
+   139	    origin_path: object = None,
+   140	) -> float | None:
+   141	    normalized_metric_id = str(metric_id or "").strip()
+   142	    if not normalized_metric_id:
+   143	        return None
+   144	    summary = normalize_metrics_summary(metrics_summary)
+   145	    direct_value = summary.get(normalized_metric_id)
+   146	    direct_number = to_number(direct_value)
+   147	    if direct_number is not None:
+   148	        return direct_number
+   149	    origin_value = _resolve_origin_path_value(metrics_summary, origin_path)
+   150	    origin_number = to_number(origin_value)
+   151	    if origin_number is not None:
+   152	        return origin_number
+   153	    if isinstance(primary_metric, dict):
+   154	        primary_metric_id = str(
+   155	            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+   156	        ).strip()
+   157	        if primary_metric_id == normalized_metric_id:
+   158	            primary_number = to_number(primary_metric.get("value"))
+   159	            if primary_number is not None:
+   160	                return primary_number
+   161	    elif isinstance(primary_metric, str) and primary_metric.strip() == normalized_metric_id:
+   162	        return None
+   163	    return None
+   164	
+   165	
+   166	def canonicalize_baseline_submission(
+   167	    *,
+   168	    metric_contract: object,
+   169	    metrics_summary: object = None,
+   170	    primary_metric: object = None,
+   171	) -> dict[str, Any]:
+   172	    contract_payload = metric_contract if isinstance(metric_contract, dict) else {}
+   173	    explicit_metrics = contract_payload.get("metrics") if isinstance(contract_payload.get("metrics"), list) else []
+   174	    normalized_contract = normalize_metric_contract(
+   175	        contract_payload,
+   176	        metrics_summary=None,
+   177	        primary_metric=primary_metric,
+   178	    )
+   179	    canonical_metrics: OrderedDict[str, float] = OrderedDict()
+   180	    metric_details: list[dict[str, Any]] = []
+   181	    unresolved_metric_ids: list[str] = []
+   182	
+   183	    if explicit_metrics:
+   184	        for metric in normalized_contract.get("metrics", []):
+   185	            if not isinstance(metric, dict):
+   186	                continue
+   187	            metric_id = str(metric.get("metric_id") or "").strip()
+   188	            if not metric_id:
+   189	                continue
+   190	            explanation = _metric_explanation_fields(metric)
+   191	            value = resolve_metric_value_from_summary(
+   192	                metric_id,
+   193	                metrics_summary=metrics_summary,
+   194	                primary_metric=primary_metric,
+   195	                origin_path=explanation.get("origin_path"),
+   196	            )
+   197	            required = bool(metric.get("required", True))
+   198	            detail = {
+   199	                **metric,
+   200	                "metric_id": metric_id,
+   201	                "required": required,
+   202	                **explanation,
+   203	            }
+   204	            if value is None:
+   205	                if required:
+   206	                    unresolved_metric_ids.append(metric_id)
+   207	                detail["value"] = None
+   208	            else:
+   209	                canonical_metrics[metric_id] = value
+   210	                detail["value"] = value
+   211	            metric_details.append(detail)
+   212	    else:
+   213	        for metric_id, value in extract_numeric_metric_map(metrics_summary=metrics_summary).items():
+   214	            canonical_metrics[metric_id] = value
+   215	            metric_details.append(
+   216	                {
+   217	                    "metric_id": metric_id,
+   218	                    "required": True,
+   219	                    "description": None,
+   220	                    "derivation": None,
+   221	                    "source_ref": None,
+   222	                    "origin_path": None,
+   223	                    "value": value,
+   224	                }
+   225	            )
+   226	
+   227	    return {
+   228	        "metric_contract": normalized_contract,
+   229	        "metrics_summary": dict(canonical_metrics),
+   230	        "metric_details": metric_details,
+   231	        "unresolved_metric_ids": unresolved_metric_ids,
+   232	        "source_leaf_map": flatten_metric_leaf_map(metrics_summary),
+   233	    }
+   234	
+   235	
+   236	def validate_baseline_metric_contract_submission(
+   237	    *,
+   238	    metric_contract: object,
+   239	    metrics_summary: object = None,
+   240	    primary_metric: object = None,
+   241	) -> dict[str, Any]:
+   242	    canonical = canonicalize_baseline_submission(
+   243	        metric_contract=metric_contract,
+   244	        metrics_summary=metrics_summary,
+   245	        primary_metric=primary_metric,
+   246	    )
+   247	    normalized_contract = canonical["metric_contract"]
+   248	    metric_details = canonical["metric_details"]
+   249	    canonical_metrics = canonical["metrics_summary"]
+   250	    explicit_metrics = normalized_contract.get("metrics") if isinstance(normalized_contract.get("metrics"), list) else []
+__DS_BASH_STATUS__ status=completed bash_id=bash-4300ff8f ts=2026-04-06T18:13:45+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

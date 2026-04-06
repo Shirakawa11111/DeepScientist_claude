@@ -1,0 +1,4 @@
+host=nanolab2023
+pwd=/home/rc/deepscientist/hbn-local-poc-20260406-remote-smoke/sw_like_single
+mpi_ranks=64
+omp_threads=2

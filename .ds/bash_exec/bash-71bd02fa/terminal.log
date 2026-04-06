@@ -1,0 +1,161 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-71bd02fa ts=2026-04-06T18:12:35+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+    def _apply_metric_directions_to_contract(
+        self,
+        *,
+        metric_contract: object,
+        metric_directions: object,
+        baseline_id: str | None = None,
+        metrics_summary: object = None,
+        metric_rows: object = None,
+        primary_metric: object = None,
+        baseline_variants: object = None,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        normalized_contract = normalize_metric_contract(
+            metric_contract,
+            baseline_id=baseline_id,
+            metrics_summary=metrics_summary,
+            metric_rows=metric_rows,
+            primary_metric=primary_metric,
+            baseline_variants=baseline_variants,
+        )
+        normalized_primary_metric = dict(primary_metric or {}) if isinstance(primary_metric, dict) else None
+        overrides = self._normalize_metric_directions(metric_directions)
+        if not overrides:
+            return normalized_contract, normalized_primary_metric
+
+        metrics_by_id: dict[str, dict[str, Any]] = {}
+        ordered_metric_ids: list[str] = []
+        for raw_metric in normalized_contract.get("metrics", []):
+            if not isinstance(raw_metric, dict):
+                continue
+            metric_id = str(raw_metric.get("metric_id") or "").strip()
+            if not metric_id:
+                continue
+            metrics_by_id[metric_id] = dict(raw_metric)
+            ordered_metric_ids.append(metric_id)
+        for metric_id, direction in overrides.items():
+            current = metrics_by_id.get(metric_id)
+            if current is None:
+                current = {
+                    "metric_id": metric_id,
+                    "label": metric_id,
+                    "direction": direction,
+                    "unit": None,
+                    "decimals": None,
+                    "chart_group": "default",
+                }
+                ordered_metric_ids.append(metric_id)
+            else:
+                current = {
+                    **current,
+                    "direction": direction,
+                }
+            metrics_by_id[metric_id] = current
+
+        primary_metric_id = str(
+            (normalized_primary_metric or {}).get("metric_id")
+            or (normalized_primary_metric or {}).get("name")
+            or (normalized_primary_metric or {}).get("id")
+            or normalized_contract.get("primary_metric_id")
+            or ""
+        ).strip()
+        if normalized_primary_metric and primary_metric_id in overrides:
+            normalized_primary_metric = {
+                **normalized_primary_metric,
+                "direction": overrides[primary_metric_id],
+            }
+
+        return {
+            **normalized_contract,
+            "metrics": [metrics_by_id[metric_id] for metric_id in ordered_metric_ids if metric_id in metrics_by_id],
+        }, normalized_primary_metric
+
+    def _merge_run_metric_contract(
+        self,
+        *,
+        baseline_metric_contract: object,
+        baseline_primary_metric: object,
+        baseline_variants: object,
+        run_metric_contract: object,
+        metrics_summary: object,
+        metric_rows: object,
+        baseline_id: str | None = None,
+    ) -> dict[str, Any]:
+        baseline_contract = normalize_metric_contract(
+            baseline_metric_contract,
+            baseline_id=baseline_id,
+            metrics_summary=metrics_summary,
+            metric_rows=metric_rows,
+            primary_metric=baseline_primary_metric,
+            baseline_variants=baseline_variants,
+        )
+        if not isinstance(run_metric_contract, dict) or not run_metric_contract:
+            return baseline_contract
+
+        overlay_contract = normalize_metric_contract(
+            run_metric_contract,
+            baseline_id=baseline_id,
+            metrics_summary=metrics_summary,
+            metric_rows=metric_rows,
+            primary_metric=baseline_contract.get("primary_metric_id"),
+        )
+        overlay_metrics: dict[str, dict[str, Any]] = {}
+        for raw_metric in overlay_contract.get("metrics", []):
+            if not isinstance(raw_metric, dict):
+                continue
+            metric_id = str(raw_metric.get("metric_id") or "").strip()
+            if metric_id:
+                overlay_metrics[metric_id] = raw_metric
+
+        merged_metrics: list[dict[str, Any]] = []
+        seen_metric_ids: set[str] = set()
+        for raw_metric in baseline_contract.get("metrics", []):
+            if not isinstance(raw_metric, dict):
+                continue
+            metric_id = str(raw_metric.get("metric_id") or "").strip()
+            if not metric_id:
+                continue
+            patch = overlay_metrics.get(metric_id) or {}
+            merged = dict(raw_metric)
+            for field in (
+                "label",
+                "unit",
+                "decimals",
+                "chart_group",
+                "description",
+                "derivation",
+                "source_ref",
+                "required",
+                "origin_path",
+            ):
+                value = patch.get(field)
+                if value is None:
+                    continue
+                if isinstance(value, str) and not value.strip():
+                    continue
+                merged[field] = value
+            merged_metrics.append(merged)
+            seen_metric_ids.add(metric_id)
+
+        for metric_id, raw_metric in overlay_metrics.items():
+            if metric_id in seen_metric_ids:
+                continue
+            merged_metrics.append(dict(raw_metric))
+
+        merged_contract = {
+            **baseline_contract,
+            "metrics": merged_metrics,
+        }
+        if not merged_contract.get("evaluation_protocol") and overlay_contract.get("evaluation_protocol") is not None:
+            merged_contract["evaluation_protocol"] = overlay_contract.get("evaluation_protocol")
+        for key, value in overlay_contract.items():
+            if key in {"contract_id", "primary_metric_id", "metrics", "evaluation_protocol"}:
+                continue
+            if key not in merged_contract and value is not None:
+                merged_contract[key] = value
+        return merged_contract
+
+    def _workspace_root_for(self, quest_root: Path, workspace_root: Path | None = None) -> Path:
+        if workspace_root is not None:
+            return workspace_root
+__DS_BASH_STATUS__ status=completed bash_id=bash-71bd02fa ts=2026-04-06T18:12:35+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

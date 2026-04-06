@@ -1,0 +1,143 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-b86d90c1 ts=2026-04-06T18:12:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 2, "stream": "stdout", "line": "                    \"derivation\": None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 3, "stream": "stdout", "line": "                    \"source_ref\": None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 4, "stream": "stdout", "line": "                    \"origin_path\": None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 5, "stream": "stdout", "line": "                    \"value\": value,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 6, "stream": "stdout", "line": "                }", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 7, "stream": "stdout", "line": "            )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 8, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 9, "stream": "stdout", "line": "    return {", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 10, "stream": "stdout", "line": "        \"metric_contract\": normalized_contract,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 11, "stream": "stdout", "line": "        \"metrics_summary\": dict(canonical_metrics),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 12, "stream": "stdout", "line": "        \"metric_details\": metric_details,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 13, "stream": "stdout", "line": "        \"unresolved_metric_ids\": unresolved_metric_ids,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 14, "stream": "stdout", "line": "        \"source_leaf_map\": flatten_metric_leaf_map(metrics_summary),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 15, "stream": "stdout", "line": "    }", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 16, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 17, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 18, "stream": "stdout", "line": "def validate_baseline_metric_contract_submission(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 19, "stream": "stdout", "line": "    *,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 20, "stream": "stdout", "line": "    metric_contract: object,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 21, "stream": "stdout", "line": "    metrics_summary: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 22, "stream": "stdout", "line": "    primary_metric: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 23, "stream": "stdout", "line": ") -> dict[str, Any]:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 24, "stream": "stdout", "line": "    canonical = canonicalize_baseline_submission(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 25, "stream": "stdout", "line": "        metric_contract=metric_contract,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 26, "stream": "stdout", "line": "        metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 27, "stream": "stdout", "line": "        primary_metric=primary_metric,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 28, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 29, "stream": "stdout", "line": "    normalized_contract = canonical[\"metric_contract\"]", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 30, "stream": "stdout", "line": "    metric_details = canonical[\"metric_details\"]", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 31, "stream": "stdout", "line": "    canonical_metrics = canonical[\"metrics_summary\"]", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 32, "stream": "stdout", "line": "    explicit_metrics = normalized_contract.get(\"metrics\") if isinstance(normalized_contract.get(\"metrics\"), list) else []", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 33, "stream": "stdout", "line": "    if not explicit_metrics:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 34, "stream": "stdout", "line": "        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 35, "stream": "stdout", "line": "            \"Baseline metric contract must define explicit metric entries for every canonical metric.\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 36, "stream": "stdout", "line": "            error_code=\"baseline_metric_contract_missing_entries\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 37, "stream": "stdout", "line": "            details={", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 38, "stream": "stdout", "line": "                \"validation_stage\": \"baseline\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 39, "stream": "stdout", "line": "                \"baseline_metric_ids\": [],", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 40, "stream": "stdout", "line": "                \"baseline_metric_details\": metric_details,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 41, "stream": "stdout", "line": "                \"source_metric_paths\": sorted(canonical[\"source_leaf_map\"].keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 42, "stream": "stdout", "line": "            },", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 43, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 44, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 45, "stream": "stdout", "line": "    missing_explanations: list[dict[str, Any]] = []", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 46, "stream": "stdout", "line": "    for detail in metric_details:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 47, "stream": "stdout", "line": "        if not isinstance(detail, dict):", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 48, "stream": "stdout", "line": "            continue", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 49, "stream": "stdout", "line": "        missing_fields: list[str] = []", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 50, "stream": "stdout", "line": "        if not str(detail.get(\"description\") or \"\").strip():", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 51, "stream": "stdout", "line": "            missing_fields.append(\"description\")", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 52, "stream": "stdout", "line": "        if not (str(detail.get(\"derivation\") or \"\").strip() or str(detail.get(\"origin_path\") or \"\").strip()):", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 53, "stream": "stdout", "line": "            missing_fields.append(\"derivation_or_origin_path\")", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 54, "stream": "stdout", "line": "        if not str(detail.get(\"source_ref\") or \"\").strip():", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 55, "stream": "stdout", "line": "            missing_fields.append(\"source_ref\")", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 56, "stream": "stdout", "line": "        if missing_fields:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 57, "stream": "stdout", "line": "            missing_explanations.append(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 58, "stream": "stdout", "line": "                {", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 59, "stream": "stdout", "line": "                    \"metric_id\": detail.get(\"metric_id\"),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 60, "stream": "stdout", "line": "                    \"missing_fields\": missing_fields,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 61, "stream": "stdout", "line": "                    \"detail\": detail,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 62, "stream": "stdout", "line": "                }", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 63, "stream": "stdout", "line": "            )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 64, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 65, "stream": "stdout", "line": "    if canonical[\"unresolved_metric_ids\"]:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 66, "stream": "stdout", "line": "        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 67, "stream": "stdout", "line": "            \"Baseline metric contract is missing canonical values for one or more required metrics.\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 68, "stream": "stdout", "line": "            error_code=\"baseline_metric_values_missing\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 69, "stream": "stdout", "line": "            details={", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 70, "stream": "stdout", "line": "                \"validation_stage\": \"baseline\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 71, "stream": "stdout", "line": "                \"missing_metric_ids\": canonical[\"unresolved_metric_ids\"],", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 72, "stream": "stdout", "line": "                \"baseline_metric_ids\": list(canonical_metrics.keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 73, "stream": "stdout", "line": "                \"baseline_metric_details\": metric_details,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 74, "stream": "stdout", "line": "                \"source_metric_paths\": sorted(canonical[\"source_leaf_map\"].keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 75, "stream": "stdout", "line": "            },", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 76, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 77, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 78, "stream": "stdout", "line": "    if missing_explanations:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 79, "stream": "stdout", "line": "        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 80, "stream": "stdout", "line": "            \"Baseline metric contract must explain every canonical metric with description, derivation/origin path, and source reference.\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 81, "stream": "stdout", "line": "            error_code=\"baseline_metric_explanations_missing\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 82, "stream": "stdout", "line": "            details={", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 83, "stream": "stdout", "line": "                \"validation_stage\": \"baseline\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 84, "stream": "stdout", "line": "                \"baseline_metric_ids\": list(canonical_metrics.keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 85, "stream": "stdout", "line": "                \"baseline_metric_details\": metric_details,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 86, "stream": "stdout", "line": "                \"missing_explanations\": missing_explanations,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 87, "stream": "stdout", "line": "                \"source_metric_paths\": sorted(canonical[\"source_leaf_map\"].keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 88, "stream": "stdout", "line": "            },", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 89, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 90, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 91, "stream": "stdout", "line": "    if not canonical_metrics:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 92, "stream": "stdout", "line": "        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 93, "stream": "stdout", "line": "            \"Baseline metric contract did not yield any canonical numeric metrics.\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 94, "stream": "stdout", "line": "            error_code=\"baseline_metric_contract_empty\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 95, "stream": "stdout", "line": "            details={", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 96, "stream": "stdout", "line": "                \"validation_stage\": \"baseline\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 97, "stream": "stdout", "line": "                \"baseline_metric_ids\": [],", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 98, "stream": "stdout", "line": "                \"baseline_metric_details\": metric_details,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 99, "stream": "stdout", "line": "                \"source_metric_paths\": sorted(canonical[\"source_leaf_map\"].keys()),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 100, "stream": "stdout", "line": "            },", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 101, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 102, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 103, "stream": "stdout", "line": "    return canonical", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 104, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 105, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 106, "stream": "stdout", "line": "def validate_main_experiment_against_baseline_contract(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 107, "stream": "stdout", "line": "    *,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 108, "stream": "stdout", "line": "    baseline_contract_payload: object,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 109, "stream": "stdout", "line": "    run_metric_contract: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 110, "stream": "stdout", "line": "    metric_rows: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 111, "stream": "stdout", "line": "    metrics_summary: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 112, "stream": "stdout", "line": "    dataset_scope: object = None,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 113, "stream": "stdout", "line": ") -> dict[str, Any]:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 114, "stream": "stdout", "line": "    baseline_payload = baseline_contract_payload if isinstance(baseline_contract_payload, dict) else {}", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 115, "stream": "stdout", "line": "    if not baseline_payload:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 116, "stream": "stdout", "line": "        raise MetricContractValidationError(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 117, "stream": "stdout", "line": "            \"Canonical baseline metric contract JSON is missing, so main-experiment metric validation cannot run.\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 118, "stream": "stdout", "line": "            error_code=\"baseline_metric_contract_json_missing\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 119, "stream": "stdout", "line": "            details={", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 120, "stream": "stdout", "line": "                \"validation_stage\": \"main_experiment\",", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 121, "stream": "stdout", "line": "                \"baseline_metric_ids\": [],", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 122, "stream": "stdout", "line": "                \"baseline_metric_details\": [],", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 123, "stream": "stdout", "line": "            },", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 124, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 125, "stream": "stdout", "line": "    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get(\"metrics_summary\"))", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 126, "stream": "stdout", "line": "    baseline_contract = normalize_metric_contract(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 127, "stream": "stdout", "line": "        baseline_payload.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 128, "stream": "stdout", "line": "        metrics_summary=baseline_metrics_summary,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 129, "stream": "stdout", "line": "        primary_metric=baseline_payload.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 130, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 131, "stream": "stdout", "line": "    baseline_details = []", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 132, "stream": "stdout", "line": "    required_metric_ids: list[str] = []", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 133, "stream": "stdout", "line": "    baseline_meta_map = extract_metric_meta_map(", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 134, "stream": "stdout", "line": "        metric_contract=baseline_contract,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 135, "stream": "stdout", "line": "        metrics_summary=baseline_metrics_summary,", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 136, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 137, "stream": "stdout", "line": "    for metric in baseline_contract.get(\"metrics\", []):", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 138, "stream": "stdout", "line": "        if not isinstance(metric, dict):", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 139, "stream": "stdout", "line": "            continue", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 140, "stream": "stdout", "line": "        metric_id = str(metric.get(\"metric_id\") or \"\").strip()", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 141, "stream": "stdout", "line": "        if not metric_id or metric_id not in baseline_metrics_summary:", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 142, "stream": "stdout", "line": "            continue", "timestamp": "2026-04-06T18:12:00+00:00"}
+{"seq": 143, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-b86d90c1 ts=2026-04-06T18:12:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:12:00+00:00"}

@@ -1,0 +1,83 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-70903f60 ts=2026-04-06T18:13:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+    primary_metric: object = None,
+) -> dict[str, Any]:
+    contract_payload = metric_contract if isinstance(metric_contract, dict) else {}
+    explicit_metrics = contract_payload.get("metrics") if isinstance(contract_payload.get("metrics"), list) else []
+    normalized_contract = normalize_metric_contract(
+        contract_payload,
+        metrics_summary=None,
+        primary_metric=primary_metric,
+    )
+    canonical_metrics: OrderedDict[str, float] = OrderedDict()
+    metric_details: list[dict[str, Any]] = []
+    unresolved_metric_ids: list[str] = []
+
+    if explicit_metrics:
+        for metric in normalized_contract.get("metrics", []):
+            if not isinstance(metric, dict):
+                continue
+            metric_id = str(metric.get("metric_id") or "").strip()
+            if not metric_id:
+                continue
+            explanation = _metric_explanation_fields(metric)
+            value = resolve_metric_value_from_summary(
+                metric_id,
+                metrics_summary=metrics_summary,
+                primary_metric=primary_metric,
+                origin_path=explanation.get("origin_path"),
+            )
+            required = bool(metric.get("required", True))
+            detail = {
+                **metric,
+                "metric_id": metric_id,
+                "required": required,
+                **explanation,
+            }
+            if value is None:
+                if required:
+                    unresolved_metric_ids.append(metric_id)
+                detail["value"] = None
+            else:
+                canonical_metrics[metric_id] = value
+                detail["value"] = value
+            metric_details.append(detail)
+    else:
+        for metric_id, value in extract_numeric_metric_map(metrics_summary=metrics_summary).items():
+            canonical_metrics[metric_id] = value
+            metric_details.append(
+                {
+                    "metric_id": metric_id,
+                    "required": True,
+                    "description": None,
+                    "derivation": None,
+                    "source_ref": None,
+                    "origin_path": None,
+                    "value": value,
+                }
+            )
+
+    return {
+        "metric_contract": normalized_contract,
+        "metrics_summary": dict(canonical_metrics),
+        "metric_details": metric_details,
+        "unresolved_metric_ids": unresolved_metric_ids,
+        "source_leaf_map": flatten_metric_leaf_map(metrics_summary),
+    }
+
+
+def validate_baseline_metric_contract_submission(
+    *,
+    metric_contract: object,
+    metrics_summary: object = None,
+    primary_metric: object = None,
+) -> dict[str, Any]:
+    canonical = canonicalize_baseline_submission(
+        metric_contract=metric_contract,
+        metrics_summary=metrics_summary,
+        primary_metric=primary_metric,
+    )
+    normalized_contract = canonical["metric_contract"]
+    metric_details = canonical["metric_details"]
+    canonical_metrics = canonical["metrics_summary"]
+    explicit_metrics = normalized_contract.get("metrics") if isinstance(normalized_contract.get("metrics"), list) else []
+__DS_BASH_STATUS__ status=completed bash_id=bash-70903f60 ts=2026-04-06T18:13:02+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

@@ -1,0 +1,9 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-cbb94684 ts=2026-04-06T18:12:50+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+37:def to_number(value: object) -> float | None:
+51:def infer_metric_direction(metric_id: str) -> str:
+58:def normalize_metric_direction(value: object, *, metric_id: str | None = None) -> str:
+69:def normalize_metrics_summary(summary: object) -> dict[str, Any]:
+121:def _metric_explanation_fields(metric: dict[str, Any]) -> dict[str, str | None]:
+134:def resolve_metric_value_from_summary(
+865:def normalize_metric_rows(
+__DS_BASH_STATUS__ status=completed bash_id=bash-cbb94684 ts=2026-04-06T18:12:51+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

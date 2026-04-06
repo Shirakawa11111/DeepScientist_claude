@@ -1,0 +1,232 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-de929971 ts=2026-04-06T18:13:43+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:13:43+00:00"}
+{"seq": 2, "stream": "stdout", "line": " 10381\t    def confirm_baseline(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 3, "stream": "stdout", "line": " 10382\t        self,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 4, "stream": "stdout", "line": " 10383\t        quest_root: Path,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 5, "stream": "stdout", "line": " 10384\t        *,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 6, "stream": "stdout", "line": " 10385\t        baseline_path: str,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 7, "stream": "stdout", "line": " 10386\t        comment: str | dict[str, Any] | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 8, "stream": "stdout", "line": " 10387\t        baseline_id: str | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 9, "stream": "stdout", "line": " 10388\t        variant_id: str | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 10, "stream": "stdout", "line": " 10389\t        summary: str | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 11, "stream": "stdout", "line": " 10390\t        baseline_kind: str | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 12, "stream": "stdout", "line": " 10391\t        metric_contract: dict[str, Any] | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 13, "stream": "stdout", "line": " 10392\t        metric_directions: dict[str, str] | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 14, "stream": "stdout", "line": " 10393\t        metrics_summary: dict[str, Any] | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 15, "stream": "stdout", "line": " 10394\t        primary_metric: dict[str, Any] | None = None,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 16, "stream": "stdout", "line": " 10395\t        auto_advance: bool = True,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 17, "stream": "stdout", "line": " 10396\t        strict_metric_contract: bool = False,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 18, "stream": "stdout", "line": " 10397\t    ) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 19, "stream": "stdout", "line": " 10398\t        resolved = self._resolve_baseline_path(quest_root, baseline_path, baseline_id=baseline_id)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 20, "stream": "stdout", "line": " 10399\t        resolved_baseline_id = str(resolved[\"baseline_id\"] or \"\").strip()", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 21, "stream": "stdout", "line": " 10400\t        if not resolved_baseline_id:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 22, "stream": "stdout", "line": " 10401\t            raise ValueError(\"Resolved baseline id is empty.\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 23, "stream": "stdout", "line": " 10402\t        source_mode = str(resolved[\"source_mode\"])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 24, "stream": "stdout", "line": " 10403\t        resolved_root = Path(resolved[\"baseline_root\"])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 25, "stream": "stdout", "line": " 10404\t        resolved_root_rel_path = str(resolved[\"baseline_root_rel_path\"])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 26, "stream": "stdout", "line": " 10405\t", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 27, "stream": "stdout", "line": " 10406\t        if source_mode == \"imported\":", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 28, "stream": "stdout", "line": " 10407\t            existing_attachment = self._active_baseline_attachment(quest_root, workspace_root=quest_root)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 29, "stream": "stdout", "line": " 10408\t            existing_entry = None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 30, "stream": "stdout", "line": " 10409\t            selected_variant = None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 31, "stream": "stdout", "line": " 10410\t            if (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 32, "stream": "stdout", "line": " 10411\t                isinstance(existing_attachment, dict)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 33, "stream": "stdout", "line": " 10412\t                and str(existing_attachment.get(\"source_baseline_id\") or \"\").strip() == resolved_baseline_id", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 34, "stream": "stdout", "line": " 10413\t            ):", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 35, "stream": "stdout", "line": " 10414\t                existing_entry = (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 36, "stream": "stdout", "line": " 10415\t                    dict(existing_attachment.get(\"entry\") or {})", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 37, "stream": "stdout", "line": " 10416\t                    if isinstance(existing_attachment.get(\"entry\"), dict)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 38, "stream": "stdout", "line": " 10417\t                    else None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 39, "stream": "stdout", "line": " 10418\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 40, "stream": "stdout", "line": " 10419\t                selected_variant = (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 41, "stream": "stdout", "line": " 10420\t                    dict(existing_attachment.get(\"selected_variant\") or {})", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 42, "stream": "stdout", "line": " 10421\t                    if isinstance(existing_attachment.get(\"selected_variant\"), dict)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 43, "stream": "stdout", "line": " 10422\t                    else None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 44, "stream": "stdout", "line": " 10423\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 45, "stream": "stdout", "line": " 10424\t                materialization = (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 46, "stream": "stdout", "line": " 10425\t                    dict(existing_attachment.get(\"materialization\") or {})", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 47, "stream": "stdout", "line": " 10426\t                    if isinstance(existing_attachment.get(\"materialization\"), dict)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 48, "stream": "stdout", "line": " 10427\t                    else {}", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 49, "stream": "stdout", "line": " 10428\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 50, "stream": "stdout", "line": " 10429\t                materialization_status = str(materialization.get(\"status\") or \"\").strip().lower()", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 51, "stream": "stdout", "line": " 10430\t                if materialization_status and materialization_status != \"ok\":", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 52, "stream": "stdout", "line": " 10431\t                    raise FileNotFoundError(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 53, "stream": "stdout", "line": " 10432\t                        \"Imported baseline attachment exists, but its baseline files were not materialized successfully.\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 54, "stream": "stdout", "line": " 10433\t                    )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 55, "stream": "stdout", "line": " 10434\t            if existing_entry is None:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 56, "stream": "stdout", "line": " 10435\t                registry_entry = self.baselines.get(resolved_baseline_id)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 57, "stream": "stdout", "line": " 10436\t                existing_entry = dict(registry_entry or {}) if isinstance(registry_entry, dict) else None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 58, "stream": "stdout", "line": " 10437\t            if existing_entry is None:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 59, "stream": "stdout", "line": " 10438\t                existing_entry, selected_variant = self._baseline_entry_from_local_state(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 60, "stream": "stdout", "line": " 10439\t                    quest_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 61, "stream": "stdout", "line": " 10440\t                    baseline_id=resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 62, "stream": "stdout", "line": " 10441\t                    baseline_root=resolved_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 63, "stream": "stdout", "line": " 10442\t                    variant_id=variant_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 64, "stream": "stdout", "line": " 10443\t                    summary=summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 65, "stream": "stdout", "line": " 10444\t                    baseline_kind=baseline_kind,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 66, "stream": "stdout", "line": " 10445\t                    metric_contract=metric_contract,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 67, "stream": "stdout", "line": " 10446\t                    metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 68, "stream": "stdout", "line": " 10447\t                    primary_metric=primary_metric,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 69, "stream": "stdout", "line": " 10448\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 70, "stream": "stdout", "line": " 10449\t            resolved_variant_id = str(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 71, "stream": "stdout", "line": " 10450\t                variant_id", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 72, "stream": "stdout", "line": " 10451\t                or (selected_variant or {}).get(\"variant_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 73, "stream": "stdout", "line": " 10452\t                or existing_entry.get(\"default_variant_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 74, "stream": "stdout", "line": " 10453\t                or \"\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 75, "stream": "stdout", "line": " 10454\t            ).strip() or None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 76, "stream": "stdout", "line": " 10455\t            if existing_entry.get(\"baseline_variants\"):", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 77, "stream": "stdout", "line": " 10456\t                selected_variant = next(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 78, "stream": "stdout", "line": " 10457\t                    (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 79, "stream": "stdout", "line": " 10458\t                        item", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 80, "stream": "stdout", "line": " 10459\t                        for item in existing_entry.get(\"baseline_variants\", [])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 81, "stream": "stdout", "line": " 10460\t                        if str(item.get(\"variant_id\") or \"\").strip() == str(resolved_variant_id or \"\").strip()", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 82, "stream": "stdout", "line": " 10461\t                    ),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 83, "stream": "stdout", "line": " 10462\t                    selected_variant,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 84, "stream": "stdout", "line": " 10463\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 85, "stream": "stdout", "line": " 10464\t            entry = {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 86, "stream": "stdout", "line": " 10465\t                **existing_entry,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 87, "stream": "stdout", "line": " 10466\t                \"path\": existing_entry.get(\"path\") or str(resolved_root),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 88, "stream": "stdout", "line": " 10467\t                \"summary\": summary or existing_entry.get(\"summary\") or \"\",", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 89, "stream": "stdout", "line": " 10468\t            }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 90, "stream": "stdout", "line": " 10469\t        else:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 91, "stream": "stdout", "line": " 10470\t            entry, selected_variant = self._baseline_entry_from_local_state(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 92, "stream": "stdout", "line": " 10471\t                quest_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 93, "stream": "stdout", "line": " 10472\t                baseline_id=resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 94, "stream": "stdout", "line": " 10473\t                baseline_root=resolved_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 95, "stream": "stdout", "line": " 10474\t                variant_id=variant_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 96, "stream": "stdout", "line": " 10475\t                summary=summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 97, "stream": "stdout", "line": " 10476\t                baseline_kind=baseline_kind,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 98, "stream": "stdout", "line": " 10477\t                metric_contract=metric_contract,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 99, "stream": "stdout", "line": " 10478\t                metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 100, "stream": "stdout", "line": " 10479\t                primary_metric=primary_metric,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 101, "stream": "stdout", "line": " 10480\t            )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 102, "stream": "stdout", "line": " 10481\t            resolved_variant_id = str(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 103, "stream": "stdout", "line": " 10482\t                variant_id", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 104, "stream": "stdout", "line": " 10483\t                or (selected_variant or {}).get(\"variant_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 105, "stream": "stdout", "line": " 10484\t                or entry.get(\"default_variant_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 106, "stream": "stdout", "line": " 10485\t                or \"\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 107, "stream": "stdout", "line": " 10486\t            ).strip() or None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 108, "stream": "stdout", "line": " 10487\t", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 109, "stream": "stdout", "line": " 10488\t        source_metrics_summary = (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 110, "stream": "stdout", "line": " 10489\t            selected_variant.get(\"metrics_summary\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 111, "stream": "stdout", "line": " 10490\t            if isinstance(selected_variant, dict) and selected_variant.get(\"metrics_summary\") is not None", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 112, "stream": "stdout", "line": " 10491\t            else entry.get(\"metrics_summary\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 113, "stream": "stdout", "line": " 10492\t        )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 114, "stream": "stdout", "line": " 10493\t        entry_metric_contract, entry_primary_metric = self._apply_metric_directions_to_contract(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 115, "stream": "stdout", "line": " 10494\t            metric_contract=entry.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 116, "stream": "stdout", "line": " 10495\t            metric_directions=metric_directions,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 117, "stream": "stdout", "line": " 10496\t            baseline_id=resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 118, "stream": "stdout", "line": " 10497\t            metrics_summary=source_metrics_summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 119, "stream": "stdout", "line": " 10498\t            primary_metric=entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 120, "stream": "stdout", "line": " 10499\t            baseline_variants=entry.get(\"baseline_variants\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 121, "stream": "stdout", "line": " 10500\t        )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 122, "stream": "stdout", "line": " 10501\t        entry = {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 123, "stream": "stdout", "line": " 10502\t            **entry,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 124, "stream": "stdout", "line": " 10503\t            \"metric_contract\": entry_metric_contract,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 125, "stream": "stdout", "line": " 10504\t            \"primary_metric\": entry_primary_metric or entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 126, "stream": "stdout", "line": " 10505\t        }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 127, "stream": "stdout", "line": " 10506\t        canonical_baseline = (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 128, "stream": "stdout", "line": " 10507\t            validate_baseline_metric_contract_submission(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 129, "stream": "stdout", "line": " 10508\t                metric_contract=entry.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 130, "stream": "stdout", "line": " 10509\t                metrics_summary=source_metrics_summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 131, "stream": "stdout", "line": " 10510\t                primary_metric=entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 132, "stream": "stdout", "line": " 10511\t            )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 133, "stream": "stdout", "line": " 10512\t            if strict_metric_contract", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 134, "stream": "stdout", "line": " 10513\t            else canonicalize_baseline_submission(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 135, "stream": "stdout", "line": " 10514\t                metric_contract=entry.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 136, "stream": "stdout", "line": " 10515\t                metrics_summary=source_metrics_summary,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 137, "stream": "stdout", "line": " 10516\t                primary_metric=entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 138, "stream": "stdout", "line": " 10517\t            )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 139, "stream": "stdout", "line": " 10518\t        )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 140, "stream": "stdout", "line": " 10519\t        entry = {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 141, "stream": "stdout", "line": " 10520\t            **entry,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 142, "stream": "stdout", "line": " 10521\t            \"metrics_summary\": canonical_baseline[\"metrics_summary\"],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 143, "stream": "stdout", "line": " 10522\t            \"metric_contract\": canonical_baseline[\"metric_contract\"],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 144, "stream": "stdout", "line": " 10523\t            \"metric_details\": canonical_baseline[\"metric_details\"],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 145, "stream": "stdout", "line": " 10524\t        }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 146, "stream": "stdout", "line": " 10525\t        if isinstance(selected_variant, dict):", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 147, "stream": "stdout", "line": " 10526\t            selected_variant = {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 148, "stream": "stdout", "line": " 10527\t                **selected_variant,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 149, "stream": "stdout", "line": " 10528\t                \"metrics_summary\": canonical_baseline[\"metrics_summary\"],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 150, "stream": "stdout", "line": " 10529\t            }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 151, "stream": "stdout", "line": " 10530\t        if isinstance(entry.get(\"baseline_variants\"), list):", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 152, "stream": "stdout", "line": " 10531\t            entry[\"baseline_variants\"] = [", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 153, "stream": "stdout", "line": " 10532\t                (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 154, "stream": "stdout", "line": " 10533\t                    {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 155, "stream": "stdout", "line": " 10534\t                        **variant,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 156, "stream": "stdout", "line": " 10535\t                        \"metrics_summary\": canonical_baseline[\"metrics_summary\"],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 157, "stream": "stdout", "line": " 10536\t                    }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 158, "stream": "stdout", "line": " 10537\t                    if isinstance(variant, dict)", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 159, "stream": "stdout", "line": " 10538\t                    and str(variant.get(\"variant_id\") or \"\").strip() == str(resolved_variant_id or \"\").strip()", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 160, "stream": "stdout", "line": " 10539\t                    else variant", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 161, "stream": "stdout", "line": " 10540\t                )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 162, "stream": "stdout", "line": " 10541\t                for variant in entry.get(\"baseline_variants\", [])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 163, "stream": "stdout", "line": " 10542\t            ]", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 164, "stream": "stdout", "line": " 10543\t        primary_metric_id = str(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 165, "stream": "stdout", "line": " 10544\t            (entry.get(\"primary_metric\") or {}).get(\"metric_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 166, "stream": "stdout", "line": " 10545\t            or (entry.get(\"primary_metric\") or {}).get(\"name\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 167, "stream": "stdout", "line": " 10546\t            or (entry.get(\"primary_metric\") or {}).get(\"id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 168, "stream": "stdout", "line": " 10547\t            or (canonical_baseline[\"metric_contract\"] or {}).get(\"primary_metric_id\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 169, "stream": "stdout", "line": " 10548\t            or \"\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 170, "stream": "stdout", "line": " 10549\t        ).strip()", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 171, "stream": "stdout", "line": " 10550\t        if primary_metric_id and primary_metric_id in canonical_baseline[\"metrics_summary\"]:", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 172, "stream": "stdout", "line": " 10551\t            primary_metric_meta = next(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 173, "stream": "stdout", "line": " 10552\t                (", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 174, "stream": "stdout", "line": " 10553\t                    item", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 175, "stream": "stdout", "line": " 10554\t                    for item in (canonical_baseline[\"metric_contract\"] or {}).get(\"metrics\", [])", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 176, "stream": "stdout", "line": " 10555\t                    if isinstance(item, dict) and str(item.get(\"metric_id\") or \"\").strip() == primary_metric_id", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 177, "stream": "stdout", "line": " 10556\t                ),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 178, "stream": "stdout", "line": " 10557\t                {},", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 179, "stream": "stdout", "line": " 10558\t            )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 180, "stream": "stdout", "line": " 10559\t            entry[\"primary_metric\"] = {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 181, "stream": "stdout", "line": " 10560\t                **(dict(entry.get(\"primary_metric\") or {}) if isinstance(entry.get(\"primary_metric\"), dict) else {}),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 182, "stream": "stdout", "line": " 10561\t                \"metric_id\": primary_metric_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 183, "stream": "stdout", "line": " 10562\t                \"value\": canonical_baseline[\"metrics_summary\"][primary_metric_id],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 184, "stream": "stdout", "line": " 10563\t                \"direction\": primary_metric_meta.get(\"direction\")", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 185, "stream": "stdout", "line": " 10564\t                or (entry.get(\"primary_metric\") or {}).get(\"direction\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 186, "stream": "stdout", "line": " 10565\t            }", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 187, "stream": "stdout", "line": " 10566\t", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 188, "stream": "stdout", "line": " 10567\t        metric_contract_json = self._write_baseline_metric_contract_json(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 189, "stream": "stdout", "line": " 10568\t            quest_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 190, "stream": "stdout", "line": " 10569\t            baseline_root=resolved_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 191, "stream": "stdout", "line": " 10570\t            baseline_root_rel_path=resolved_root_rel_path,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 192, "stream": "stdout", "line": " 10571\t            baseline_id=resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 193, "stream": "stdout", "line": " 10572\t            variant_id=resolved_variant_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 194, "stream": "stdout", "line": " 10573\t            entry=entry,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 195, "stream": "stdout", "line": " 10574\t            selected_variant=selected_variant,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 196, "stream": "stdout", "line": " 10575\t            source_mode=source_mode,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 197, "stream": "stdout", "line": " 10576\t        )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 198, "stream": "stdout", "line": " 10577\t        attachment = self._write_confirmed_baseline_attachment(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 199, "stream": "stdout", "line": " 10578\t            quest_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 200, "stream": "stdout", "line": " 10579\t            baseline_id=resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 201, "stream": "stdout", "line": " 10580\t            variant_id=resolved_variant_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 202, "stream": "stdout", "line": " 10581\t            entry=entry,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 203, "stream": "stdout", "line": " 10582\t            selected_variant=selected_variant,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 204, "stream": "stdout", "line": " 10583\t            source_mode=source_mode,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 205, "stream": "stdout", "line": " 10584\t            baseline_root=resolved_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 206, "stream": "stdout", "line": " 10585\t            comment=comment,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 207, "stream": "stdout", "line": " 10586\t            metric_contract_json_path=str(metric_contract_json.get(\"path\") or \"\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 208, "stream": "stdout", "line": " 10587\t            metric_contract_json_rel_path=str(metric_contract_json.get(\"rel_path\") or \"\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 209, "stream": "stdout", "line": " 10588\t        )", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 210, "stream": "stdout", "line": " 10589\t", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 211, "stream": "stdout", "line": " 10590\t        summary_text = summary or f\"Baseline `{resolved_baseline_id}` confirmed for downstream comparison.\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 212, "stream": "stdout", "line": " 10591\t        reason_text = comment if isinstance(comment, str) and comment.strip() else \"Baseline gate confirmed.\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 213, "stream": "stdout", "line": " 10592\t        artifact = self.record(", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 214, "stream": "stdout", "line": " 10593\t            quest_root,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 215, "stream": "stdout", "line": " 10594\t            {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 216, "stream": "stdout", "line": " 10595\t                \"kind\": \"baseline\",", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 217, "stream": "stdout", "line": " 10596\t                \"status\": \"confirmed\",", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 218, "stream": "stdout", "line": " 10597\t                \"summary\": summary_text,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 219, "stream": "stdout", "line": " 10598\t                \"reason\": reason_text,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 220, "stream": "stdout", "line": " 10599\t                \"baseline_id\": resolved_baseline_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 221, "stream": "stdout", "line": " 10600\t                \"baseline_variant_id\": resolved_variant_id,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 222, "stream": "stdout", "line": " 10601\t                \"baseline_kind\": entry.get(\"baseline_kind\") or baseline_kind or source_mode,", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 223, "stream": "stdout", "line": " 10602\t                \"default_variant_id\": entry.get(\"default_variant_id\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 224, "stream": "stdout", "line": " 10603\t                \"baseline_variants\": entry.get(\"baseline_variants\") or [],", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 225, "stream": "stdout", "line": " 10604\t                \"metric_contract\": entry.get(\"metric_contract\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 226, "stream": "stdout", "line": " 10605\t                \"primary_metric\": entry.get(\"primary_metric\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 227, "stream": "stdout", "line": " 10606\t                \"metrics_summary\": entry.get(\"metrics_summary\") or {},", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 228, "stream": "stdout", "line": " 10607\t                \"path\": str(resolved_root),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 229, "stream": "stdout", "line": " 10608\t                \"paths\": {", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 230, "stream": "stdout", "line": " 10609\t                    \"baseline_root\": str(resolved_root),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 231, "stream": "stdout", "line": " 10610\t                    \"attachment_yaml\": str(quest_root / \"baselines\" / \"imported\" / resolved_baseline_id / \"attachment.yaml\"),", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 232, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-de929971 ts=2026-04-06T18:13:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:13:44+00:00"}

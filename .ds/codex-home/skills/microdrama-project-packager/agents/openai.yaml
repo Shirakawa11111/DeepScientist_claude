@@ -1,0 +1,4 @@
+interface:
+  display_name: "微短剧项目包"
+  short_description: "批量创建40集微短剧项目包、推文成稿与动画故事板素材"
+  default_prompt: "Use $microdrama-project-packager to create or continue a Chinese microdrama project package with setting docs, script cards, push-article manuscript, and animation-ready storyboard prompts."

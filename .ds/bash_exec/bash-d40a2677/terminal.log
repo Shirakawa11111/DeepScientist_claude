@@ -1,0 +1,178 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-d40a2677 ts=2026-04-06T18:12:36+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+    def _baseline_entry_from_local_state(
+        self,
+        quest_root: Path,
+        *,
+        baseline_id: str,
+        baseline_root: Path,
+        variant_id: str | None,
+        summary: str | None,
+        baseline_kind: str | None,
+        metric_contract: dict[str, Any] | None,
+        metrics_summary: dict[str, Any] | None,
+        primary_metric: dict[str, Any] | None,
+    ) -> tuple[dict[str, Any], dict[str, Any] | None]:
+        existing = self._latest_baseline_record(quest_root, baseline_id) or {}
+        normalized_metrics = normalize_metrics_summary(metrics_summary or existing.get("metrics_summary"))
+        existing_variants = existing.get("baseline_variants") if isinstance(existing.get("baseline_variants"), list) else []
+        normalized_variant_id = str(variant_id or existing.get("default_variant_id") or "").strip() or None
+        baseline_variants = existing_variants
+        if normalized_variant_id and not baseline_variants:
+            baseline_variants = [
+                {
+                    "variant_id": normalized_variant_id,
+                    "label": normalized_variant_id,
+                    "metrics_summary": normalized_metrics,
+                }
+            ]
+        default_variant_id = normalized_variant_id or existing.get("default_variant_id")
+        if baseline_variants and default_variant_id is None and len(baseline_variants) == 1:
+            default_variant_id = baseline_variants[0].get("variant_id")
+        selected_variant = None
+        if baseline_variants:
+            selected_variant = next(
+                (
+                    item
+                    for item in baseline_variants
+                    if str(item.get("variant_id") or "").strip() == str(default_variant_id or "").strip()
+                ),
+                baseline_variants[0],
+            )
+        normalized_contract = normalize_metric_contract(
+            metric_contract or existing.get("metric_contract"),
+            baseline_id=baseline_id,
+            metrics_summary=normalized_metrics,
+            primary_metric=primary_metric or existing.get("primary_metric"),
+            baseline_variants=baseline_variants,
+        )
+        entry = {
+            "registry_kind": "baseline",
+            "schema_version": 1,
+            "entry_id": baseline_id,
+            "baseline_id": baseline_id,
+            "status": "quest_local",
+            "created_at": existing.get("created_at") or utc_now(),
+            "updated_at": utc_now(),
+            "path": str(baseline_root),
+            "summary": summary or existing.get("summary") or "",
+            "baseline_kind": baseline_kind or existing.get("baseline_kind") or "reproduced",
+            "primary_metric": primary_metric or existing.get("primary_metric"),
+            "metrics_summary": normalized_metrics,
+            "baseline_variants": baseline_variants,
+            "default_variant_id": default_variant_id,
+            "metric_contract": normalized_contract,
+        }
+        return entry, selected_variant
+
+    def _write_confirmed_baseline_attachment(
+        self,
+        quest_root: Path,
+        *,
+        baseline_id: str,
+        variant_id: str | None,
+        entry: dict[str, Any],
+        selected_variant: dict[str, Any] | None,
+        source_mode: str,
+        baseline_root: Path,
+        comment: str | dict[str, Any] | None,
+        metric_contract_json_path: str | None,
+        metric_contract_json_rel_path: str | None,
+    ) -> dict[str, Any]:
+        attachment_root = ensure_dir(quest_root / "baselines" / "imported" / baseline_id)
+        attachment_path = attachment_root / "attachment.yaml"
+        existing = read_yaml(attachment_path, {})
+        if not isinstance(existing, dict):
+            existing = {}
+        attachment = {
+            **existing,
+            "attached_at": utc_now(),
+            "source_baseline_id": baseline_id,
+            "source_variant_id": variant_id,
+            "entry": entry,
+            "selected_variant": selected_variant,
+            "confirmation": {
+                "source_mode": source_mode,
+                "baseline_root": str(baseline_root),
+                "comment": comment,
+                "metric_contract_json_path": metric_contract_json_path,
+                "metric_contract_json_rel_path": metric_contract_json_rel_path,
+            },
+        }
+        write_yaml(attachment_path, attachment)
+        return attachment
+
+    def _write_baseline_metric_contract_json(
+        self,
+        quest_root: Path,
+        *,
+        baseline_root: Path,
+        baseline_root_rel_path: str,
+        baseline_id: str,
+        variant_id: str | None,
+        entry: dict[str, Any],
+        selected_variant: dict[str, Any] | None,
+        source_mode: str,
+    ) -> dict[str, Any]:
+        metric_contract = (
+            dict(entry.get("metric_contract") or {})
+            if isinstance(entry.get("metric_contract"), dict)
+            else {}
+        )
+        metrics_summary = selected_baseline_metrics(entry, variant_id)
+        if not metrics_summary and isinstance(selected_variant, dict):
+            metrics_summary = normalize_metrics_summary(selected_variant.get("metrics_summary"))
+        payload = {
+            "schema_version": 1,
+            "kind": "baseline_metric_contract",
+            "baseline_id": baseline_id,
+            "variant_id": variant_id,
+            "source_mode": source_mode,
+            "baseline_root_rel_path": baseline_root_rel_path,
+            "written_at": utc_now(),
+            "metric_contract": metric_contract,
+            "primary_metric": entry.get("primary_metric"),
+            "metrics_summary": metrics_summary,
+            "metric_details": entry.get("metric_details") or [],
+        }
+        json_path = ensure_dir(baseline_root / "json") / "metric_contract.json"
+        write_json(json_path, payload)
+        return {
+            "path": str(json_path),
+            "rel_path": self._workspace_relative(quest_root, json_path),
+            "payload": payload,
+        }
+
+    def _copy_tree_contents(self, source_root: Path, target_root: Path) -> None:
+        ensure_dir(target_root)
+        for child in sorted(source_root.iterdir()):
+            if child.name == "attachment.yaml":
+                continue
+            target = target_root / child.name
+            if child.is_dir():
+                shutil.copytree(child, target, dirs_exist_ok=True)
+                continue
+            ensure_dir(target.parent)
+            shutil.copy2(child, target)
+
+    def _materialize_baseline_attachment(self, quest_root: Path, attachment: dict[str, Any]) -> dict[str, Any]:
+        baseline_id = str(attachment.get("source_baseline_id") or "").strip()
+        if not baseline_id:
+            raise ValueError("Attachment is missing `source_baseline_id`.")
+        entry = dict(attachment.get("entry") or {}) if isinstance(attachment.get("entry"), dict) else {}
+        source_raw = str(entry.get("path") or "").strip()
+        target_root = ensure_dir(quest_root / "baselines" / "imported" / baseline_id)
+        materialized: dict[str, Any] = {**attachment}
+        materialized["materialization"] = {
+            "status": "skipped",
+            "source_path": source_raw or None,
+            "target_path": str(target_root),
+            "error": None,
+        }
+
+        if source_raw:
+            source_root = Path(source_raw).expanduser().resolve()
+            if source_root.exists() and source_root.is_dir():
+                if source_root != target_root.resolve():
+                    self._copy_tree_contents(source_root, target_root)
+                materialized["materialized_at"] = utc_now()
+__DS_BASH_STATUS__ status=completed bash_id=bash-d40a2677 ts=2026-04-06T18:12:37+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

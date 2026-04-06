@@ -1,0 +1,343 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-b2ca7c71 ts=2026-04-06T18:12:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+                if isinstance(quest_payload.get("confirmed_baseline_ref"), dict)
+                else {}
+            )
+            if str(confirmed_ref.get("baseline_id") or "").strip() == normalized_baseline_id:
+                self.quest_service.update_baseline_state(
+                    quest_root,
+                    baseline_gate="pending",
+                    confirmed_baseline_ref=None,
+                    active_anchor="baseline",
+                )
+                cleared_confirmed_refs += 1
+                quest_touched = True
+
+            for root in self._baseline_workspace_roots(quest_root):
+                try:
+                    removed = self._remove_baseline_materialization(root, normalized_baseline_id)
+                except OSError as exc:
+                    warnings.append(
+                        f"Unable to remove baseline materialization under `{root}` for quest `{quest_id}`: {exc}"
+                    )
+                    continue
+                if removed:
+                    deleted_paths.extend(removed)
+                    quest_touched = True
+
+            if quest_touched:
+                affected_quest_ids.append(quest_id)
+
+        return {
+            "ok": True,
+            "baseline_id": normalized_baseline_id,
+            "deleted": not already_deleted,
+            "already_deleted": already_deleted,
+            "baseline_registry_entry": deleted_entry,
+            "affected_quest_ids": affected_quest_ids,
+            "cleared_requested_refs": cleared_requested_refs,
+            "cleared_confirmed_refs": cleared_confirmed_refs,
+            "deleted_paths": deleted_paths,
+            "warnings": warnings,
+        }
+
+    def confirm_baseline(
+        self,
+        quest_root: Path,
+        *,
+        baseline_path: str,
+        comment: str | dict[str, Any] | None = None,
+        baseline_id: str | None = None,
+        variant_id: str | None = None,
+        summary: str | None = None,
+        baseline_kind: str | None = None,
+        metric_contract: dict[str, Any] | None = None,
+        metric_directions: dict[str, str] | None = None,
+        metrics_summary: dict[str, Any] | None = None,
+        primary_metric: dict[str, Any] | None = None,
+        auto_advance: bool = True,
+        strict_metric_contract: bool = False,
+    ) -> dict[str, Any]:
+        resolved = self._resolve_baseline_path(quest_root, baseline_path, baseline_id=baseline_id)
+        resolved_baseline_id = str(resolved["baseline_id"] or "").strip()
+        if not resolved_baseline_id:
+            raise ValueError("Resolved baseline id is empty.")
+        source_mode = str(resolved["source_mode"])
+        resolved_root = Path(resolved["baseline_root"])
+        resolved_root_rel_path = str(resolved["baseline_root_rel_path"])
+
+        if source_mode == "imported":
+            existing_attachment = self._active_baseline_attachment(quest_root, workspace_root=quest_root)
+            existing_entry = None
+            selected_variant = None
+            if (
+                isinstance(existing_attachment, dict)
+                and str(existing_attachment.get("source_baseline_id") or "").strip() == resolved_baseline_id
+            ):
+                existing_entry = (
+                    dict(existing_attachment.get("entry") or {})
+                    if isinstance(existing_attachment.get("entry"), dict)
+                    else None
+                )
+                selected_variant = (
+                    dict(existing_attachment.get("selected_variant") or {})
+                    if isinstance(existing_attachment.get("selected_variant"), dict)
+                    else None
+                )
+                materialization = (
+                    dict(existing_attachment.get("materialization") or {})
+                    if isinstance(existing_attachment.get("materialization"), dict)
+                    else {}
+                )
+                materialization_status = str(materialization.get("status") or "").strip().lower()
+                if materialization_status and materialization_status != "ok":
+                    raise FileNotFoundError(
+                        "Imported baseline attachment exists, but its baseline files were not materialized successfully."
+                    )
+            if existing_entry is None:
+                registry_entry = self.baselines.get(resolved_baseline_id)
+                existing_entry = dict(registry_entry or {}) if isinstance(registry_entry, dict) else None
+            if existing_entry is None:
+                existing_entry, selected_variant = self._baseline_entry_from_local_state(
+                    quest_root,
+                    baseline_id=resolved_baseline_id,
+                    baseline_root=resolved_root,
+                    variant_id=variant_id,
+                    summary=summary,
+                    baseline_kind=baseline_kind,
+                    metric_contract=metric_contract,
+                    metrics_summary=metrics_summary,
+                    primary_metric=primary_metric,
+                )
+            resolved_variant_id = str(
+                variant_id
+                or (selected_variant or {}).get("variant_id")
+                or existing_entry.get("default_variant_id")
+                or ""
+            ).strip() or None
+            if existing_entry.get("baseline_variants"):
+                selected_variant = next(
+                    (
+                        item
+                        for item in existing_entry.get("baseline_variants", [])
+                        if str(item.get("variant_id") or "").strip() == str(resolved_variant_id or "").strip()
+                    ),
+                    selected_variant,
+                )
+            entry = {
+                **existing_entry,
+                "path": existing_entry.get("path") or str(resolved_root),
+                "summary": summary or existing_entry.get("summary") or "",
+            }
+        else:
+            entry, selected_variant = self._baseline_entry_from_local_state(
+                quest_root,
+                baseline_id=resolved_baseline_id,
+                baseline_root=resolved_root,
+                variant_id=variant_id,
+                summary=summary,
+                baseline_kind=baseline_kind,
+                metric_contract=metric_contract,
+                metrics_summary=metrics_summary,
+                primary_metric=primary_metric,
+            )
+            resolved_variant_id = str(
+                variant_id
+                or (selected_variant or {}).get("variant_id")
+                or entry.get("default_variant_id")
+                or ""
+            ).strip() or None
+
+        source_metrics_summary = (
+            selected_variant.get("metrics_summary")
+            if isinstance(selected_variant, dict) and selected_variant.get("metrics_summary") is not None
+            else entry.get("metrics_summary")
+        )
+        entry_metric_contract, entry_primary_metric = self._apply_metric_directions_to_contract(
+            metric_contract=entry.get("metric_contract"),
+            metric_directions=metric_directions,
+            baseline_id=resolved_baseline_id,
+            metrics_summary=source_metrics_summary,
+            primary_metric=entry.get("primary_metric"),
+            baseline_variants=entry.get("baseline_variants"),
+        )
+        entry = {
+            **entry,
+            "metric_contract": entry_metric_contract,
+            "primary_metric": entry_primary_metric or entry.get("primary_metric"),
+        }
+        canonical_baseline = (
+            validate_baseline_metric_contract_submission(
+                metric_contract=entry.get("metric_contract"),
+                metrics_summary=source_metrics_summary,
+                primary_metric=entry.get("primary_metric"),
+            )
+            if strict_metric_contract
+            else canonicalize_baseline_submission(
+                metric_contract=entry.get("metric_contract"),
+                metrics_summary=source_metrics_summary,
+                primary_metric=entry.get("primary_metric"),
+            )
+        )
+        entry = {
+            **entry,
+            "metrics_summary": canonical_baseline["metrics_summary"],
+            "metric_contract": canonical_baseline["metric_contract"],
+            "metric_details": canonical_baseline["metric_details"],
+        }
+        if isinstance(selected_variant, dict):
+            selected_variant = {
+                **selected_variant,
+                "metrics_summary": canonical_baseline["metrics_summary"],
+            }
+        if isinstance(entry.get("baseline_variants"), list):
+            entry["baseline_variants"] = [
+                (
+                    {
+                        **variant,
+                        "metrics_summary": canonical_baseline["metrics_summary"],
+                    }
+                    if isinstance(variant, dict)
+                    and str(variant.get("variant_id") or "").strip() == str(resolved_variant_id or "").strip()
+                    else variant
+                )
+                for variant in entry.get("baseline_variants", [])
+            ]
+        primary_metric_id = str(
+            (entry.get("primary_metric") or {}).get("metric_id")
+            or (entry.get("primary_metric") or {}).get("name")
+            or (entry.get("primary_metric") or {}).get("id")
+            or (canonical_baseline["metric_contract"] or {}).get("primary_metric_id")
+            or ""
+        ).strip()
+        if primary_metric_id and primary_metric_id in canonical_baseline["metrics_summary"]:
+            primary_metric_meta = next(
+                (
+                    item
+                    for item in (canonical_baseline["metric_contract"] or {}).get("metrics", [])
+                    if isinstance(item, dict) and str(item.get("metric_id") or "").strip() == primary_metric_id
+                ),
+                {},
+            )
+            entry["primary_metric"] = {
+                **(dict(entry.get("primary_metric") or {}) if isinstance(entry.get("primary_metric"), dict) else {}),
+                "metric_id": primary_metric_id,
+                "value": canonical_baseline["metrics_summary"][primary_metric_id],
+                "direction": primary_metric_meta.get("direction")
+                or (entry.get("primary_metric") or {}).get("direction"),
+            }
+
+        metric_contract_json = self._write_baseline_metric_contract_json(
+            quest_root,
+            baseline_root=resolved_root,
+            baseline_root_rel_path=resolved_root_rel_path,
+            baseline_id=resolved_baseline_id,
+            variant_id=resolved_variant_id,
+            entry=entry,
+            selected_variant=selected_variant,
+            source_mode=source_mode,
+        )
+        attachment = self._write_confirmed_baseline_attachment(
+            quest_root,
+            baseline_id=resolved_baseline_id,
+            variant_id=resolved_variant_id,
+            entry=entry,
+            selected_variant=selected_variant,
+            source_mode=source_mode,
+            baseline_root=resolved_root,
+            comment=comment,
+            metric_contract_json_path=str(metric_contract_json.get("path") or ""),
+            metric_contract_json_rel_path=str(metric_contract_json.get("rel_path") or ""),
+        )
+
+        summary_text = summary or f"Baseline `{resolved_baseline_id}` confirmed for downstream comparison."
+        reason_text = comment if isinstance(comment, str) and comment.strip() else "Baseline gate confirmed."
+        artifact = self.record(
+            quest_root,
+            {
+                "kind": "baseline",
+                "status": "confirmed",
+                "summary": summary_text,
+                "reason": reason_text,
+                "baseline_id": resolved_baseline_id,
+                "baseline_variant_id": resolved_variant_id,
+                "baseline_kind": entry.get("baseline_kind") or baseline_kind or source_mode,
+                "default_variant_id": entry.get("default_variant_id"),
+                "baseline_variants": entry.get("baseline_variants") or [],
+                "metric_contract": entry.get("metric_contract"),
+                "primary_metric": entry.get("primary_metric"),
+                "metrics_summary": entry.get("metrics_summary") or {},
+                "path": str(resolved_root),
+                "paths": {
+                    "baseline_root": str(resolved_root),
+                    "attachment_yaml": str(quest_root / "baselines" / "imported" / resolved_baseline_id / "attachment.yaml"),
+                    "metric_contract_json": str(metric_contract_json.get("path") or ""),
+                },
+                "flow_type": "baseline_gate",
+                "protocol_step": "confirm",
+                "details": {
+                    "baseline_gate": "confirmed",
+                    "baseline_path": str(resolved["resolved_path"]),
+                    "baseline_root_rel_path": resolved_root_rel_path,
+                    "metric_contract_json_rel_path": str(metric_contract_json.get("rel_path") or ""),
+                    "source_mode": source_mode,
+                    "comment": comment,
+                },
+                "startup_contract": self._startup_contract(quest_root) or None,
+                "source": {"kind": "system", "role": "artifact"},
+            },
+            checkpoint=True,
+        )
+        confirmed_ref = {
+            "baseline_id": resolved_baseline_id,
+            "variant_id": resolved_variant_id,
+            "baseline_path": str(resolved_root),
+            "baseline_root_rel_path": resolved_root_rel_path,
+            "metric_contract_json_path": str(metric_contract_json.get("path") or ""),
+            "metric_contract_json_rel_path": str(metric_contract_json.get("rel_path") or ""),
+            "source_mode": source_mode,
+            "confirmed_at": utc_now(),
+            "comment": comment,
+        }
+        quest_state = self.quest_service.update_baseline_state(
+            quest_root,
+            baseline_gate="confirmed",
+            confirmed_baseline_ref=confirmed_ref,
+            active_anchor=self._post_baseline_anchor(quest_root) if auto_advance else "baseline",
+        )
+        registry_entry = self._sync_confirmed_baseline_registry_entry(
+            quest_root=quest_root,
+            baseline_id=resolved_baseline_id,
+            variant_id=resolved_variant_id,
+            entry=entry,
+            selected_variant=selected_variant,
+            resolved_root=resolved_root,
+            summary=summary_text,
+            source_mode=source_mode,
+        )
+        return {
+            "ok": True,
+            "guidance": artifact.get("guidance"),
+            "guidance_vm": artifact.get("guidance_vm"),
+            "next_anchor": artifact.get("next_anchor"),
+            "recommended_skill_reads": artifact.get("recommended_skill_reads"),
+            "suggested_artifact_calls": artifact.get("suggested_artifact_calls"),
+            "next_instruction": artifact.get("next_instruction"),
+            "baseline_gate": quest_state.get("baseline_gate"),
+            "confirmed_baseline_ref": quest_state.get("confirmed_baseline_ref"),
+            "attachment": attachment,
+            "artifact": artifact,
+            "baseline_registry_entry": registry_entry,
+            "snapshot": self.quest_service.snapshot(self._quest_id(quest_root)),
+            "metric_details": canonical_baseline["metric_details"],
+            "legacy_guidance": "Baseline gate confirmed. Idea selection is now the default next anchor.",
+            "metric_contract_json_path": str(metric_contract_json.get("path") or ""),
+            "metric_contract_json_rel_path": str(metric_contract_json.get("rel_path") or ""),
+        }
+
+    def waive_baseline(
+        self,
+        quest_root: Path,
+        *,
+        reason: str,
+        comment: str | dict[str, Any] | None = None,
+__DS_BASH_STATUS__ status=completed bash_id=bash-b2ca7c71 ts=2026-04-06T18:12:02+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

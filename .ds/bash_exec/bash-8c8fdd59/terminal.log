@@ -1,0 +1,304 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-8c8fdd59 ts=2026-04-06T18:13:45+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+   320	
+   321	    return canonical
+   322	
+   323	
+   324	def validate_main_experiment_against_baseline_contract(
+   325	    *,
+   326	    baseline_contract_payload: object,
+   327	    run_metric_contract: object = None,
+   328	    metric_rows: object = None,
+   329	    metrics_summary: object = None,
+   330	    dataset_scope: object = None,
+   331	) -> dict[str, Any]:
+   332	    baseline_payload = baseline_contract_payload if isinstance(baseline_contract_payload, dict) else {}
+   333	    if not baseline_payload:
+   334	        raise MetricContractValidationError(
+   335	            "Canonical baseline metric contract JSON is missing, so main-experiment metric validation cannot run.",
+   336	            error_code="baseline_metric_contract_json_missing",
+   337	            details={
+   338	                "validation_stage": "main_experiment",
+   339	                "baseline_metric_ids": [],
+   340	                "baseline_metric_details": [],
+   341	            },
+   342	        )
+   343	    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get("metrics_summary"))
+   344	    baseline_contract = normalize_metric_contract(
+   345	        baseline_payload.get("metric_contract"),
+   346	        metrics_summary=baseline_metrics_summary,
+   347	        primary_metric=baseline_payload.get("primary_metric"),
+   348	    )
+   349	    baseline_details = []
+   350	    required_metric_ids: list[str] = []
+   351	    baseline_meta_map = extract_metric_meta_map(
+   352	        metric_contract=baseline_contract,
+   353	        metrics_summary=baseline_metrics_summary,
+   354	    )
+   355	    for metric in baseline_contract.get("metrics", []):
+   356	        if not isinstance(metric, dict):
+   357	            continue
+   358	        metric_id = str(metric.get("metric_id") or "").strip()
+   359	        if not metric_id or metric_id not in baseline_metrics_summary:
+   360	            continue
+   361	        detail = {
+   362	            **metric,
+   363	            **_metric_explanation_fields(metric),
+   364	            "metric_id": metric_id,
+   365	            "baseline_value": baseline_metrics_summary.get(metric_id),
+   366	        }
+   367	        baseline_details.append(detail)
+   368	        if bool(metric.get("required", True)) and not bool(metric.get("supplementary", False)):
+   369	            required_metric_ids.append(metric_id)
+   370	
+   371	    if not required_metric_ids:
+   372	        raise MetricContractValidationError(
+   373	            "Canonical baseline metric contract does not expose any required numeric metrics for comparison.",
+   374	            error_code="baseline_metric_contract_empty",
+   375	            details={
+   376	                "validation_stage": "main_experiment",
+   377	                "baseline_metric_ids": [],
+   378	                "baseline_metric_details": baseline_details,
+   379	            },
+   380	        )
+   381	
+   382	    run_numeric_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+   383	    run_meta_map = extract_metric_meta_map(
+   384	        metric_contract=run_metric_contract,
+   385	        metric_rows=metric_rows,
+   386	        metrics_summary=metrics_summary,
+   387	    )
+   388	    missing_metric_ids = [metric_id for metric_id in required_metric_ids if metric_id not in run_numeric_metrics]
+   389	    extra_metric_ids = [metric_id for metric_id in run_numeric_metrics.keys() if metric_id not in required_metric_ids]
+   390	    direction_mismatches: list[dict[str, Any]] = []
+   391	    for metric_id in required_metric_ids:
+   392	        if metric_id not in run_numeric_metrics:
+   393	            continue
+   394	        baseline_direction = normalize_metric_direction(
+   395	            (baseline_meta_map.get(metric_id) or {}).get("direction"),
+   396	            metric_id=metric_id,
+   397	        )
+   398	        run_direction = normalize_metric_direction(
+   399	            (run_meta_map.get(metric_id) or {}).get("direction"),
+   400	            metric_id=metric_id,
+   401	        )
+   402	        if baseline_direction != run_direction:
+   403	            direction_mismatches.append(
+   404	                {
+   405	                    "metric_id": metric_id,
+   406	                    "expected_direction": baseline_direction,
+   407	                    "actual_direction": run_direction,
+   408	                }
+   409	            )
+   410	
+   411	    expected_eval = (
+   412	        dict(baseline_contract.get("evaluation_protocol") or {})
+   413	        if isinstance(baseline_contract.get("evaluation_protocol"), dict)
+   414	        else {}
+   415	    )
+   416	    actual_eval = (
+   417	        dict((run_metric_contract or {}).get("evaluation_protocol") or {})
+   418	        if isinstance((run_metric_contract or {}).get("evaluation_protocol"), dict)
+   419	        else {}
+   420	    )
+   421	    expected_scope = str(
+   422	        expected_eval.get("scope_id")
+   423	        or expected_eval.get("dataset_scope")
+   424	        or dataset_scope
+   425	        or ""
+   426	    ).strip() or None
+   427	    actual_scopes = sorted(
+   428	        {
+   429	            str(row.get("scope_id") or row.get("scope") or dataset_scope or "").strip()
+   430	            for row in normalize_metric_rows(metric_rows, metrics_summary=metrics_summary)
+   431	            if isinstance(row, dict) and str(row.get("metric_id") or "").strip() in required_metric_ids
+   432	        }
+   433	        - {""}
+   434	    )
+   435	    scope_mismatch = bool(expected_scope and actual_scopes and any(scope != expected_scope for scope in actual_scopes))
+   436	    eval_protocol_mismatch: dict[str, Any] | None = None
+   437	    if expected_eval and actual_eval:
+   438	        expected_code_hashes = expected_eval.get("code_hashes") if isinstance(expected_eval.get("code_hashes"), dict) else {}
+__DS_BASH_CR__   439	        actual_code_hashes = actual_eval.get("code_hashes") if isinstance(actual_eval.get("code_hashes"), dict) else {}
+
+   440	        expected_code_paths = expected_eval.get("code_paths") if isinstance(expected_eval.get("code_paths"), list) else []
+   441	        actual_code_paths = actual_eval.get("code_paths") if isinstance(actual_eval.get("code_paths"), list) else []
+   442	        if (
+   443	            str(expected_eval.get("scope_id") or expected_eval.get("dataset_scope") or "").strip()
+   444	            and str(expected_eval.get("scope_id") or expected_eval.get("dataset_scope") or "").strip()
+   445	            != str(actual_eval.get("scope_id") or actual_eval.get("dataset_scope") or "").strip()
+   446	        ) or (expected_code_hashes and actual_code_hashes and expected_code_hashes != actual_code_hashes) or (
+   447	            expected_code_paths and actual_code_paths and expected_code_paths != actual_code_paths
+   448	        ):
+   449	            eval_protocol_mismatch = {
+   450	                "expected": expected_eval,
+   451	                "actual": actual_eval,
+   452	            }
+   453	
+   454	    if missing_metric_ids or direction_mismatches or scope_mismatch or eval_protocol_mismatch:
+   455	        details: dict[str, Any] = {
+   456	            "validation_stage": "main_experiment",
+   457	            "baseline_metric_ids": required_metric_ids,
+   458	            "baseline_metric_details": baseline_details,
+   459	            "missing_metric_ids": missing_metric_ids,
+   460	            "extra_metric_ids": extra_metric_ids,
+   461	        }
+   462	        if direction_mismatches:
+   463	            details["direction_mismatches"] = direction_mismatches
+   464	        if scope_mismatch:
+   465	            details["evaluation_protocol_mismatch"] = {
+   466	                "expected_scope_id": expected_scope,
+   467	                "actual_scope_ids": actual_scopes,
+   468	            }
+   469	        if eval_protocol_mismatch:
+   470	            details["evaluation_protocol_mismatch"] = eval_protocol_mismatch
+   471	        raise MetricContractValidationError(
+   472	            "Main experiment must cover every required baseline metric and stay aligned with the canonical evaluation contract.",
+   473	            error_code="main_experiment_metric_validation_failed",
+   474	            details=details,
+   475	        )
+   476	
+   477	    return {
+   478	        "baseline_metric_ids": required_metric_ids,
+   479	        "baseline_metric_details": baseline_details,
+   480	        "extra_metric_ids": extra_metric_ids,
+   481	    }
+   482	
+   483	
+   484	def _normalize_metric_entry(metric: object, *, fallback_id: str | None = None) -> dict[str, Any]:
+   485	    if isinstance(metric, str):
+   486	        metric_id = as_metric_id(metric, fallback=fallback_id)
+   487	        return {
+   488	            "metric_id": metric_id,
+   489	            "label": metric_id,
+   490	            "direction": infer_metric_direction(metric_id),
+   491	            "unit": None,
+   492	            "decimals": None,
+   493	            "chart_group": "default",
+   494	        }
+   495	    if not isinstance(metric, dict):
+   496	        metric_id = as_metric_id(fallback_id)
+   497	        return {
+   498	            "metric_id": metric_id,
+   499	            "label": metric_id,
+   500	            "direction": infer_metric_direction(metric_id),
+   501	            "unit": None,
+   502	            "decimals": None,
+   503	            "chart_group": "default",
+   504	        }
+   505	
+   506	    metric_id = as_metric_id(
+   507	        metric.get("metric_id") or metric.get("id") or metric.get("name") or fallback_id,
+   508	    )
+   509	    direction = normalize_metric_direction(metric.get("direction"), metric_id=metric_id)
+   510	    decimals_raw = metric.get("decimals")
+   511	    decimals = int(decimals_raw) if isinstance(decimals_raw, int) else None
+   512	    chart_group = str(metric.get("chart_group") or "default").strip() or "default"
+   513	    return {
+   514	        **metric,
+   515	        "metric_id": metric_id,
+   516	        "label": str(metric.get("label") or metric_id).strip() or metric_id,
+   517	        "direction": direction,
+   518	        "unit": str(metric.get("unit") or "").strip() or None,
+   519	        "decimals": decimals,
+   520	        "chart_group": chart_group,
+   521	    }
+   522	
+   523	
+   524	def normalize_metric_contract(
+   525	    contract: object,
+   526	    *,
+   527	    baseline_id: str | None = None,
+   528	    metrics_summary: object = None,
+   529	    metric_rows: object = None,
+   530	    primary_metric: object = None,
+   531	    baseline_variants: object = None,
+   532	) -> dict[str, Any]:
+   533	    contract_payload = contract if isinstance(contract, dict) else {}
+   534	    metrics_by_id: OrderedDict[str, dict[str, Any]] = OrderedDict()
+   535	
+   536	    explicit_metrics = contract_payload.get("metrics") if isinstance(contract_payload.get("metrics"), list) else []
+   537	    for index, metric in enumerate(explicit_metrics):
+   538	        normalized = _normalize_metric_entry(metric, fallback_id=f"metric_{index + 1}")
+   539	        metrics_by_id[normalized["metric_id"]] = normalized
+   540	
+   541	    summary_metrics = extract_numeric_metric_map(metric_rows=metric_rows, metrics_summary=metrics_summary)
+   542	    for metric_id in summary_metrics.keys():
+   543	        metrics_by_id.setdefault(metric_id, _normalize_metric_entry({}, fallback_id=metric_id))
+   544	
+   545	    if isinstance(baseline_variants, list):
+   546	        for variant in baseline_variants:
+   547	            if not isinstance(variant, dict):
+   548	                continue
+   549	            for metric_id in extract_numeric_metric_map(metrics_summary=variant.get("metrics_summary")).keys():
+   550	                metrics_by_id.setdefault(metric_id, _normalize_metric_entry({}, fallback_id=metric_id))
+   551	
+   552	    primary_metric_id = str(contract_payload.get("primary_metric_id") or "").strip()
+   553	    if not primary_metric_id:
+   554	        if isinstance(primary_metric, dict):
+   555	            primary_metric_id = str(
+   556	                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+   557	            ).strip()
+   558	        elif isinstance(primary_metric, str):
+   559	            primary_metric_id = primary_metric.strip()
+   560	    if not primary_metric_id and summary_metrics:
+   561	        primary_metric_id = next(iter(summary_metrics.keys()))
+   562	    if not primary_metric_id and metrics_by_id:
+   563	        primary_metric_id = next(iter(metrics_by_id.keys()))
+   564	
+   565	    if primary_metric_id:
+   566	        metrics_by_id.setdefault(primary_metric_id, _normalize_metric_entry({}, fallback_id=primary_metric_id))
+   567	
+   568	    preserved_top_level = {
+   569	        key: value
+   570	        for key, value in contract_payload.items()
+   571	        if key not in {"contract_id", "primary_metric_id", "metrics"}
+   572	    }
+   573	    return {
+   574	        **preserved_top_level,
+   575	        "contract_id": str(contract_payload.get("contract_id") or baseline_id or "default").strip() or "default",
+   576	        "primary_metric_id": primary_metric_id or None,
+   577	        "metrics": list(metrics_by_id.values()),
+   578	    }
+   579	
+   580	
+   581	def selected_baseline_metrics(entry: dict[str, Any] | None, selected_variant_id: str | None = None) -> dict[str, Any]:
+   582	    if not isinstance(entry, dict) or not entry:
+   583	        return {}
+   584	
+   585	    def with_primary_metric(summary: dict[str, float], primary_metric: object) -> dict[str, float]:
+   586	        resolved = OrderedDict(summary)
+   587	        if isinstance(primary_metric, dict):
+   588	            metric_id = str(
+   589	                primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+   590	            ).strip()
+   591	            value = to_number(primary_metric.get("value"))
+   592	            if metric_id and value is not None and metric_id not in resolved:
+   593	                resolved[metric_id] = value
+   594	        return dict(resolved)
+   595	
+   596	    variants = entry.get("baseline_variants") if isinstance(entry.get("baseline_variants"), list) else []
+   597	    target_id = str(selected_variant_id or entry.get("default_variant_id") or "").strip()
+   598	    selected_variant = None
+   599	    if target_id:
+   600	        selected_variant = next(
+   601	            (item for item in variants if isinstance(item, dict) and str(item.get("variant_id") or "").strip() == target_id),
+   602	            None,
+   603	        )
+   604	    if selected_variant is None and variants:
+   605	        selected_variant = next((item for item in variants if isinstance(item, dict)), None)
+   606	    if isinstance(selected_variant, dict):
+   607	        summary = with_primary_metric(
+   608	            extract_numeric_metric_map(metrics_summary=selected_variant.get("metrics_summary")),
+   609	            selected_variant.get("primary_metric"),
+   610	        )
+   611	        if summary:
+   612	            return summary
+   613	    return with_primary_metric(
+   614	        extract_numeric_metric_map(metrics_summary=entry.get("metrics_summary")),
+   615	        entry.get("primary_metric"),
+   616	    )
+   617	
+   618	
+   619	def baseline_metric_lines(entry: dict[str, Any] | None, selected_variant_id: str | None = None) -> list[dict[str, Any]]:
+   620	    if not isinstance(entry, dict) or not entry:
+__DS_BASH_STATUS__ status=completed bash_id=bash-8c8fdd59 ts=2026-04-06T18:13:46+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

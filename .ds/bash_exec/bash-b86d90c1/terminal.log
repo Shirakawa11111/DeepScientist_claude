@@ -1,0 +1,143 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-b86d90c1 ts=2026-04-06T18:12:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+                    "derivation": None,
+                    "source_ref": None,
+                    "origin_path": None,
+                    "value": value,
+                }
+            )
+
+    return {
+        "metric_contract": normalized_contract,
+        "metrics_summary": dict(canonical_metrics),
+        "metric_details": metric_details,
+        "unresolved_metric_ids": unresolved_metric_ids,
+        "source_leaf_map": flatten_metric_leaf_map(metrics_summary),
+    }
+
+
+def validate_baseline_metric_contract_submission(
+    *,
+    metric_contract: object,
+    metrics_summary: object = None,
+    primary_metric: object = None,
+) -> dict[str, Any]:
+    canonical = canonicalize_baseline_submission(
+        metric_contract=metric_contract,
+        metrics_summary=metrics_summary,
+        primary_metric=primary_metric,
+    )
+    normalized_contract = canonical["metric_contract"]
+    metric_details = canonical["metric_details"]
+    canonical_metrics = canonical["metrics_summary"]
+    explicit_metrics = normalized_contract.get("metrics") if isinstance(normalized_contract.get("metrics"), list) else []
+    if not explicit_metrics:
+        raise MetricContractValidationError(
+            "Baseline metric contract must define explicit metric entries for every canonical metric.",
+            error_code="baseline_metric_contract_missing_entries",
+            details={
+                "validation_stage": "baseline",
+                "baseline_metric_ids": [],
+                "baseline_metric_details": metric_details,
+                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+            },
+        )
+
+    missing_explanations: list[dict[str, Any]] = []
+    for detail in metric_details:
+        if not isinstance(detail, dict):
+            continue
+        missing_fields: list[str] = []
+        if not str(detail.get("description") or "").strip():
+            missing_fields.append("description")
+        if not (str(detail.get("derivation") or "").strip() or str(detail.get("origin_path") or "").strip()):
+            missing_fields.append("derivation_or_origin_path")
+        if not str(detail.get("source_ref") or "").strip():
+            missing_fields.append("source_ref")
+        if missing_fields:
+            missing_explanations.append(
+                {
+                    "metric_id": detail.get("metric_id"),
+                    "missing_fields": missing_fields,
+                    "detail": detail,
+                }
+            )
+
+    if canonical["unresolved_metric_ids"]:
+        raise MetricContractValidationError(
+            "Baseline metric contract is missing canonical values for one or more required metrics.",
+            error_code="baseline_metric_values_missing",
+            details={
+                "validation_stage": "baseline",
+                "missing_metric_ids": canonical["unresolved_metric_ids"],
+                "baseline_metric_ids": list(canonical_metrics.keys()),
+                "baseline_metric_details": metric_details,
+                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+            },
+        )
+
+    if missing_explanations:
+        raise MetricContractValidationError(
+            "Baseline metric contract must explain every canonical metric with description, derivation/origin path, and source reference.",
+            error_code="baseline_metric_explanations_missing",
+            details={
+                "validation_stage": "baseline",
+                "baseline_metric_ids": list(canonical_metrics.keys()),
+                "baseline_metric_details": metric_details,
+                "missing_explanations": missing_explanations,
+                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+            },
+        )
+
+    if not canonical_metrics:
+        raise MetricContractValidationError(
+            "Baseline metric contract did not yield any canonical numeric metrics.",
+            error_code="baseline_metric_contract_empty",
+            details={
+                "validation_stage": "baseline",
+                "baseline_metric_ids": [],
+                "baseline_metric_details": metric_details,
+                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+            },
+        )
+
+    return canonical
+
+
+def validate_main_experiment_against_baseline_contract(
+    *,
+    baseline_contract_payload: object,
+    run_metric_contract: object = None,
+    metric_rows: object = None,
+    metrics_summary: object = None,
+    dataset_scope: object = None,
+) -> dict[str, Any]:
+    baseline_payload = baseline_contract_payload if isinstance(baseline_contract_payload, dict) else {}
+    if not baseline_payload:
+        raise MetricContractValidationError(
+            "Canonical baseline metric contract JSON is missing, so main-experiment metric validation cannot run.",
+            error_code="baseline_metric_contract_json_missing",
+            details={
+                "validation_stage": "main_experiment",
+                "baseline_metric_ids": [],
+                "baseline_metric_details": [],
+            },
+        )
+    baseline_metrics_summary = extract_numeric_metric_map(metrics_summary=baseline_payload.get("metrics_summary"))
+    baseline_contract = normalize_metric_contract(
+        baseline_payload.get("metric_contract"),
+        metrics_summary=baseline_metrics_summary,
+        primary_metric=baseline_payload.get("primary_metric"),
+    )
+    baseline_details = []
+    required_metric_ids: list[str] = []
+    baseline_meta_map = extract_metric_meta_map(
+        metric_contract=baseline_contract,
+        metrics_summary=baseline_metrics_summary,
+    )
+    for metric in baseline_contract.get("metrics", []):
+        if not isinstance(metric, dict):
+            continue
+        metric_id = str(metric.get("metric_id") or "").strip()
+        if not metric_id or metric_id not in baseline_metrics_summary:
+            continue
+__DS_BASH_STATUS__ status=completed bash_id=bash-b86d90c1 ts=2026-04-06T18:12:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

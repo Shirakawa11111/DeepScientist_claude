@@ -1,0 +1,222 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-67f84e4e ts=2026-04-06T18:00:22+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:00:22+00:00"}
+{"seq": 2, "stream": "stdout", "line": "---", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 3, "stream": "stdout", "line": "name: baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 4, "stream": "stdout", "line": "description: Use when a quest needs to attach, import, reproduce, repair, verify, compare, or publish a baseline and its metrics.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 5, "stream": "stdout", "line": "skill_role: stage", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 6, "stream": "stdout", "line": "---", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 7, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 8, "stream": "stdout", "line": "# Baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 9, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 10, "stream": "stdout", "line": "This skill establishes the reference system the quest will compare against.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 11, "stream": "stdout", "line": "The target is one trustworthy baseline line, not an endless reproduction diary.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 12, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 13, "stream": "stdout", "line": "## Interaction discipline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 14, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 15, "stream": "stdout", "line": "- Follow the shared interaction contract injected by the system prompt.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 16, "stream": "stdout", "line": "- Keep ordinary setup and debugging updates concise.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 17, "stream": "stdout", "line": "- Use richer milestone updates only when the baseline becomes trusted, caveated, blocked, waived, or route-changing.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 18, "stream": "stdout", "line": "- Hard execution rule: every terminal command in this stage must go through `bash_exec`; do not use any other terminal path for setup, reproduction, monitoring, verification, Git, Python, package-manager, or file-inspection commands.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 19, "stream": "stdout", "line": "- Prefer `bash_exec` for setup, reproduction, monitoring, and verification commands so the baseline line stays durable and auditable.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 20, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 21, "stream": "stdout", "line": "## Tool discipline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 22, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 23, "stream": "stdout", "line": "- **Do not use native `shell_command` / `command_execution` in this skill.**", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 24, "stream": "stdout", "line": "- **All shell, CLI, Python, bash, node, git, npm, uv, and environment work must go through `bash_exec(...)`.**", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 25, "stream": "stdout", "line": "- **For git work inside the current quest repository or worktree, prefer `artifact.git(...)` before raw shell git commands.**", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 26, "stream": "stdout", "line": "- **If a generic git smoke test is needed outside the quest repo, use `bash_exec(...)` in an isolated scratch repository.**", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 27, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 28, "stream": "stdout", "line": "## Non-negotiable rules", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 29, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 30, "stream": "stdout", "line": "- no fabricated metrics, logs, run status, or success claims", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 31, "stream": "stdout", "line": "- do not skip baseline steps or silently simplify the route when that would change trust or comparability", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 32, "stream": "stdout", "line": "- do not claim a baseline is ready before verification is complete", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 33, "stream": "stdout", "line": "- do not infer missing commands, scripts, or parameters when the uncertainty could change the result", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 34, "stream": "stdout", "line": "- any unavoidable guess must be written down explicitly with expected impact", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 35, "stream": "stdout", "line": "- use web search for discovering papers or repos, but use `artifact.arxiv(paper_id=..., full_text=False)` for actually reading a source arXiv paper when it exists", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 36, "stream": "stdout", "line": "- set `full_text=True` only when the short form is insufficient", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 37, "stream": "stdout", "line": "- for Python baselines, environment setup should be standardized around `uv`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 38, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 39, "stream": "stdout", "line": "## Stage purpose", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 40, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 41, "stream": "stdout", "line": "The baseline stage should produce a usable reference point through one of four routes:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 42, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 43, "stream": "stdout", "line": "1. attach an existing reusable baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 44, "stream": "stdout", "line": "2. import a reusable baseline package", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 45, "stream": "stdout", "line": "3. reproduce a baseline from source", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 46, "stream": "stdout", "line": "4. repair a broken or stale baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 47, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 48, "stream": "stdout", "line": "Keep the classic control flow:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 49, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 50, "stream": "stdout", "line": "1. analysis", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 51, "stream": "stdout", "line": "2. setup", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 52, "stream": "stdout", "line": "3. execution", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 53, "stream": "stdout", "line": "4. verification", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 54, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 55, "stream": "stdout", "line": "These are control gates, not paperwork walls.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 56, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 57, "stream": "stdout", "line": "## Quick workflow", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 58, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 59, "stream": "stdout", "line": "1. Read the source paper and source repo first, or record exactly what is missing and why.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 60, "stream": "stdout", "line": "2. Choose the lightest trustworthy route: attach, import, reproduce, or repair.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 61, "stream": "stdout", "line": "3. Start with the fast path whenever the current baseline object, command path, and acceptance target are already clear enough to validate cheaply.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 62, "stream": "stdout", "line": "4. Before substantial baseline setup, code edits, or a real baseline run, create `PLAN.md` and `CHECKLIST.md`; short-form files are enough for simple fast-path work.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 63, "stream": "stdout", "line": "5. Keep one dominant phase visible: analysis -> setup -> execution -> verification.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 64, "stream": "stdout", "line": "6. Prefer one clean implementation pass, one smoke test, and then one normal baseline run.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 65, "stream": "stdout", "line": "7. Retry only when smoke, verification, or runtime evidence shows a concrete failure or incompatibility.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 66, "stream": "stdout", "line": "8. Close the stage by confirming or waiving the gate, then hand off with a concise `1-2` sentence summary of trust status and next anchor.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 67, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 68, "stream": "stdout", "line": "## Fast-path first", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 69, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 70, "stream": "stdout", "line": "Default to the lightest baseline path that can still establish a trustworthy comparison.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 71, "stream": "stdout", "line": "Default to a fast path when it can establish trust with less work.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 72, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 73, "stream": "stdout", "line": "Fast path is the default when any of the following is true:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 74, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 75, "stream": "stdout", "line": "- `requested_baseline_ref` or `confirmed_baseline_ref` already points to the active baseline object", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 76, "stream": "stdout", "line": "- the route is clearly `attach` or `import`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 77, "stream": "stdout", "line": "- the repo entrypoint, dataset or split, and metric contract are already concrete enough to validate cheaply", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 78, "stream": "stdout", "line": "- reproduction requires no meaningful code changes and the main uncertainty is only whether the command still runs", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 79, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 80, "stream": "stdout", "line": "Fast path means:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 81, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 82, "stream": "stdout", "line": "- do not restart broad baseline discovery by default", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 83, "stream": "stdout", "line": "- do not front-load a full codebase audit when the entrypoint is already concrete", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 84, "stream": "stdout", "line": "- use a minimal `PLAN.md`, a minimal `CHECKLIST.md`, one bounded smoke test when needed, and then one real validation or run", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 85, "stream": "stdout", "line": "- default to reuse-and-verify when runtime already attached a concrete baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 86, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 87, "stream": "stdout", "line": "Escalate from fast path to fuller audit only when:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 88, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 89, "stream": "stdout", "line": "- the paper and repo disagree materially", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 90, "stream": "stdout", "line": "- the real run or eval entrypoint is unclear", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 91, "stream": "stdout", "line": "- code changes are likely required", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 92, "stream": "stdout", "line": "- the contract spans multiple metrics, datasets, subtasks, or splits that still need interpretation", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 93, "stream": "stdout", "line": "- the same failure class reappears after one documented autonomous fix", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 94, "stream": "stdout", "line": "- the quest is trying to publish a reusable global baseline rather than only clear the current gate", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 95, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 96, "stream": "stdout", "line": "## Use when", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 97, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 98, "stream": "stdout", "line": "- no credible baseline exists yet", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 99, "stream": "stdout", "line": "- the current baseline is unverified or stale", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 100, "stream": "stdout", "line": "- the user already has a baseline package that should be attached or imported", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 101, "stream": "stdout", "line": "- a reproduction failed earlier and now needs repair", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 102, "stream": "stdout", "line": "- the quest resumed and the baseline trust state is unclear", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 103, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 104, "stream": "stdout", "line": "## Do not use when", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 105, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 106, "stream": "stdout", "line": "- the quest already has a verified active baseline and the next move is ideation or execution", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 107, "stream": "stdout", "line": "- the user explicitly waived the baseline gate and that waiver is durably recorded", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 108, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 109, "stream": "stdout", "line": "## Stage gate", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 110, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 111, "stream": "stdout", "line": "Do not proceed to comparison-heavy downstream work unless one of the following is durably true:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 112, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 113, "stream": "stdout", "line": "- a baseline has been attached and accepted", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 114, "stream": "stdout", "line": "- a baseline has been imported and accepted", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 115, "stream": "stdout", "line": "- a baseline reproduction has completed and been verified", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 116, "stream": "stdout", "line": "- an explicit waiver decision exists with a clear reason", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 117, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 118, "stream": "stdout", "line": "Operationally:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 119, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 120, "stream": "stdout", "line": "- call `artifact.confirm_baseline(...)` once the accepted baseline root and trusted comparison contract are clear", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 121, "stream": "stdout", "line": "- call `artifact.waive_baseline(...)` when the quest must continue without a baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 122, "stream": "stdout", "line": "- attach, import, or publish alone do not open the downstream gate", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 123, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 124, "stream": "stdout", "line": "## Required plan and checklist", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 125, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 126, "stream": "stdout", "line": "Before substantial baseline setup, code edits, or a real baseline run, create a quest-visible `PLAN.md` and `CHECKLIST.md`.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 127, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 128, "stream": "stdout", "line": "- Use `references/baseline-plan-template.md` as the canonical structure for `PLAN.md`.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 129, "stream": "stdout", "line": "- Use `references/baseline-checklist-template.md` as the canonical structure for `CHECKLIST.md`.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 130, "stream": "stdout", "line": "- `analysis_plan.md` and `REPRO_CHECKLIST.md` remain acceptable compatibility alias files when an older quest already depends on them.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 131, "stream": "stdout", "line": "- For fast-path attach/import/prebound validation or a simple reproduce path with no expected code changes, short-form `PLAN.md` and `CHECKLIST.md` are enough.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 132, "stream": "stdout", "line": "- The plan should put the user's explicit requirements and non-negotiable constraints first.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 133, "stream": "stdout", "line": "- Then record the chosen route, source identity, command path, expected outputs, acceptance condition, safe efficiency levers, main risks, and fallback.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 134, "stream": "stdout", "line": "- If the route, commands, source package, fallback path, or trust judgment changes materially, revise `PLAN.md` before continuing.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 135, "stream": "stdout", "line": "- Once the route is concrete, stop reshaping code and commands speculatively.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 136, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 137, "stream": "stdout", "line": "Default retry discipline:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 138, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 139, "stream": "stdout", "line": "- do not rerun the same unchanged smoke command just to reconfirm the same fact", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 140, "stream": "stdout", "line": "- treat one autonomous retry for the same failure class as the normal upper bound", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 141, "stream": "stdout", "line": "- if the same failure class appears again, switch explicitly into `repair`, record `blocked`, or route through `decision`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 142, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 143, "stream": "stdout", "line": "## Required durable outputs", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 144, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 145, "stream": "stdout", "line": "The baseline stage should usually leave behind:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 146, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 147, "stream": "stdout", "line": "- a baseline directory under `baselines/local/` or `baselines/imported/`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 148, "stream": "stdout", "line": "- `PLAN.md` and `CHECKLIST.md`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 149, "stream": "stdout", "line": "- a verification note or report", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 150, "stream": "stdout", "line": "- command, config, environment, and metrics pointers", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 151, "stream": "stdout", "line": "- a baseline artifact", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 152, "stream": "stdout", "line": "- a confirmed baseline gate via `artifact.confirm_baseline(...)`, or an explicit waiver via `artifact.waive_baseline(...)`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 153, "stream": "stdout", "line": "- an optional registry publication if the baseline is reusable beyond this quest", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 154, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 155, "stream": "stdout", "line": "For simple attach/import flows or a straightforward reproduce flow, do not stall just to precreate every optional note file.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 156, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 157, "stream": "stdout", "line": "Useful optional notes:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 158, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 159, "stream": "stdout", "line": "- `setup.md`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 160, "stream": "stdout", "line": "- `execution.md`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 161, "stream": "stdout", "line": "- `verification.md`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 162, "stream": "stdout", "line": "- `STRUCTURE.md` when the layout is non-obvious", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 163, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 164, "stream": "stdout", "line": "## File-by-file contract", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 165, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 166, "stream": "stdout", "line": "- `PLAN.md` or compatibility alias `analysis_plan.md` is the required route contract before substantial setup, code edits, or a real run; it should state the route, source identity, command path, expected outputs, acceptance condition, main risks, and fallback.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 167, "stream": "stdout", "line": "- `CHECKLIST.md` or compatibility alias `REPRO_CHECKLIST.md` is the required living state tracker; it should show whether the baseline object, smoke decision, real run decision, and final accept / block / waive outcome are explicit.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 168, "stream": "stdout", "line": "- `setup.md` is optional unless environment or layout choices are non-trivial; if used, record the working directory, environment route, important config paths, source revision, and notable setup deviations.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 169, "stream": "stdout", "line": "- `execution.md` is optional unless the run is long, multi-step, or rerun-heavy; if used, record the launched commands, durable log paths, checkpoints, exit state, and any reruns or repairs.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 170, "stream": "stdout", "line": "- `verification.md` is optional as a filename but required in substance before acceptance or blocked closeout; either this file or an equivalent report should record trusted metrics, expected-versus-observed comparison, caveats, canonical output paths, and the next anchor.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 171, "stream": "stdout", "line": "- `STRUCTURE.md` becomes required when the workspace layout, mounts, symlinks, or generated outputs are non-obvious or meant for reuse; it should map the important directories and say which paths are canonical.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 172, "stream": "stdout", "line": "- `attachment.yaml` is required for attached or imported baselines under `baselines/imported/`; preserve source identity, selected variant when relevant, and attachment provenance there.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 173, "stream": "stdout", "line": "- `<baseline_root>/json/metric_contract.json` is the canonical accepted comparison contract; once the baseline is accepted, do not leave the authoritative metric surface only in chat, memory, or prose.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 174, "stream": "stdout", "line": "- `Result/metric.md` is scratch-only; it may help during execution, but it is never the final source of truth.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 175, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 176, "stream": "stdout", "line": "Minimum stability rules:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 177, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 178, "stream": "stdout", "line": "- before the first real run, leave one durable note with the chosen route, expected command path, target outputs, and main risks", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 179, "stream": "stdout", "line": "- after each smoke test or real run, record what actually happened and whether the route still looks viable", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 180, "stream": "stdout", "line": "- before acceptance, leave a clear verification note and baseline gate decision", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 181, "stream": "stdout", "line": "- every accepted baseline should leave one accepted baseline artifact", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 182, "stream": "stdout", "line": "- every blocked baseline line should leave one blocked report and one next-step decision", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 183, "stream": "stdout", "line": "- if one rolling note is enough for a simple baseline line, use it", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 184, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 185, "stream": "stdout", "line": "## Durable path contract", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 186, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 187, "stream": "stdout", "line": "Use the real runtime paths consistently.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 188, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 189, "stream": "stdout", "line": "Quest-local paths:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 190, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 191, "stream": "stdout", "line": "- reproduced baseline root: `<quest_root>/baselines/local/<baseline_id>/`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 192, "stream": "stdout", "line": "- attached or imported baseline root: `<quest_root>/baselines/imported/<baseline_id>/`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 193, "stream": "stdout", "line": "- attachment record: `<quest_root>/baselines/imported/<baseline_id>/attachment.yaml`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 194, "stream": "stdout", "line": "- canonical baseline metric contract JSON: `<baseline_root>/json/metric_contract.json`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 195, "stream": "stdout", "line": "- baseline artifact record: `<quest_root>/artifacts/baselines/<artifact_id>.json`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 196, "stream": "stdout", "line": "- baseline reports: `<quest_root>/artifacts/reports/<artifact_id>.json`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 197, "stream": "stdout", "line": "- confirmed baseline reference: `quest.yaml -> confirmed_baseline_ref`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 198, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 199, "stream": "stdout", "line": "Global reusable registry paths:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 200, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 201, "stream": "stdout", "line": "- baseline registry index: `~/DeepScientist/config/baselines/index.jsonl`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 202, "stream": "stdout", "line": "- canonical baseline entry: `~/DeepScientist/config/baselines/entries/<baseline_id>.yaml`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 203, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 204, "stream": "stdout", "line": "## Baseline id and variant rules", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 205, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 206, "stream": "stdout", "line": "- `baseline_id` should be short, stable, and filesystem-safe", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 207, "stream": "stdout", "line": "- use letters, digits, `.`, `_`, or `-`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 208, "stream": "stdout", "line": "- do not use spaces, `/`, `\\\\`, or `..`", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 209, "stream": "stdout", "line": "- if one codebase contains multiple comparable baselines, prefer one `baseline_id` with structured variants instead of inventing many near-duplicate entries", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 210, "stream": "stdout", "line": "- when variants exist, keep `default_variant_id`, `baseline_variants`, and per-variant metric summaries stable enough that later `experiment` and `write` stages can cite them directly", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 211, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 212, "stream": "stdout", "line": "Do not invent parallel durable locations when these runtime contracts already exist.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 213, "stream": "stdout", "line": "Do not leave the authoritative metric contract only in chat, memory, or prose once the baseline is accepted.", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 214, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 215, "stream": "stdout", "line": "If a baseline is reproduced only because an analysis campaign needs an extra comparator:", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 216, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 217, "stream": "stdout", "line": "- still place it under the normal baseline roots", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 218, "stream": "stdout", "line": "- treat it as a supplementary analysis baseline unless the quest explicitly promotes it into the canonical gate", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 219, "stream": "stdout", "line": "- do not call `artifact.confirm_baseline(...)` for that supplementary case unless the quest truly intends to replace the canonical baseline", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 220, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 221, "stream": "stdout", "line": "## Multi-baseline policy", "timestamp": "2026-04-06T18:00:23+00:00"}
+{"seq": 222, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-67f84e4e ts=2026-04-06T18:00:23+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:00:23+00:00"}

@@ -1,0 +1,73 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-c68daaa1 ts=2026-04-06T18:14:04+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+   250	    explicit_metrics = normalized_contract.get("metrics") if isinstance(normalized_contract.get("metrics"), list) else []
+   251	    if not explicit_metrics:
+   252	        raise MetricContractValidationError(
+   253	            "Baseline metric contract must define explicit metric entries for every canonical metric.",
+   254	            error_code="baseline_metric_contract_missing_entries",
+   255	            details={
+   256	                "validation_stage": "baseline",
+   257	                "baseline_metric_ids": [],
+   258	                "baseline_metric_details": metric_details,
+   259	                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+   260	            },
+   261	        )
+   262	
+   263	    missing_explanations: list[dict[str, Any]] = []
+   264	    for detail in metric_details:
+   265	        if not isinstance(detail, dict):
+   266	            continue
+   267	        missing_fields: list[str] = []
+   268	        if not str(detail.get("description") or "").strip():
+   269	            missing_fields.append("description")
+   270	        if not (str(detail.get("derivation") or "").strip() or str(detail.get("origin_path") or "").strip()):
+   271	            missing_fields.append("derivation_or_origin_path")
+   272	        if not str(detail.get("source_ref") or "").strip():
+   273	            missing_fields.append("source_ref")
+   274	        if missing_fields:
+   275	            missing_explanations.append(
+   276	                {
+   277	                    "metric_id": detail.get("metric_id"),
+   278	                    "missing_fields": missing_fields,
+   279	                    "detail": detail,
+   280	                }
+   281	            )
+   282	
+   283	    if canonical["unresolved_metric_ids"]:
+   284	        raise MetricContractValidationError(
+   285	            "Baseline metric contract is missing canonical values for one or more required metrics.",
+   286	            error_code="baseline_metric_values_missing",
+   287	            details={
+   288	                "validation_stage": "baseline",
+   289	                "missing_metric_ids": canonical["unresolved_metric_ids"],
+   290	                "baseline_metric_ids": list(canonical_metrics.keys()),
+   291	                "baseline_metric_details": metric_details,
+   292	                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+   293	            },
+   294	        )
+   295	
+   296	    if missing_explanations:
+   297	        raise MetricContractValidationError(
+   298	            "Baseline metric contract must explain every canonical metric with description, derivation/origin path, and source reference.",
+   299	            error_code="baseline_metric_explanations_missing",
+   300	            details={
+   301	                "validation_stage": "baseline",
+   302	                "baseline_metric_ids": list(canonical_metrics.keys()),
+   303	                "baseline_metric_details": metric_details,
+   304	                "missing_explanations": missing_explanations,
+   305	                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+   306	            },
+   307	        )
+   308	
+   309	    if not canonical_metrics:
+   310	        raise MetricContractValidationError(
+   311	            "Baseline metric contract did not yield any canonical numeric metrics.",
+   312	            error_code="baseline_metric_contract_empty",
+   313	            details={
+   314	                "validation_stage": "baseline",
+   315	                "baseline_metric_ids": [],
+   316	                "baseline_metric_details": metric_details,
+   317	                "source_metric_paths": sorted(canonical["source_leaf_map"].keys()),
+   318	            },
+   319	        )
+   320	
+__DS_BASH_STATUS__ status=completed bash_id=bash-c68daaa1 ts=2026-04-06T18:14:05+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

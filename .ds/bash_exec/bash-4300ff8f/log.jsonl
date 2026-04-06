@@ -1,0 +1,216 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-4300ff8f ts=2026-04-06T18:13:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:13:44+00:00"}
+{"seq": 2, "stream": "stdout", "line": "    37\tdef to_number(value: object) -> float | None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 3, "stream": "stdout", "line": "    38\t    if value is None or isinstance(value, bool):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 4, "stream": "stdout", "line": "    39\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 5, "stream": "stdout", "line": "    40\t    if isinstance(value, (int, float)):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 6, "stream": "stdout", "line": "    41\t        return float(value)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 7, "stream": "stdout", "line": "    42\t    text = str(value).strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 8, "stream": "stdout", "line": "    43\t    if not text:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 9, "stream": "stdout", "line": "    44\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 10, "stream": "stdout", "line": "    45\t    try:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 11, "stream": "stdout", "line": "    46\t        return float(text)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 12, "stream": "stdout", "line": "    47\t    except ValueError:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 13, "stream": "stdout", "line": "    48\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 14, "stream": "stdout", "line": "    49\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 15, "stream": "stdout", "line": "    50\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 16, "stream": "stdout", "line": "    51\tdef infer_metric_direction(metric_id: str) -> str:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 17, "stream": "stdout", "line": "    52\t    normalized = metric_id.strip().lower()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 18, "stream": "stdout", "line": "    53\t    if any(token in normalized for token in (\"loss\", \"error\", \"wer\", \"cer\", \"perplex\", \"latency\", \"time\")):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 19, "stream": "stdout", "line": "    54\t        return \"minimize\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 20, "stream": "stdout", "line": "    55\t    return \"maximize\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 21, "stream": "stdout", "line": "    56\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 22, "stream": "stdout", "line": "    57\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 23, "stream": "stdout", "line": "    58\tdef normalize_metric_direction(value: object, *, metric_id: str | None = None) -> str:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 24, "stream": "stdout", "line": "    59\t    text = str(value or \"\").strip().lower().replace(\"-\", \"_\").replace(\" \", \"_\")", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 25, "stream": "stdout", "line": "    60\t    if text in {\"maximize\", \"max\", \"higher\", \"higher_better\", \"more_is_better\", \"greater_is_better\"}:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 26, "stream": "stdout", "line": "    61\t        return \"maximize\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 27, "stream": "stdout", "line": "    62\t    if text in {\"minimize\", \"min\", \"lower\", \"lower_better\", \"less_is_better\", \"smaller_is_better\"}:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 28, "stream": "stdout", "line": "    63\t        return \"minimize\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 29, "stream": "stdout", "line": "    64\t    if metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 30, "stream": "stdout", "line": "    65\t        return infer_metric_direction(metric_id)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 31, "stream": "stdout", "line": "    66\t    return \"maximize\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 32, "stream": "stdout", "line": "    67\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 33, "stream": "stdout", "line": "    68\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 34, "stream": "stdout", "line": "    69\tdef normalize_metrics_summary(summary: object) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 35, "stream": "stdout", "line": "    70\t    if not isinstance(summary, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 36, "stream": "stdout", "line": "    71\t        return {}", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 37, "stream": "stdout", "line": "    72\t    normalized: dict[str, Any] = {}", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 38, "stream": "stdout", "line": "    73\t    for key, value in summary.items():", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 39, "stream": "stdout", "line": "    74\t        metric_id = str(key or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 40, "stream": "stdout", "line": "    75\t        if not metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 41, "stream": "stdout", "line": "    76\t            continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 42, "stream": "stdout", "line": "    77\t        normalized[metric_id] = value", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 43, "stream": "stdout", "line": "    78\t    return normalized", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 44, "stream": "stdout", "line": "    79\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 45, "stream": "stdout", "line": "    80\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 46, "stream": "stdout", "line": "    81\tdef flatten_metric_leaf_map(summary: object, *, separator: str = \".\") -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 47, "stream": "stdout", "line": "    82\t    flattened: OrderedDict[str, Any] = OrderedDict()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 48, "stream": "stdout", "line": "    83\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 49, "stream": "stdout", "line": "    84\t    def visit(value: object, path: tuple[str, ...]) -> None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 50, "stream": "stdout", "line": "    85\t        if isinstance(value, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 51, "stream": "stdout", "line": "    86\t            for key, child in value.items():", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 52, "stream": "stdout", "line": "    87\t                normalized_key = str(key or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 53, "stream": "stdout", "line": "    88\t                if not normalized_key:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 54, "stream": "stdout", "line": "    89\t                    continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 55, "stream": "stdout", "line": "    90\t                visit(child, (*path, normalized_key))", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 56, "stream": "stdout", "line": "    91\t            return", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 57, "stream": "stdout", "line": "    92\t        if path:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 58, "stream": "stdout", "line": "    93\t            flattened[separator.join(path)] = value", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 59, "stream": "stdout", "line": "    94\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 60, "stream": "stdout", "line": "    95\t    if isinstance(summary, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 61, "stream": "stdout", "line": "    96\t        for key, value in summary.items():", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 62, "stream": "stdout", "line": "    97\t            normalized_key = str(key or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 63, "stream": "stdout", "line": "    98\t            if not normalized_key:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 64, "stream": "stdout", "line": "    99\t                continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 65, "stream": "stdout", "line": "   100\t            visit(value, (normalized_key,))", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 66, "stream": "stdout", "line": "   101\t    return dict(flattened)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 67, "stream": "stdout", "line": "   102\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 68, "stream": "stdout", "line": "   103\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 69, "stream": "stdout", "line": "   104\tdef _resolve_origin_path_value(summary: object, origin_path: object) -> Any:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 70, "stream": "stdout", "line": "   105\t    if not isinstance(summary, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 71, "stream": "stdout", "line": "   106\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 72, "stream": "stdout", "line": "   107\t    normalized_path = str(origin_path or \"\").strip().replace(\"/\", \".\")", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 73, "stream": "stdout", "line": "   108\t    if not normalized_path:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 74, "stream": "stdout", "line": "   109\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 75, "stream": "stdout", "line": "   110\t    current: Any = summary", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 76, "stream": "stdout", "line": "   111\t    for part in normalized_path.split(\".\"):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 77, "stream": "stdout", "line": "   112\t        normalized_part = str(part or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 78, "stream": "stdout", "line": "   113\t        if not normalized_part:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 79, "stream": "stdout", "line": "   114\t            continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 80, "stream": "stdout", "line": "   115\t        if not isinstance(current, dict) or normalized_part not in current:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 81, "stream": "stdout", "line": "   116\t            return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 82, "stream": "stdout", "line": "   117\t        current = current[normalized_part]", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 83, "stream": "stdout", "line": "   118\t    return current", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 84, "stream": "stdout", "line": "   119\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 85, "stream": "stdout", "line": "   120\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 86, "stream": "stdout", "line": "   121\tdef _metric_explanation_fields(metric: dict[str, Any]) -> dict[str, str | None]:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 87, "stream": "stdout", "line": "   122\t    description = str(metric.get(\"description\") or metric.get(\"explanation\") or \"\").strip() or None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 88, "stream": "stdout", "line": "   123\t    derivation = str(metric.get(\"derivation\") or metric.get(\"how_derived\") or \"\").strip() or None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 89, "stream": "stdout", "line": "   124\t    source_ref = str(metric.get(\"source_ref\") or metric.get(\"source\") or \"\").strip() or None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 90, "stream": "stdout", "line": "   125\t    origin_path = str(metric.get(\"origin_path\") or metric.get(\"source_path\") or \"\").strip() or None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 91, "stream": "stdout", "line": "   126\t    return {", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 92, "stream": "stdout", "line": "   127\t        \"description\": description,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 93, "stream": "stdout", "line": "   128\t        \"derivation\": derivation,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 94, "stream": "stdout", "line": "   129\t        \"source_ref\": source_ref,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 95, "stream": "stdout", "line": "   130\t        \"origin_path\": origin_path,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 96, "stream": "stdout", "line": "   131\t    }", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 97, "stream": "stdout", "line": "   132\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 98, "stream": "stdout", "line": "   133\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 99, "stream": "stdout", "line": "   134\tdef resolve_metric_value_from_summary(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 100, "stream": "stdout", "line": "   135\t    metric_id: str,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 101, "stream": "stdout", "line": "   136\t    *,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 102, "stream": "stdout", "line": "   137\t    metrics_summary: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 103, "stream": "stdout", "line": "   138\t    primary_metric: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 104, "stream": "stdout", "line": "   139\t    origin_path: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 105, "stream": "stdout", "line": "   140\t) -> float | None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 106, "stream": "stdout", "line": "   141\t    normalized_metric_id = str(metric_id or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 107, "stream": "stdout", "line": "   142\t    if not normalized_metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 108, "stream": "stdout", "line": "   143\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 109, "stream": "stdout", "line": "   144\t    summary = normalize_metrics_summary(metrics_summary)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 110, "stream": "stdout", "line": "   145\t    direct_value = summary.get(normalized_metric_id)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 111, "stream": "stdout", "line": "   146\t    direct_number = to_number(direct_value)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 112, "stream": "stdout", "line": "   147\t    if direct_number is not None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 113, "stream": "stdout", "line": "   148\t        return direct_number", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 114, "stream": "stdout", "line": "   149\t    origin_value = _resolve_origin_path_value(metrics_summary, origin_path)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 115, "stream": "stdout", "line": "   150\t    origin_number = to_number(origin_value)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 116, "stream": "stdout", "line": "   151\t    if origin_number is not None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 117, "stream": "stdout", "line": "   152\t        return origin_number", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 118, "stream": "stdout", "line": "   153\t    if isinstance(primary_metric, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 119, "stream": "stdout", "line": "   154\t        primary_metric_id = str(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 120, "stream": "stdout", "line": "   155\t            primary_metric.get(\"metric_id\") or primary_metric.get(\"name\") or primary_metric.get(\"id\") or \"\"", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 121, "stream": "stdout", "line": "   156\t        ).strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 122, "stream": "stdout", "line": "   157\t        if primary_metric_id == normalized_metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 123, "stream": "stdout", "line": "   158\t            primary_number = to_number(primary_metric.get(\"value\"))", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 124, "stream": "stdout", "line": "   159\t            if primary_number is not None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 125, "stream": "stdout", "line": "   160\t                return primary_number", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 126, "stream": "stdout", "line": "   161\t    elif isinstance(primary_metric, str) and primary_metric.strip() == normalized_metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 127, "stream": "stdout", "line": "   162\t        return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 128, "stream": "stdout", "line": "   163\t    return None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 129, "stream": "stdout", "line": "   164\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 130, "stream": "stdout", "line": "   165\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 131, "stream": "stdout", "line": "   166\tdef canonicalize_baseline_submission(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 132, "stream": "stdout", "line": "   167\t    *,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 133, "stream": "stdout", "line": "   168\t    metric_contract: object,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 134, "stream": "stdout", "line": "   169\t    metrics_summary: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 135, "stream": "stdout", "line": "   170\t    primary_metric: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 136, "stream": "stdout", "line": "   171\t) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 137, "stream": "stdout", "line": "   172\t    contract_payload = metric_contract if isinstance(metric_contract, dict) else {}", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 138, "stream": "stdout", "line": "   173\t    explicit_metrics = contract_payload.get(\"metrics\") if isinstance(contract_payload.get(\"metrics\"), list) else []", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 139, "stream": "stdout", "line": "   174\t    normalized_contract = normalize_metric_contract(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 140, "stream": "stdout", "line": "   175\t        contract_payload,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 141, "stream": "stdout", "line": "   176\t        metrics_summary=None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 142, "stream": "stdout", "line": "   177\t        primary_metric=primary_metric,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 143, "stream": "stdout", "line": "   178\t    )", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 144, "stream": "stdout", "line": "   179\t    canonical_metrics: OrderedDict[str, float] = OrderedDict()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 145, "stream": "stdout", "line": "   180\t    metric_details: list[dict[str, Any]] = []", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 146, "stream": "stdout", "line": "   181\t    unresolved_metric_ids: list[str] = []", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 147, "stream": "stdout", "line": "   182\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 148, "stream": "stdout", "line": "   183\t    if explicit_metrics:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 149, "stream": "stdout", "line": "   184\t        for metric in normalized_contract.get(\"metrics\", []):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 150, "stream": "stdout", "line": "   185\t            if not isinstance(metric, dict):", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 151, "stream": "stdout", "line": "   186\t                continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 152, "stream": "stdout", "line": "   187\t            metric_id = str(metric.get(\"metric_id\") or \"\").strip()", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 153, "stream": "stdout", "line": "   188\t            if not metric_id:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 154, "stream": "stdout", "line": "   189\t                continue", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 155, "stream": "stdout", "line": "   190\t            explanation = _metric_explanation_fields(metric)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 156, "stream": "stdout", "line": "   191\t            value = resolve_metric_value_from_summary(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 157, "stream": "stdout", "line": "   192\t                metric_id,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 158, "stream": "stdout", "line": "   193\t                metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 159, "stream": "stdout", "line": "   194\t                primary_metric=primary_metric,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 160, "stream": "stdout", "line": "   195\t                origin_path=explanation.get(\"origin_path\"),", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 161, "stream": "stdout", "line": "   196\t            )", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 162, "stream": "stdout", "line": "   197\t            required = bool(metric.get(\"required\", True))", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 163, "stream": "stdout", "line": "   198\t            detail = {", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 164, "stream": "stdout", "line": "   199\t                **metric,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 165, "stream": "stdout", "line": "   200\t                \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 166, "stream": "stdout", "line": "   201\t                \"required\": required,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 167, "stream": "stdout", "line": "   202\t                **explanation,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 168, "stream": "stdout", "line": "   203\t            }", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 169, "stream": "stdout", "line": "   204\t            if value is None:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 170, "stream": "stdout", "line": "   205\t                if required:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 171, "stream": "stdout", "line": "   206\t                    unresolved_metric_ids.append(metric_id)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 172, "stream": "stdout", "line": "   207\t                detail[\"value\"] = None", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 173, "stream": "stdout", "line": "   208\t            else:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 174, "stream": "stdout", "line": "   209\t                canonical_metrics[metric_id] = value", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 175, "stream": "stdout", "line": "   210\t                detail[\"value\"] = value", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 176, "stream": "stdout", "line": "   211\t            metric_details.append(detail)", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 177, "stream": "stdout", "line": "   212\t    else:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 178, "stream": "stdout", "line": "   213\t        for metric_id, value in extract_numeric_metric_map(metrics_summary=metrics_summary).items():", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 179, "stream": "stdout", "line": "   214\t            canonical_metrics[metric_id] = value", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 180, "stream": "stdout", "line": "   215\t            metric_details.append(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 181, "stream": "stdout", "line": "   216\t                {", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 182, "stream": "stdout", "line": "   217\t                    \"metric_id\": metric_id,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 183, "stream": "stdout", "line": "   218\t                    \"required\": True,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 184, "stream": "stdout", "line": "   219\t                    \"description\": None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 185, "stream": "stdout", "line": "   220\t                    \"derivation\": None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 186, "stream": "stdout", "line": "   221\t                    \"source_ref\": None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 187, "stream": "stdout", "line": "   222\t                    \"origin_path\": None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 188, "stream": "stdout", "line": "   223\t                    \"value\": value,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 189, "stream": "stdout", "line": "   224\t                }", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 190, "stream": "stdout", "line": "   225\t            )", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 191, "stream": "stdout", "line": "   226\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 192, "stream": "stdout", "line": "   227\t    return {", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 193, "stream": "stdout", "line": "   228\t        \"metric_contract\": normalized_contract,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 194, "stream": "stdout", "line": "   229\t        \"metrics_summary\": dict(canonical_metrics),", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 195, "stream": "stdout", "line": "   230\t        \"metric_details\": metric_details,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 196, "stream": "stdout", "line": "   231\t        \"unresolved_metric_ids\": unresolved_metric_ids,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 197, "stream": "stdout", "line": "   232\t        \"source_leaf_map\": flatten_metric_leaf_map(metrics_summary),", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 198, "stream": "stdout", "line": "   233\t    }", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 199, "stream": "stdout", "line": "   234\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 200, "stream": "stdout", "line": "   235\t", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 201, "stream": "stdout", "line": "   236\tdef validate_baseline_metric_contract_submission(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 202, "stream": "stdout", "line": "   237\t    *,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 203, "stream": "stdout", "line": "   238\t    metric_contract: object,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 204, "stream": "stdout", "line": "   239\t    metrics_summary: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 205, "stream": "stdout", "line": "   240\t    primary_metric: object = None,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 206, "stream": "stdout", "line": "   241\t) -> dict[str, Any]:", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 207, "stream": "stdout", "line": "   242\t    canonical = canonicalize_baseline_submission(", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 208, "stream": "stdout", "line": "   243\t        metric_contract=metric_contract,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 209, "stream": "stdout", "line": "   244\t        metrics_summary=metrics_summary,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 210, "stream": "stdout", "line": "   245\t        primary_metric=primary_metric,", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 211, "stream": "stdout", "line": "   246\t    )", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 212, "stream": "stdout", "line": "   247\t    normalized_contract = canonical[\"metric_contract\"]", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 213, "stream": "stdout", "line": "   248\t    metric_details = canonical[\"metric_details\"]", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 214, "stream": "stdout", "line": "   249\t    canonical_metrics = canonical[\"metrics_summary\"]", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 215, "stream": "stdout", "line": "   250\t    explicit_metrics = normalized_contract.get(\"metrics\") if isinstance(normalized_contract.get(\"metrics\"), list) else []", "timestamp": "2026-04-06T18:13:45+00:00"}
+{"seq": 216, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-4300ff8f ts=2026-04-06T18:13:45+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:13:45+00:00"}

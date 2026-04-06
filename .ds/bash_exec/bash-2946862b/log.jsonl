@@ -1,0 +1,104 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-2946862b ts=2026-04-06T18:02:02+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:02:02+00:00"}
+{"seq": 2, "stream": "stdout", "line": "from __future__ import annotations", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 3, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 4, "stream": "stdout", "line": "import json", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 5, "stream": "stdout", "line": "from pathlib import Path", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 6, "stream": "stdout", "line": "import sys", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 7, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 8, "stream": "stdout", "line": "PROJECT_ROOT = Path(__file__).resolve().parents[2]", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 9, "stream": "stdout", "line": "SRC_ROOT = PROJECT_ROOT / \"src\"", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 10, "stream": "stdout", "line": "if str(PROJECT_ROOT) not in sys.path:", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 11, "stream": "stdout", "line": "    sys.path.insert(0, str(PROJECT_ROOT))", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 12, "stream": "stdout", "line": "if str(SRC_ROOT) not in sys.path:", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 13, "stream": "stdout", "line": "    sys.path.insert(0, str(SRC_ROOT))", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 14, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 15, "stream": "stdout", "line": "from multiscale_modules.workflow.hbn_extep_backend import (  # noqa: E402", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 16, "stream": "stdout", "line": "    HBNExTePBackendSettings,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 17, "stream": "stdout", "line": "    make_hbn_extep_backend_callback,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 18, "stream": "stdout", "line": ")", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 19, "stream": "stdout", "line": "from multiscale_modules.workflow.hbn_pipeline import HBNWorkflow  # noqa: E402", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 20, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 21, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 22, "stream": "stdout", "line": "OUTPUT_ROOT = PROJECT_ROOT / \"revision_support\" / \"hbn_06_case_runs\" / \"true_hbn_sw_like_single_smoke_local_20260406\"", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 23, "stream": "stdout", "line": "CASE_DIR = OUTPUT_ROOT / \"sw_like_single\"", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 24, "stream": "stdout", "line": "BN_PAIR_COUNT = 1799.0", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 25, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 26, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 27, "stream": "stdout", "line": "def main() -> None:", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 28, "stream": "stdout", "line": "    CASE_DIR.mkdir(parents=True, exist_ok=True)", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 29, "stream": "stdout", "line": "    rho_evt = 1.0 / BN_PAIR_COUNT", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 30, "stream": "stdout", "line": "    config = {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 31, "stream": "stdout", "line": "        \"material\": \"h-BN\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 32, "stream": "stdout", "line": "        \"output_dir\": str(CASE_DIR),", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 33, "stream": "stdout", "line": "        \"cell_numbers\": [30, 30],", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 34, "stream": "stdout", "line": "        \"defect_event_density_range\": [rho_evt, rho_evt],", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 35, "stream": "stdout", "line": "        \"defect_family_parameters\": {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 36, "stream": "stdout", "line": "            \"vacancy_boron_fraction\": 0.5,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 37, "stream": "stdout", "line": "            \"bn_divacancy_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 38, "stream": "stdout", "line": "            \"antisite_pair_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 39, "stream": "stdout", "line": "            \"sw_like_fraction\": 1.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 40, "stream": "stdout", "line": "        },", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 41, "stream": "stdout", "line": "        \"derived_defect_fractions\": {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 42, "stream": "stdout", "line": "            \"single_vacancy_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 43, "stream": "stdout", "line": "            \"b_vacancy_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 44, "stream": "stdout", "line": "            \"n_vacancy_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 45, "stream": "stdout", "line": "            \"bn_divacancy_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 46, "stream": "stdout", "line": "            \"antisite_pair_fraction\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 47, "stream": "stdout", "line": "            \"sw_like_fraction\": 1.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 48, "stream": "stdout", "line": "        },", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 49, "stream": "stdout", "line": "        \"derived_defect_metrics\": {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 50, "stream": "stdout", "line": "            \"rho_evt\": rho_evt,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 51, "stream": "stdout", "line": "            \"rho_loss\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 52, "stream": "stdout", "line": "            \"delta_stoich\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 53, "stream": "stdout", "line": "            \"rho_vb_evt\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 54, "stream": "stdout", "line": "            \"rho_vn_evt\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 55, "stream": "stdout", "line": "            \"rho_vbn_evt\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 56, "stream": "stdout", "line": "            \"rho_as_evt\": 0.0,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 57, "stream": "stdout", "line": "            \"rho_sw_like_evt\": rho_evt,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 58, "stream": "stdout", "line": "        },", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 59, "stream": "stdout", "line": "        \"defect_site_policy\": {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 60, "stream": "stdout", "line": "            \"pair_event_mode\": \"paired_center_gauge\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 61, "stream": "stdout", "line": "            \"x_fraction_range\": [0.35, 0.65],", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 62, "stream": "stdout", "line": "            \"y_fraction_range\": [0.25, 0.75],", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 63, "stream": "stdout", "line": "        },", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 64, "stream": "stdout", "line": "        \"edge_types\": {},", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 65, "stream": "stdout", "line": "    }", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 66, "stream": "stdout", "line": "    settings = HBNExTePBackendSettings(", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 67, "stream": "stdout", "line": "        geometry_builder=\"true_hbn_supercell_builder\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 68, "stream": "stdout", "line": "        match_graphene_reference_extent=False,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 69, "stream": "stdout", "line": "        b_n_bond_length=1.446,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 70, "stream": "stdout", "line": "        cell_numbers=(30, 30),", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 71, "stream": "stdout", "line": "        lammps_executable=\"lmp_mpi\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 72, "stream": "stdout", "line": "        mpi_ranks=4,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 73, "stream": "stdout", "line": "        omp_threads=1,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 74, "stream": "stdout", "line": "        use_omp_package=False,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 75, "stream": "stdout", "line": "        use_xpfc_poc=False,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 76, "stream": "stdout", "line": "        tensile_protocol=\"dynamic_symmetric_grip_pull\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 77, "stream": "stdout", "line": "        tensile_pre_relax_steps=2000,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 78, "stream": "stdout", "line": "        tensile_pre_pull_equil_steps=1000,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 79, "stream": "stdout", "line": "        tensile_steps=20000,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 80, "stream": "stdout", "line": "        tensile_total_strain=0.02,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 81, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 82, "stream": "stdout", "line": "    backend = make_hbn_extep_backend_callback(settings)", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 83, "stream": "stdout", "line": "    workflow = HBNWorkflow(config, backend_callback=backend, require_bn_extep=True)", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 84, "stream": "stdout", "line": "    result = workflow.execute()", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 85, "stream": "stdout", "line": "    summary_path = CASE_DIR / \"backend_summary.json\"", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 86, "stream": "stdout", "line": "    payload = {", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 87, "stream": "stdout", "line": "        \"workflow_success\": bool(result.success),", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 88, "stream": "stdout", "line": "        \"status_path\": result.status_path,", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 89, "stream": "stdout", "line": "        \"backend_summary_exists\": summary_path.exists(),", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 90, "stream": "stdout", "line": "    }", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 91, "stream": "stdout", "line": "    if summary_path.exists():", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 92, "stream": "stdout", "line": "        summary = json.loads(summary_path.read_text(encoding=\"utf-8\"))", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 93, "stream": "stdout", "line": "        payload[\"defect_counts\"] = summary.get(\"defect_counts\", {})", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 94, "stream": "stdout", "line": "        payload[\"objectives\"] = summary.get(\"objectives\", {})", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 95, "stream": "stdout", "line": "    (OUTPUT_ROOT / \"smoke_result.json\").write_text(", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 96, "stream": "stdout", "line": "        json.dumps(payload, indent=2, ensure_ascii=False) + \"\\n\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 97, "stream": "stdout", "line": "        encoding=\"utf-8\",", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 98, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 99, "stream": "stdout", "line": "    print(json.dumps(payload, indent=2, ensure_ascii=False))", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 100, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 101, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 102, "stream": "stdout", "line": "if __name__ == \"__main__\":", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 103, "stream": "stdout", "line": "    main()", "timestamp": "2026-04-06T18:02:03+00:00"}
+{"seq": 104, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-2946862b ts=2026-04-06T18:02:03+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:02:03+00:00"}

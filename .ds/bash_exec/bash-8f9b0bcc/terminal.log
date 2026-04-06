@@ -1,0 +1,66 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-8f9b0bcc ts=2026-04-06T18:13:19+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+751:    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:
+        baseline_inventory_rel_path: str | None,
+        open_source_manifest_rel_path: str | None,
+    ) -> str:
+        bundle_label = self._notification_text(title) or "paper"
+        lines = [f"Paper bundle `{bundle_label}` is ready on branch `{paper_branch or 'paper'}`."]
+        overview_lines: list[str] = []
+        if source_branch:
+            overview_lines.append(f"- Source branch: `{source_branch}`")
+        if source_run_id:
+            overview_lines.append(f"- Source run: `{source_run_id}`")
+        if selected_outline_ref:
+            overview_lines.append(f"- Selected outline: `{selected_outline_ref}`")
+        if overview_lines:
+            lines.extend(["", "Overview:", *overview_lines])
+        self._append_notification_section(lines, "Summary", summary)
+        self._append_notification_file_section(
+            lines,
+            [
+                ("Bundle manifest", manifest_rel_path),
+                ("Draft", draft_rel_path),
+                ("Writing plan", writing_plan_rel_path),
+                ("References", references_rel_path),
+                ("Claim-evidence map", claim_evidence_map_rel_path),
+                ("Evidence ledger", evidence_ledger_rel_path),
+                ("Compile report", compile_report_rel_path),
+                ("PDF", pdf_rel_path),
+                ("LaTeX root", latex_root_rel_path),
+                ("Baseline inventory", baseline_inventory_rel_path),
+                ("Open-source manifest", open_source_manifest_rel_path),
+            ],
+        )
+        self._append_notification_section(
+            lines,
+            "Next route",
+            "Finalize the paper package, review the bundle artifacts, and publish or close the quest when ready.",
+        )
+        return "\n".join(lines)
+
+    def _load_metric_contract_payload(self, quest_root: Path, metric_contract_json_rel_path: str | None) -> dict[str, Any] | None:
+        rel_path = str(metric_contract_json_rel_path or "").strip()
+        if not rel_path:
+            return None
+        try:
+            resolved_path = resolve_within(quest_root, rel_path)
+        except ValueError:
+            return None
+        if not resolved_path.exists():
+            return None
+        payload = read_json(resolved_path, {})
+        return payload if isinstance(payload, dict) and payload else None
+
+    def _normalize_metric_directions(self, metric_directions: object) -> dict[str, str]:
+        if not isinstance(metric_directions, dict):
+            return {}
+        normalized: dict[str, str] = {}
+        for raw_metric_id, raw_direction in metric_directions.items():
+            metric_id = str(raw_metric_id or "").strip()
+            if not metric_id:
+                continue
+            normalized[metric_id] = normalize_metric_direction(raw_direction, metric_id=metric_id)
+        return normalized
+
+    def _apply_metric_directions_to_contract(
+__DS_BASH_STATUS__ status=completed bash_id=bash-8f9b0bcc ts=2026-04-06T18:13:20+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

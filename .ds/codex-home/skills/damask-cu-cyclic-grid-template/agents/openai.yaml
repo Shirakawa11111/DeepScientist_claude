@@ -1,0 +1,4 @@
+interface:
+  display_name: "DAMASK Cu Cyclic Grid"
+  short_description: "Build, run, fetch, and visualize configurable Cu grid cases with optional initial orientation perturbation fields"
+  default_prompt: "Build or run a configurable DAMASK_grid single-crystal Cu cyclic case from a structured case_config.yaml, including optional material-grid orientation perturbations, then fetch and render strict raw-cell IPF, GROD, GND, and hysteresis outputs."

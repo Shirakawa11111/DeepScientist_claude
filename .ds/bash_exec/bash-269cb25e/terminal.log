@@ -1,0 +1,172 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-269cb25e ts=2026-04-06T18:13:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+from __future__ import annotations
+
+from collections import OrderedDict
+from typing import Any
+
+
+class MetricContractValidationError(ValueError):
+    def __init__(
+        self,
+        message: str,
+        *,
+        error_code: str = "metric_contract_validation_failed",
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.error_code = error_code
+        self.details = details or {}
+
+    def as_payload(self) -> dict[str, Any]:
+        return {
+            "ok": False,
+            "error_code": self.error_code,
+            "message": str(self),
+            **self.details,
+        }
+
+
+def as_metric_id(value: object, *, fallback: str | None = None) -> str:
+    text = str(value or "").strip()
+    if text:
+        return text
+    if fallback:
+        return fallback
+    raise ValueError("Metric id is required.")
+
+
+def to_number(value: object) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def infer_metric_direction(metric_id: str) -> str:
+    normalized = metric_id.strip().lower()
+    if any(token in normalized for token in ("loss", "error", "wer", "cer", "perplex", "latency", "time")):
+        return "minimize"
+    return "maximize"
+
+
+def normalize_metric_direction(value: object, *, metric_id: str | None = None) -> str:
+    text = str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+    if text in {"maximize", "max", "higher", "higher_better", "more_is_better", "greater_is_better"}:
+        return "maximize"
+    if text in {"minimize", "min", "lower", "lower_better", "less_is_better", "smaller_is_better"}:
+        return "minimize"
+    if metric_id:
+        return infer_metric_direction(metric_id)
+    return "maximize"
+
+
+def normalize_metrics_summary(summary: object) -> dict[str, Any]:
+    if not isinstance(summary, dict):
+        return {}
+    normalized: dict[str, Any] = {}
+    for key, value in summary.items():
+        metric_id = str(key or "").strip()
+        if not metric_id:
+            continue
+        normalized[metric_id] = value
+    return normalized
+
+
+def flatten_metric_leaf_map(summary: object, *, separator: str = ".") -> dict[str, Any]:
+    flattened: OrderedDict[str, Any] = OrderedDict()
+
+    def visit(value: object, path: tuple[str, ...]) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                normalized_key = str(key or "").strip()
+                if not normalized_key:
+                    continue
+                visit(child, (*path, normalized_key))
+            return
+        if path:
+            flattened[separator.join(path)] = value
+
+    if isinstance(summary, dict):
+        for key, value in summary.items():
+            normalized_key = str(key or "").strip()
+            if not normalized_key:
+                continue
+            visit(value, (normalized_key,))
+    return dict(flattened)
+
+
+def _resolve_origin_path_value(summary: object, origin_path: object) -> Any:
+    if not isinstance(summary, dict):
+        return None
+    normalized_path = str(origin_path or "").strip().replace("/", ".")
+    if not normalized_path:
+        return None
+    current: Any = summary
+    for part in normalized_path.split("."):
+        normalized_part = str(part or "").strip()
+        if not normalized_part:
+            continue
+        if not isinstance(current, dict) or normalized_part not in current:
+            return None
+        current = current[normalized_part]
+    return current
+
+
+def _metric_explanation_fields(metric: dict[str, Any]) -> dict[str, str | None]:
+    description = str(metric.get("description") or metric.get("explanation") or "").strip() or None
+    derivation = str(metric.get("derivation") or metric.get("how_derived") or "").strip() or None
+    source_ref = str(metric.get("source_ref") or metric.get("source") or "").strip() or None
+    origin_path = str(metric.get("origin_path") or metric.get("source_path") or "").strip() or None
+    return {
+        "description": description,
+        "derivation": derivation,
+        "source_ref": source_ref,
+        "origin_path": origin_path,
+    }
+
+
+def resolve_metric_value_from_summary(
+    metric_id: str,
+    *,
+    metrics_summary: object = None,
+    primary_metric: object = None,
+    origin_path: object = None,
+) -> float | None:
+    normalized_metric_id = str(metric_id or "").strip()
+    if not normalized_metric_id:
+        return None
+    summary = normalize_metrics_summary(metrics_summary)
+    direct_value = summary.get(normalized_metric_id)
+    direct_number = to_number(direct_value)
+    if direct_number is not None:
+        return direct_number
+    origin_value = _resolve_origin_path_value(metrics_summary, origin_path)
+    origin_number = to_number(origin_value)
+    if origin_number is not None:
+        return origin_number
+    if isinstance(primary_metric, dict):
+        primary_metric_id = str(
+            primary_metric.get("metric_id") or primary_metric.get("name") or primary_metric.get("id") or ""
+        ).strip()
+        if primary_metric_id == normalized_metric_id:
+            primary_number = to_number(primary_metric.get("value"))
+            if primary_number is not None:
+                return primary_number
+    elif isinstance(primary_metric, str) and primary_metric.strip() == normalized_metric_id:
+        return None
+    return None
+
+
+def canonicalize_baseline_submission(
+    *,
+    metric_contract: object,
+    metrics_summary: object = None,
+    primary_metric: object = None,
+__DS_BASH_STATUS__ status=completed bash_id=bash-269cb25e ts=2026-04-06T18:13:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"

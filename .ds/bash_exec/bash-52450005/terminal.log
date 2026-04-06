@@ -1,0 +1,5 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-52450005 ts=2026-04-06T18:12:18+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=none reason="none"
+762:    def _apply_metric_directions_to_contract(
+3573:    def _baseline_entry_from_local_state(
+3675:    def _write_baseline_metric_contract_json(
+__DS_BASH_STATUS__ status=completed bash_id=bash-52450005 ts=2026-04-06T18:12:19+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-0f1abab4 exit_code=0 reason="none"
