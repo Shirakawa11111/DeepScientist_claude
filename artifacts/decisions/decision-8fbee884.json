@@ -1,0 +1,85 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-8fbee884",
+  "id": "decision-8fbee884",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:58:11+00:00",
+  "updated_at": "2026-04-06T21:58:11+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-52398ac2"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-836a4bbe",
+  "head_commit": "54ce2931c68d6f2965444624b3cb5d9bbdfaf2e8",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-836a4bbe",
+  "stage": "idea",
+  "decision_type": "route_selection",
+  "title": "Narrow the repaired-pilot line to a code-realistic five-parameter defect-mix child before experiment prep",
+  "verdict": "continue",
+  "action": "continue",
+  "summary": "The strongest route remains the ExTeP mainline, but the current experiment-facing wording still overstates kinetics realism relative to the code. The next honest durable step is to create one more continue-line child that freezes the already representable five-parameter extended defect mix and carries charge-state or true-kinetics realism only as a limitation or future branch.",
+  "reason": "The literature neighborhood still supports continuing the ExTeP line, and the current repo already exposes a runnable extended defect-mix surface with small wiring work. What changed is the honesty boundary: the current branch can represent defect-family mix, species-resolved vacancy split, and site policy, but not true charge-state activation or migration-barrier kinetics. A narrower child line prevents experiment-prep drift and keeps the next repaired pilot scientifically defensible.",
+  "selected_option": "Create a continue-line child from idea-836a4bbe that freezes the five-parameter extended defect mix and explicit non-kinetic caveat before experiment stage.",
+  "selection_criteria": [
+    "claim defensibility against the recovered ~30-paper neighborhood",
+    "compatibility with the accepted baseline metric contract",
+    "alignment with the code that exists today",
+    "expected evidence-per-run on the verified remote LAMMPS path",
+    "clean separation between executable contract and future chemistry-aware extensions"
+  ],
+  "supporting_evidence": [
+    "the authoritative quest-level survey still supports ExTeP as the strongest immediate line",
+    "the active repo already exposes rho_evt, beta_b, p_vbn, p_as, and optional p_sw_like through the extended defect-space path",
+    "the backend and prior pilot templates already support the same baseline-comparable geometry and protocol surface",
+    "targeted overlap recheck found ingredient-level neighbors, not a direct same-structure repaired-pilot route"
+  ],
+  "alternatives_not_chosen": [
+    {
+      "option": "Move directly to experiment from idea-836a4bbe without another child line",
+      "reason": "This would carry broader kinetics wording into execution even though the current repo does not implement that stronger semantics honestly."
+    },
+    {
+      "option": "Branch immediately to a charge-state or true-kinetics extension",
+      "reason": "This would require a wider refactor before another comparable pilot and would delay the next evidence checkpoint."
+    },
+    {
+      "option": "Pivot to XPFC-primary now",
+      "reason": "XPFC remains scientifically relevant as an auxiliary bridge, but not the strongest immediate main claim."
+    }
+  ],
+  "residual_risk": "Vacancy activation remains proxy-level, fracture-strength exposure may need a small workflow patch, and the current runners still need to be wired to the extended defect-space builder.",
+  "next_recommended_stage": "idea",
+  "next_recommended_action": "Submit the narrower continue-line child, update the paper seed, then hand that new line to experiment preparation.",
+  "comment": "Record the route-selection downgrade from a broad kinetics-facing repaired-pilot line to a code-realistic five-parameter defect-mix child line before submitting the next idea.",
+  "run_id": "run-52398ac2",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:b0690093af2fb660562c7a9a37a78c9a106708606aef61137b2e713711b01700",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The literature neighborhood still supports continuing the ExTeP line, and the current repo already exposes a runnable extended defect-mix surface with small wiring work. What changed is the honesty boundary: the current branch can represent defect-family mix, species-resolved vacancy split, and site policy, but not true charge-state activation or migration-barrier kinetics. A narrower child line prevents experiment-prep drift and keeps the next repaired pilot scientifically defensible.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-8fbee884",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
