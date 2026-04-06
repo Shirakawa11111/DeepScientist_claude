@@ -1,0 +1,127 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-4d22ddca",
+  "id": "idea-4d22ddca",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:39:33+00:00",
+  "updated_at": "2026-04-06T22:39:33+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-32fa3d35",
+  "head_commit": "515c287d0e118537c49eb0f27a4e99e556e94923",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-32fa3d35",
+  "summary": "Idea `idea-32fa3d35` created and promoted to the active research head.",
+  "reason": "The decisive evidence is now local and concrete. The backend implementation only applies ranked center-gauge selection to single vacancies when `single_vacancy_mode` is explicitly set, yet the repaired smoke contract currently sets only `pair_event_mode`. As a result, after pair events are skipped on the one-event surface, the remaining V_B selection falls back to shuffled available boron atoms. The realized smoke defect center `(35.427, 10.018)` lies outside the intended central placement window, so the current active line is still too loose for a clean full run. Freezing single-vacancy site policy is the strongest next move because it removes this confound without changing the accepted metric contract or execution path.",
+  "idea_id": "idea-32fa3d35",
+  "lineage_intent": "continue_line",
+  "parent_branch": "idea/002-idea-3ecf9a8c",
+  "foundation_ref": {
+    "kind": "idea",
+    "ref": "idea-3ecf9a8c",
+    "branch": "idea/002-idea-3ecf9a8c",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+    "idea_id": "idea-3ecf9a8c",
+    "label": "Idea `idea-3ecf9a8c` on `idea/002-idea-3ecf9a8c`"
+  },
+  "foundation_reason": null,
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-32fa3d35",
+  "flow_type": "idea_submission",
+  "protocol_step": "create",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35/memory/ideas/idea-32fa3d35/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35/memory/ideas/idea-32fa3d35/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35"
+  },
+  "details": {
+    "title": "Center-gauged single-vacancy V_B repaired-pilot child line with explicit site-policy freeze",
+    "problem": "The active child line `idea-3ecf9a8c` already narrowed the next scientific round to a single-event V_B repaired pilot, but the repaired smoke exposed one remaining contract ambiguity: the current site-policy config only sets `pair_event_mode=paired_center_gauge`. In the backend, that does not freeze single-vacancy placement, so the validated smoke realized one V_B event outside the intended central window. If this ambiguity is carried into the main run, defect placement will be confounded with defect identity and weaken comparability against the accepted single-event SW_BN_like baseline surface.",
+    "hypothesis": "If the next child line explicitly freezes `single_vacancy_mode=paired_center_gauge` together with the existing central x/y placement window on the unchanged one-event comparison surface, then the first scientific repaired pilot will isolate the V_B-vs-SW-like defect-type question more honestly and avoid random site-placement drift.",
+    "mechanism": "Reuse the existing ranked center-gauge pair-selection logic already present in the backend, but apply it explicitly to single vacancies as well. Keep the accepted 30x30 one-event h-BN baseline surface, preserve the repaired-pilot workflow entrypoint and fracture-strength output, and treat the previous smoke only as path validation rather than as the final scientific site-policy contract.",
+    "method_brief": "Continue the ExTeP repaired-pilot mainline with one stricter child round: keep the categorical one-event V_B contract, add explicit `single_vacancy_mode=paired_center_gauge` with the same central placement window already used for pair events, then write smoke, fallback, and full-run plans around that frozen site policy before launching the first scientific repaired pilot.",
+    "selection_scores": {
+      "baseline_comparability": 5,
+      "code_honesty": 5,
+      "execution_readiness": 5,
+      "site_policy_confound_removal": 5,
+      "novelty_scope": 2
+    },
+    "mechanism_family": "extep_hbn_single_event_vb_center_gauged_repaired_pilot",
+    "change_layer": "method",
+    "source_lens": null,
+    "expected_gain": "This child line removes the last hidden site-policy confound with a minimal code-and-contract change. It preserves baseline comparability, keeps the working remote execution path, and makes the next repaired pilot interpretable as a defect-type comparison rather than a mixed defect-plus-placement change.",
+    "next_target": "experiment stage: write the explicit center-gauged single-vacancy contract into the repaired-pilot config path, update plan/checklist around smoke/fallback/full-run for that contract, and launch the first scientific repaired pilot on the unchanged baseline surface.",
+    "branch_no": "007",
+    "lineage_intent": "continue_line",
+    "parent_branch": "idea/002-idea-3ecf9a8c",
+    "foundation_ref": {
+      "kind": "idea",
+      "ref": "idea-3ecf9a8c",
+      "branch": "idea/002-idea-3ecf9a8c",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+      "idea_id": "idea-3ecf9a8c",
+      "label": "Idea `idea-3ecf9a8c` on `idea/002-idea-3ecf9a8c`"
+    },
+    "foundation_reason": null,
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35/memory/ideas/idea-32fa3d35/draft.md",
+    "evidence_paths": [
+      "src/multiscale_modules/workflow/hbn_extep_backend.py",
+      "experiments/main/pilot-hbn-extep-repaired-001/scripts/repaired_pilot_contract.py",
+      "experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/config.normalized.json",
+      "experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/hbn_defect_centers.txt",
+      "baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
+    ],
+    "risks": [
+      "A center-gauged single-vacancy policy is a comparability choice rather than a claim of full physical realism.",
+      "If the repaired pilot still remains ambiguous, a later site-policy sweep may still be needed as supplementary analysis.",
+      "The line remains incremental rather than novel."
+    ],
+    "submission_mode": "line",
+    "source_candidate_id": null
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-4d22ddca",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35/memory/ideas/idea-32fa3d35/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35/memory/ideas/idea-32fa3d35/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35"
+    ],
+    "stage_status": "ready"
+  }
+}

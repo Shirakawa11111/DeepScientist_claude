@@ -2,20 +2,22 @@
 
 ## 1. Objective
 
-- move the selected child idea `idea-3ecf9a8c` into experiment preparation without reopening broad route selection unnecessarily
-- preserve the accepted h-BN baseline contract while translating the post-smoke single-event `V_B` contract into a runnable full-run plan
+- move the selected child idea `idea-32fa3d35` into experiment preparation without reopening broad route selection unnecessarily
+- preserve the accepted h-BN baseline contract while translating the post-smoke single-event `V_B` contract into a center-gauged single-vacancy full-run plan
 
 ## 2. Current Best-Supported Route
 
 - incumbent:
-  - continue the ExTeP h-BN line on the active child branch `idea-3ecf9a8c`
-  - keep the newly validated repaired-pilot scripts, but freeze the next scientific round as a categorical one-event `V_B` pilot on the unchanged comparison surface
+  - continue the ExTeP h-BN line on the active child branch `idea-32fa3d35`
+  - keep the newly validated repaired-pilot scripts, but freeze the next scientific round as a categorical one-event `V_B` pilot with explicit center-gauged single-vacancy placement on the unchanged comparison surface
 - kept alive but not primary:
   - the broader five-parameter mix as a smoke-validation or future-branch surface
+  - the parent `idea-3ecf9a8c` categorical `V_B` line as the immediate foundation, but no longer as a sufficient final contract because its single-vacancy site policy is still too loose
   - XPFC bridge as an auxiliary route
   - a future charge-state or true-kinetics extension as a later branch rather than the next main step
 - rejected for now:
   - launching the full run under the old five-parameter mix wording
+  - launching the full run under the parent `idea-3ecf9a8c` wording without explicit single-vacancy placement freeze
   - immediately relaxing the accepted one-event comparison surface into a multi-event mix
   - an immediate refactor-first true-kinetics line
   - an immediate XPFC-primary pivot
@@ -38,13 +40,16 @@
   - site-policy knobs and fixed tensile protocol settings
 - the dedicated repaired-pilot smoke succeeded end-to-end and exposed `fracture_strength` in workflow objectives
 - the same smoke realized `event_actual_total = 1` and a single `V_B` event, confirming that the accepted one-event surface collapses a nominal mix into a categorical defect choice
+- the backend only applies ranked center-gauge selection to single vacancies when `single_vacancy_mode` is explicitly set
+- the repaired smoke contract currently sets `pair_event_mode=paired_center_gauge` but not `single_vacancy_mode`
+- the realized repaired-smoke defect center `(35.427, 10.018)` lies outside the intended central placement window `[0.35, 0.65] x [0.25, 0.75]`
 - the current repo does not yet expose true charge-state activation or explicit migration-barrier kinetics, so those belong in limitations or a future branch rather than this executable contract
 
 ## 4. Current Blockers
 
-- the final scientific repaired-pilot contract still needs to be frozen around the categorical one-event `V_B` interpretation rather than the older pseudo-mix wording
-- defect-site policy still needs one explicit scientific decision for the final repaired pilot rather than only the smoke-validation preset
-- smoke, fallback, and full-run plans still need to be finalized around the narrowed categorical contract
+- the final scientific repaired-pilot contract still needs to be frozen around the categorical one-event `V_B` interpretation with explicit `single_vacancy_mode=paired_center_gauge`
+- the repaired-pilot config path still needs one explicit write-through of the center-gauged single-vacancy policy rather than only the pair-event setting used by the smoke preset
+- smoke, fallback, and full-run plans still need to be finalized around the narrowed center-gauged categorical contract
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -71,21 +76,21 @@
 
 ## 6. Next Actions
 
-1. freeze the final scientific `V_B` single-event contract and site policy for `idea-3ecf9a8c`
-2. write smoke, fallback, and full-run plans around that categorical contract on the dedicated repaired-pilot scripts
+1. freeze the final scientific `V_B` single-event contract and explicit `single_vacancy_mode=paired_center_gauge` site policy for `idea-32fa3d35`
+2. write smoke, fallback, and full-run plans around that center-gauged categorical contract on the dedicated repaired-pilot scripts
 3. launch the first scientific repaired pilot on the narrowed contract
 4. re-run route judgment from the first scientific repaired-pilot result
 
 ## 7. Success Criteria
 
-- the selected child line `idea-3ecf9a8c` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
-- the repaired-pilot contract is explicit, categorical, and traceable to the recovered literature neighborhood plus the validated smoke evidence
+- the selected child line `idea-32fa3d35` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
+- the repaired-pilot contract is explicit, categorical, center-gauged for single vacancies, and traceable to the recovered literature neighborhood plus the validated smoke evidence
 - the runner wiring is concrete enough that the run can be launched from dedicated quest-local scripts instead of ad hoc commands
 - the repaired pilot remains baseline-comparable on all required metrics
 - the next route choice can be defended as continue, branch, or downgrade without overclaiming unsupported kinetics
 
 ## 8. Abandonment Or Downgrade Criteria
 
-- the defect-mix repair still collapses into graphene-like heuristics after contract writing
+- the single-vacancy placement freeze still cannot be expressed cleanly in the repaired-pilot config path
 - the required runner wiring exposes a comparability break or an unfixed metric gap
 - the repaired pilot again yields only ambiguous evidence without cleaner interpretability than the prior mixed-valid pilot
