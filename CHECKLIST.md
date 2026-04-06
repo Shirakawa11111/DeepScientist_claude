@@ -2,9 +2,9 @@
 
 ## Identity
 
-- idea id: `idea-da29eba2`
+- idea id: `idea-3ecf9a8c`
 - stage: `experiment-prep`
-- next planned run id: `pending` (`repaired pilot` on the five-parameter defect-mix line is not launched yet)
+- next planned run id: `pending` (`repaired pilot` on the categorical one-event V_B line is not launched yet)
 
 ## Planning
 
@@ -13,8 +13,8 @@
 - [x] route-selection evidence and rejection reasons recorded durably
 - [x] literature neighborhood recovered enough for the next lock-in decision
 - [x] current child line and paper seed aligned around the repaired-pilot question
-- [ ] five-parameter defect-mix / vacancy-split / non-kinetic contract written as experiment inputs
-- [ ] smoke-validation preset is separated from the final scientific repaired-pilot contract on the single-event surface
+- [ ] categorical one-event `V_B` contract written as experiment inputs
+- [x] smoke-validation preset is separated from the final scientific repaired-pilot contract on the single-event surface
 - [ ] defect-site policy decision recorded
 - [ ] smoke plan written for the repaired pilot
 - [ ] full run plan written for the repaired pilot
@@ -59,5 +59,5 @@
 ## Immediate Blockers
 
 - the smoke-validation preset proved the new entrypoint works, but it also proved the single-event surface collapses the nominal mix into one realized event (`V_B` in the validated smoke)
-- the final scientific repaired-pilot contract and defect-site policy still need one explicit narrowing step before a full run
-- smoke, fallback, and full-run plans still need to be rewritten around that narrowed contract
+- the final scientific `V_B` repaired-pilot contract and defect-site policy still need one explicit narrowing step before a full run
+- smoke, fallback, and full-run plans still need to be rewritten around that categorical contract

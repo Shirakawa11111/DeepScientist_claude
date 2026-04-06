@@ -2,19 +2,21 @@
 
 ## 1. Objective
 
-- move the selected child idea `idea-da29eba2` into experiment preparation without reopening route selection unnecessarily
-- preserve the accepted h-BN baseline contract while translating a code-realistic five-parameter defect-mix contract into runnable inputs and plans
+- move the selected child idea `idea-3ecf9a8c` into experiment preparation without reopening broad route selection unnecessarily
+- preserve the accepted h-BN baseline contract while translating the post-smoke single-event `V_B` contract into a runnable full-run plan
 
 ## 2. Current Best-Supported Route
 
 - incumbent:
-  - continue the ExTeP h-BN line on the active child branch `idea-da29eba2`
-  - keep `idea-836a4bbe` as the broader parent, but freeze the current round as a five-parameter extended defect mix `(rho_evt, beta_b, p_vbn, p_as, p_sw_like)` plus optional site policy on the unchanged comparison surface
+  - continue the ExTeP h-BN line on the active child branch `idea-3ecf9a8c`
+  - keep the newly validated repaired-pilot scripts, but freeze the next scientific round as a categorical one-event `V_B` pilot on the unchanged comparison surface
 - kept alive but not primary:
+  - the broader five-parameter mix as a smoke-validation or future-branch surface
   - XPFC bridge as an auxiliary route
   - a future charge-state or true-kinetics extension as a later branch rather than the next main step
 - rejected for now:
-  - moving directly from `idea-836a4bbe` to experiment without narrowing the executable contract
+  - launching the full run under the old five-parameter mix wording
+  - immediately relaxing the accepted one-event comparison surface into a multi-event mix
   - an immediate refactor-first true-kinetics line
   - an immediate XPFC-primary pivot
 
@@ -34,14 +36,15 @@
   - pair fractions `p_vbn` and `p_as`
   - optional `p_sw_like`
   - site-policy knobs and fixed tensile protocol settings
+- the dedicated repaired-pilot smoke succeeded end-to-end and exposed `fracture_strength` in workflow objectives
+- the same smoke realized `event_actual_total = 1` and a single `V_B` event, confirming that the accepted one-event surface collapses a nominal mix into a categorical defect choice
 - the current repo does not yet expose true charge-state activation or explicit migration-barrier kinetics, so those belong in limitations or a future branch rather than this executable contract
 
 ## 4. Current Blockers
 
-- the dedicated repaired-pilot scripts now call the extended defect-space builder and the smoke path is working end-to-end, but the final scientific contract is still unresolved
-- the accepted one-event comparison surface collapses the five-parameter defect mix into a categorical single-event realization; the validated smoke preset realized a single `V_B` event rather than a true mixed defect package
+- the final scientific repaired-pilot contract still needs to be frozen around the categorical one-event `V_B` interpretation rather than the older pseudo-mix wording
 - defect-site policy still needs one explicit scientific decision for the final repaired pilot rather than only the smoke-validation preset
-- smoke, fallback, and full-run plans still need to be finalized around the narrowed scientific contract
+- smoke, fallback, and full-run plans still need to be finalized around the narrowed categorical contract
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -61,20 +64,23 @@
   - `experiments/main/pilot-hbn-extep-defectspace-001/scripts/run_true_hbn_sw_like_single_smoke_local_20260406.py`
   - `experiments/main/pilot-hbn-extep-defectspace-001/scripts/run_hbn_sw_like_single_remote.py`
   - `experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single/config.normalized.json`
+- dedicated repaired-pilot path:
+  - `experiments/main/pilot-hbn-extep-repaired-001/scripts/repaired_pilot_contract.py`
+  - `experiments/main/pilot-hbn-extep-repaired-001/scripts/run_true_hbn_repaired_smoke_local.py`
+  - `experiments/main/pilot-hbn-extep-repaired-001/scripts/run_hbn_repaired_remote.py`
 
 ## 6. Next Actions
 
-1. freeze the final scientific repaired-pilot contract and site policy for `idea-da29eba2`, now that the smoke-validation preset proved the one-event degeneracy is real
-2. decide whether the final repaired pilot should stay on the one-event comparison surface as a categorical defect-choice study or branch to a different contract
-3. write smoke, fallback, and full-run plans around that narrowed contract
-4. launch the next repaired-pilot smoke or full-run on the dedicated scripts
-5. re-run route judgment from the first scientific repaired-pilot result
+1. freeze the final scientific `V_B` single-event contract and site policy for `idea-3ecf9a8c`
+2. write smoke, fallback, and full-run plans around that categorical contract on the dedicated repaired-pilot scripts
+3. launch the first scientific repaired pilot on the narrowed contract
+4. re-run route judgment from the first scientific repaired-pilot result
 
 ## 7. Success Criteria
 
-- the selected child line `idea-da29eba2` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
-- the repaired-pilot contract is explicit and traceable to the recovered literature neighborhood
-- the runner wiring is concrete enough that the run can be launched from adapted quest-local templates instead of ad hoc commands
+- the selected child line `idea-3ecf9a8c` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
+- the repaired-pilot contract is explicit, categorical, and traceable to the recovered literature neighborhood plus the validated smoke evidence
+- the runner wiring is concrete enough that the run can be launched from dedicated quest-local scripts instead of ad hoc commands
 - the repaired pilot remains baseline-comparable on all required metrics
 - the next route choice can be defended as continue, branch, or downgrade without overclaiming unsupported kinetics
 
