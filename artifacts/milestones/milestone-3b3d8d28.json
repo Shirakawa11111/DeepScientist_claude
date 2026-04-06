@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-3b3d8d28",
+  "id": "milestone-3b3d8d28",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:58:18+00:00",
+  "updated_at": "2026-04-06T22:58:18+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "39ec24d66e6dffe7bd693a5ae2e839eb547e49eb",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "message": "报告：这轮选线已经正式收口了。当前主线、项目总览和阶段决策现在都统一到新的 contract-locked 子方向上，所以项目不再卡在“到底哪条线才是正式 launch target”。接下来我会直接切到 experiment 准备，把单空位的中心约束真正写进 repaired-pilot 合同，并补齐 smoke / fallback / full-run 计划，然后就能启动第一轮正式 repaired pilot。",
+  "summary": "报告：这轮选线已经正式收口了。当前主线、项目总览和阶段决策现在都统一到新的 contract-locked 子方向上，所以项目不再卡在“到底哪条线才是正式 launch target”。接下来我会直接切到 experiment 准备，把单空位的中心约束真正写进 repaired-pilot 合同，并补齐 smoke / fallback / full-run 计划，然后就能启动第一轮正式 repaired pilot。",
+  "summary_preview": "报告：这轮选线已经正式收口了。当前主线、项目总览和阶段决策现在都统一到新的 contract-locked 子方向上，所以项目不再卡在“到底哪条线才是正式 launch target”。接下来我会直接切到 experiment 准备，把单空位的中心约束真正写进 repaired-pilot 合同，并补齐 smoke / fallback / full-run 计划，然后就能启动第一轮正式 repaired pilot。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-3b3d8d28",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-3b3d8d28",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
