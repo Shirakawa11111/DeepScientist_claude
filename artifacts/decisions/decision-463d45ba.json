@@ -1,0 +1,90 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-463d45ba",
+  "id": "decision-463d45ba",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:34:48+00:00",
+  "updated_at": "2026-04-06T22:34:48+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-0d54cd75"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-3ecf9a8c",
+  "head_commit": "c0f7cebdf762c9e622c5ff13cad4d598156e5a02",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-3ecf9a8c",
+  "stage": "decision",
+  "decision_type": "stage_handoff",
+  "verdict": "continue",
+  "action": "continue",
+  "summary": "Idea-stage route selection is now durably closed on the single-event V_B repaired-pilot child line. The next justified anchor is experiment preparation, not another ideation pass.",
+  "reason": "The decisive route choice is already made and now aligns across the active idea package, quest/worktree control documents, and the paper-outline seed. The dedicated repaired-pilot smoke removed the execution-path uncertainty and clarified the honest claim boundary: on the accepted one-event comparison surface the next scientific run must be framed as a categorical V_B study rather than a nominal five-parameter mix.",
+  "selection_criteria": [
+    "baseline comparability",
+    "claim honesty",
+    "execution readiness",
+    "paper-facing traceability"
+  ],
+  "strongest_supporting_evidence": [
+    "the dedicated repaired-pilot smoke succeeded end-to-end",
+    "workflow-facing fracture_strength is now exposed on the repaired-pilot path",
+    "the accepted one-event surface realized one actual V_B event, not a true mixed defect package",
+    "quest-level and worktree-level plan/status/summary files now agree with the active idea package and the new outline candidate"
+  ],
+  "alternatives": [
+    {
+      "name": "Continue ideation on the current branch",
+      "reason_not_selected": "The active frontier is no longer ambiguous enough to justify another widening pass; more ideation would only repeat already-resolved route arguments."
+    },
+    {
+      "name": "Keep the old five-parameter mix as the main scientific narrative",
+      "reason_not_selected": "The validated smoke showed that narrative would overstate what the accepted one-event surface actually realizes."
+    },
+    {
+      "name": "Pivot immediately to XPFC-primary work",
+      "reason_not_selected": "XPFC remains scientifically alive, but it still loses on evidence-per-run and execution readiness relative to the now-working repaired-pilot ExTeP line."
+    }
+  ],
+  "residual_risk": "The final scientific repaired-pilot contract may still be sensitive to site-policy choice, and the categorical V_B study may prove too narrow for a broader paper claim without follow-up analysis.",
+  "next_recommended_skill": "experiment",
+  "next_action": "Freeze the final V_B single-event contract and site policy, write smoke/fallback/full-run plans, and launch the first scientific repaired pilot on the unchanged baseline surface.",
+  "anchor": "experiment",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c/memory/ideas/idea-3ecf9a8c/idea.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-004.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/plan.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/status.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/SUMMARY.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/backend_summary.json"
+  ],
+  "comment": "Close the idea stage after syncing quest docs and paper outline with the newly selected single-event V_B child line, and record the handoff into experiment preparation.",
+  "run_id": "run-0d54cd75",
+  "semantic_key": "decision:decision:continue:continue:2ce2e88a4ca1def4703055e387a3bda8249a14ac6f65777394af2bf73fa9afad",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The decisive route choice is already made and now aligns across the active idea package, quest/worktree control documents, and the paper-outline seed. The dedicated repaired-pilot smoke removed the execution-path uncertainty and clarified the honest claim boundary: on the accepted one-event comparison surface the next scientific run must be framed as a categorical V_B study rather than a nominal five-parameter mix.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-463d45ba",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
