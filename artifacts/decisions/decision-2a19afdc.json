@@ -1,0 +1,91 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-2a19afdc",
+  "id": "decision-2a19afdc",
+  "quest_id": "002",
+  "created_at": "2026-04-06T20:59:31+00:00",
+  "updated_at": "2026-04-06T20:59:31+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-93aedd13"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-ea0c4628",
+  "head_commit": "7d0d6de9e78dafd29dc296bd81b194e98b189629",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-ea0c4628",
+  "stage": "idea",
+  "title": "Promote a kinetics-constrained ExTeP child line after the post-pilot scout delta",
+  "summary": "Choose a refined continue-line under the current ExTeP family. The winning route sharpens the generic semantics-repair idea into a literature-grounded defect-taxonomy, vacancy-state, and grain-boundary-kinetics package. XPFC/PFC remains auxiliary and robustness-only remains secondary.",
+  "decision_type": "route_selection",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The first remote ExTeP pilot is already trustworthy on the accepted metric surface, and the latest scout delta makes the remaining confounder concrete: h-BN defect taxonomy, vacancy-state realism, and grain-boundary kinetics. This makes a refined ExTeP child line more defensible and higher-evidence-per-run than either an immediate XPFC-primary pivot or a robustness-only contribution.",
+  "winner": "route_a_extep_kinetics_constrained_continue_line",
+  "novelty_label": "incremental_but_valuable",
+  "quality_gate": {
+    "novelty": 1,
+    "falsifiability": 2,
+    "feasibility": 2,
+    "evidence_quality": 2,
+    "constraint_fit": 2,
+    "total": 9
+  },
+  "candidates": [
+    {
+      "id": "route_a_extep_kinetics_constrained_continue_line",
+      "status": "selected",
+      "why_now": "The mixed-valid pilot already proved the ExTeP execution path and metric comparability. New papers now make the remaining confounder concrete enough to target directly: defect taxonomy, vacancy-state realism, and kinetic constraints."
+    },
+    {
+      "id": "route_b_xpfc_pfc_bridge_branch_alternative",
+      "status": "deferred",
+      "why_not_now": "The bridge story is scientifically stronger than before because h-BN and heterostructure PFC-to-MD papers now exist, but it still carries more model-risk than the repaired ExTeP line and remains better suited as auxiliary or later-branch material."
+    },
+    {
+      "id": "route_c_extep_protocol_robustness_branch_alternative",
+      "status": "rejected_for_now",
+      "why_not_now": "It is feasible and still useful, but it explains the mixed pilot less directly and offers weaker research value unless the semantics-repaired line first shows the defect model itself can support a claim."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "Experimental defect-engineering papers show h-BN defect creation depends on process, substrate interaction, and edge/amorphization pathways rather than a single generic vacancy model.",
+    "Vacancy-creation evidence suggests the experimentally active charged subset is only a small part of created vacancies, so the next prior contract should distinguish created defects from relevant charged states.",
+    "The MLIP defect-dynamics paper gives a first-step grain-boundary activation barrier around 2.2 eV with later easier motion, making free-mobility assumptions less defensible.",
+    "Vacancy-inclusive tensile MD shows vacancy defects reduce strength and strain, matching the direction of the current fracture-strength concern.",
+    "h-BN and heterostructure PFC papers keep the bridge route alive but still support it as auxiliary rather than the main immediate claim."
+  ],
+  "main_residual_risk": "The user-requested ~30-paper neighborhood is still incomplete, especially around broader defect migration pathways, fracture/toughness coverage, chemistry-aware h-BN coarse-grained models, and continuum-to-atomistic reconstruction.",
+  "next_recommended_stage": "idea",
+  "next_recommended_action": "Submit a refined continue-line, seed a paper outline candidate, then move this new branch toward experiment preparation while continuing the paper sweep.",
+  "comment": "Record the explicit route decision that promotes the refined ExTeP child line over the XPFC-primary and robustness-only alternatives.",
+  "run_id": "run-93aedd13",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:02eff11a71fc2dad75d8a24c47c98915ebfad2140946722c0169e23927073125",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The first remote ExTeP pilot is already trustworthy on the accepted metric surface, and the latest scout delta makes the remaining confounder concrete: h-BN defect taxonomy, vacancy-state realism, and grain-boundary kinetics. This makes a refined ExTeP child line more defensible and higher-evidence-per-run than either an immediate XPFC-primary pivot or a robustness-only contribution.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-2a19afdc",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
