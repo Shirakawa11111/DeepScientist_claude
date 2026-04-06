@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-04-06T18:46:20+00:00",
+  "updated_at": "2026-04-06T20:20:05+00:00",
   "items": [
     {
       "arxiv_id": "1006.1332",
@@ -219,43 +219,6 @@
       "version": 1,
       "path": "literature/arxiv/pdfs/1908.09404.pdf",
       "document_id": "questpath::literature/arxiv/pdfs/1908.09404.pdf"
-    },
-    {
-      "arxiv_id": "2003.02778",
-      "display_name": "The Evolution of Primordial Black Holes and their Final Observable Spins",
-      "status": "ready",
-      "pdf_rel_path": "literature/arxiv/pdfs/2003.02778.pdf",
-      "error": null,
-      "metadata_status": "ready",
-      "title": "The Evolution of Primordial Black Holes and their Final Observable Spins",
-      "abstract": "Primordial black holes in the mass range of ground-based gravitational-wave detectors can comprise a significant fraction of the dark matter. Mass and spin measurements from coalescences can be used to distinguish between an astrophysical or a primordial origin of the binary black holes. In standard scenarios the spin of primordial black holes is very small at formation. However, the mass and spin can evolve through the cosmic history due to accretion. We show that the mass and spin of primordial black holes are correlated in a redshift-dependent fashion, in particular primordial black holes with masses below ${\\cal O}(30)M_\\odot$ are likely non-spinning at any redshift, whereas heavier black holes can be nearly extremal up to redshift $z\\sim10$. The dependence of the mass and spin distributions on the redshift can be probed with future detectors such as the Einstein Telescope. The mass and spin evolution affect the gravitational waveform parameters, in particular the distribution of the final mass and spin of the merger remnant, and that of the effective spin of the binary. We argue that, compared to the astrophysical-formation scenario, a primordial origin of black hole binaries might better explain the spin distribution of merger events detected by LIGO-Virgo, in which the effective spin parameter of the binary is compatible to zero except possibly for few high-mass events. Upcoming results from LIGO-Virgo third observation run might reinforce or weaken these predictions.",
-      "overview": "",
-      "overview_markdown": "",
-      "summary_source": "arxiv_api",
-      "overview_source": "arxiv_api",
-      "metadata_source": "arxiv_api",
-      "published_at": "2020-03-05",
-      "primary_class": "astro-ph.CO",
-      "bibtex": "@misc{luca2020200302778,\n      title={The Evolution of Primordial Black Holes and their Final Observable Spins},\n      author={V. De Luca and G. Franciolini and P. Pani and A. Riotto},\n      year={2020},\n      eprint={2003.02778},\n      archivePrefix={arXiv},\n      primaryClass={astro-ph.CO}\n}",
-      "abs_url": "https://arxiv.org/abs/2003.02778",
-      "pdf_url": "https://arxiv.org/pdf/2003.02778.pdf",
-      "created_at": "2026-04-06T18:46:16+00:00",
-      "updated_at": "2026-04-06T18:46:19+00:00",
-      "authors": [
-        "V. De Luca",
-        "G. Franciolini",
-        "P. Pani",
-        "A. Riotto"
-      ],
-      "categories": [
-        "astro-ph.CO",
-        "gr-qc",
-        "hep-ph"
-      ],
-      "tags": [],
-      "version": 2,
-      "path": "literature/arxiv/pdfs/2003.02778.pdf",
-      "document_id": "questpath::literature/arxiv/pdfs/2003.02778.pdf"
     }
   ]
 }
