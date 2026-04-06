@@ -1,0 +1,5 @@
+host=nanolab2023
+pwd=/home/rc/deepscientist/quest002/pilot-hbn-extep-repaired-001/repaired_pilot_main
+mpi_ranks=64
+omp_threads=2
+input_file=hbn_extep_tensile.in

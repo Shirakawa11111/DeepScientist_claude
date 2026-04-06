@@ -1,0 +1,6 @@
+LAMMPS (2 Aug 2023 - Update 1)
+  using 2 OpenMP thread(s) per MPI task
+package omp 2
+using multi-threaded neighbor list subroutines
+# h-BN ExTeP tensile (dynamic symmetric grip-pull protocol)
+log             hbn_extep_tensile_main.log

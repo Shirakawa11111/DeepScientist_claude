@@ -1,0 +1,49 @@
+{
+  "material": "h-BN",
+  "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
+  "cell_numbers": [
+    30,
+    30
+  ],
+  "defect_event_density_range": [
+    0.0005558643690939411,
+    0.0005558643690939411
+  ],
+  "defect_family_parameters": {
+    "vacancy_boron_fraction": 0.95,
+    "bn_divacancy_fraction": 0.0,
+    "antisite_pair_fraction": 0.0,
+    "sw_like_fraction": 0.0
+  },
+  "derived_defect_fractions": {
+    "single_vacancy_fraction": 1.0,
+    "b_vacancy_fraction": 0.95,
+    "n_vacancy_fraction": 0.050000000000000044,
+    "bn_divacancy_fraction": 0.0,
+    "antisite_pair_fraction": 0.0,
+    "sw_like_fraction": 0.0
+  },
+  "derived_defect_metrics": {
+    "rho_evt": 0.0005558643690939411,
+    "rho_loss": 0.00027793218454697053,
+    "delta_stoich": 0.0005002779321845469,
+    "rho_vb_evt": 0.000528071150639244,
+    "rho_vn_evt": 2.7793218454697077e-05,
+    "rho_vbn_evt": 0.0,
+    "rho_as_evt": 0.0,
+    "rho_sw_like_evt": 0.0
+  },
+  "edge_types": {},
+  "defect_site_policy": {
+    "single_vacancy_mode": "paired_center_gauge",
+    "pair_event_mode": "paired_center_gauge",
+    "x_fraction_range": [
+      0.35,
+      0.65
+    ],
+    "y_fraction_range": [
+      0.25,
+      0.75
+    ]
+  }
+}
