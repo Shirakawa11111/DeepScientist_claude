@@ -1,0 +1,57 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-81817be6",
+  "id": "report-81817be6",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:01:35+00:00",
+  "updated_at": "2026-04-06T21:01:35+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "81d179cb9ce9c56cff3b8990b52039846fc2fefc",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "report_type": "paper_outline_candidate",
+  "summary": "Paper outline candidate `outline-002` submitted.",
+  "reason": "Paper outline candidate recorded for later comparison and selection.",
+  "flow_type": "paper_outline",
+  "protocol_step": "candidate",
+  "paths": {
+    "outline_json": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-002.json"
+  },
+  "details": {
+    "outline_id": "outline-002",
+    "title": "Kinetics-constrained ExTeP h-BN defect-prior repair as the next paper-facing line",
+    "review_result": null
+  },
+  "semantic_key": "report:idea:paper_outline_candidate:candidate:b644aa7c2ba6e511efc02f452ce848696af54d4511908372e69de3f96a6aa744",
+  "guidance_vm": {
+    "current_anchor": "baseline",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-81817be6",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-002.json"
+    ],
+    "stage_status": "ready"
+  }
+}

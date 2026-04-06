@@ -1,0 +1,127 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-b265c341",
+  "id": "idea-b265c341",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:00:25+00:00",
+  "updated_at": "2026-04-06T21:00:25+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "81d179cb9ce9c56cff3b8990b52039846fc2fefc",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "summary": "Idea `idea-5448dd5d` created and promoted to the active research head.",
+  "reason": "The route still wins after the new scout batch because the additional papers mostly sharpen the ExTeP-side confounder rather than overturning the frontier. The new evidence makes the next line more specific, not broader: defect taxonomy, vacancy-state realism, and kinetics now define the minimum honest repair package.",
+  "idea_id": "idea-5448dd5d",
+  "lineage_intent": "continue_line",
+  "parent_branch": "idea/002-idea-ea0c4628",
+  "foundation_ref": {
+    "kind": "idea",
+    "ref": "idea-ea0c4628",
+    "branch": "idea/002-idea-ea0c4628",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628",
+    "idea_id": "idea-ea0c4628",
+    "label": "Idea `idea-ea0c4628` on `idea/002-idea-ea0c4628`"
+  },
+  "foundation_reason": null,
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "flow_type": "idea_submission",
+  "protocol_step": "create",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d"
+  },
+  "details": {
+    "title": "Kinetics-constrained ExTeP h-BN defect-prior continue line with PFC/XPFC kept auxiliary",
+    "problem": "The first remote-comparable ExTeP h-BN pilot proved that the execution path and accepted baseline metric surface are trustworthy, but the result remained mixed-valid and still depended on graphene-transferred defect semantics. After the latest scout delta, the unresolved question is no longer whether ExTeP can run, but whether a literature-grounded h-BN defect taxonomy, vacancy-state realism, and grain-boundary kinetic constraints can turn the line into a defensible next pilot without prematurely pivoting to an XPFC-primary route.",
+    "hypothesis": "If the next ExTeP round replaces heuristic graphene-style defect priors with an h-BN-specific defect taxonomy, distinguishes created vacancy populations from experimentally active charged subsets, and constrains defect/grain-boundary motion with literature-backed kinetics, then the next baseline-comparable pilot should recover a more interpretable mechanical signal and specifically improve fracture-strength behavior versus the current mixed-valid pilot while keeping modulus/toughness non-regressive under the same comparison boundary.",
+    "mechanism": "Keep the typed h-BN ExTeP workflow as the main engine, but redesign the defect prior contract around three literature-backed layers: richer defect-family taxonomy, vacancy-state realism, and kinetic constraints on defect/grain-boundary motion. Keep PFC/XPFC only as an auxiliary bridge for later reconstruction or boundary analysis rather than the main immediate claim.",
+    "method_brief": "Continue the ExTeP line as a more concrete child round: encode an h-BN-specific defect taxonomy, avoid one-to-one vacancy-state assumptions, add kinetics-aware motion constraints, preserve the accepted sw_bn_like_single metric contract, and run one repaired pilot before any deeper implementation lock-in. PFC/XPFC stays as auxiliary bridge material rather than the primary research object.",
+    "selection_scores": {
+      "quality_gate": "{'novelty': 1, 'falsifiability': 2, 'feasibility': 2, 'evidence_quality': 2, 'constraint_fit': 2, 'total': 9}",
+      "novelty_label": "incremental_but_valuable",
+      "claim_defensibility": 5,
+      "code_readiness": 5,
+      "metric_contract_fit": 5,
+      "evidence_per_run": 5,
+      "literature_gate_alignment": 5,
+      "xpfc_primary_readiness": 2
+    },
+    "mechanism_family": "extep_hbn_kinetics_constrained_defect_prior_mainline",
+    "change_layer": "method",
+    "source_lens": "post_scout_kinetics_taxonomy_refinement",
+    "expected_gain": "This route preserves the strongest measured evidence already present in the quest while directly targeting the scientific confounder that most plausibly explains the mixed pilot. It keeps evidence-per-run high on the existing remote LAMMPS path and lowers paper-facing risk relative to an immediate XPFC-primary pivot.",
+    "next_target": "extend the paper neighborhood toward the user-required ~30 papers while finalizing the kinetics-constrained defect-prior contract, then update plan/checklist and launch one repaired pilot on the unchanged baseline surface.",
+    "branch_no": "003",
+    "lineage_intent": "continue_line",
+    "parent_branch": "idea/002-idea-ea0c4628",
+    "foundation_ref": {
+      "kind": "idea",
+      "ref": "idea-ea0c4628",
+      "branch": "idea/002-idea-ea0c4628",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628",
+      "idea_id": "idea-ea0c4628",
+      "label": "Idea `idea-ea0c4628` on `idea/002-idea-ea0c4628`"
+    },
+    "foundation_reason": null,
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/draft.md",
+    "evidence_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628/artifacts/idea/literature_survey.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628/artifacts/scout/literature_scout.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628/artifacts/idea/route_selection.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628/artifacts/reports/report-a9e7ebf9.json",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628/artifacts/decisions/decision-2a19afdc.json",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json"
+    ],
+    "risks": [],
+    "submission_mode": "line",
+    "source_candidate_id": null
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-b265c341",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d"
+    ],
+    "stage_status": "ready"
+  }
+}
