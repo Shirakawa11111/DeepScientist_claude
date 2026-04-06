@@ -1,0 +1,80 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-4cd69887",
+  "id": "decision-4cd69887",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:26:04+00:00",
+  "updated_at": "2026-04-06T21:26:04+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-bdef65ca"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "309e084b3cabf428809593046878ce5faea0cfbb",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "stage": "idea",
+  "decision_type": "state_reconciliation",
+  "title": "Reconcile literature gate for idea-5448dd5d and continue toward experiment-prep",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The authoritative quest-level literature survey already satisfies the user-required ~30-paper neighborhood, so literature count should no longer be treated as the main blocker for idea-5448dd5d. The strongest remaining blocker is converting the recovered h-BN defect-prior, vacancy-state, and kinetics evidence into an executable repaired-pilot contract and run plan.",
+  "summary": "The active child line keeps its durable selection. The route does not need another idea branch right now; it needs experiment-prep translation of the recovered literature into executable settings.",
+  "selected_option": "keep idea-5448dd5d as the active durable line and continue into experiment preparation",
+  "selection_criteria": [
+    "authoritative literature coverage",
+    "compatibility with accepted baseline metric contract",
+    "measured evidence from the first remote pilot",
+    "evidence-per-next-run",
+    "paper-facing defensibility"
+  ],
+  "supporting_evidence": [
+    "quest-level artifacts/idea/literature_survey.md already records ~30 directly usable papers",
+    "active child line idea-5448dd5d remains the strongest literature-grounded ExTeP continuation",
+    "first remote ExTeP pilot already proved baseline comparability and remote execution trust"
+  ],
+  "alternatives_not_chosen": [
+    {
+      "option": "keep broad literature expansion as the main blocker",
+      "reason": "outdated after reconciling the completed quest-level survey"
+    },
+    {
+      "option": "open another idea branch before experiment-prep",
+      "reason": "would add route churn without improving the next evidence-per-run step"
+    }
+  ],
+  "residual_risk": "The repaired-pilot defect-family, vacancy-state, and kinetics package is still not executable, and formation energy remains a proxy surface.",
+  "next_recommended_stage": "experiment",
+  "next_recommended_action": "Write the repaired-pilot contract, enumerate config/code touchpoints, write smoke/fallback/full-run plans, and launch one repaired pilot on the unchanged baseline surface.",
+  "comment": "Durably record the literature-state reconciliation and narrowed blocker for idea-5448dd5d.",
+  "run_id": "run-bdef65ca",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:3ded1159cdcb1099d76085a4de80f6a608f848bae63a8ebc60bf1f30bb016dd7",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The authoritative quest-level literature survey already satisfies the user-required ~30-paper neighborhood, so literature count should no longer be treated as the main blocker for idea-5448dd5d. The strongest remaining blocker is converting the recovered h-BN defect-prior, vacancy-state, and kinetics evidence into an executable repaired-pilot contract and run plan.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-4cd69887",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

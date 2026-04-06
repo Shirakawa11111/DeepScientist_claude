@@ -11,7 +11,7 @@
 - [x] selected child idea summarized in `1-2` sentences
 - [x] baseline and comparability contract confirmed
 - [x] route-selection evidence and rejection reasons recorded durably
-- [ ] literature neighborhood expanded enough for the next lock-in decision
+- [x] literature neighborhood recovered enough for the next lock-in decision
 - [ ] defect-family / vacancy-state / kinetics contract written as experiment inputs
 - [ ] smoke plan written for the repaired pilot
 - [ ] full run plan written for the repaired pilot
@@ -54,6 +54,6 @@
 
 ## Immediate Blockers
 
-- current durable literature set is still far below the user-required ~`30` paper neighborhood
-- the h-BN defect-family / vacancy-state / kinetics contract is not executable yet
+- the authoritative literature survey is available, but the h-BN defect-family / vacancy-state / kinetics contract is not executable yet
+- smoke, fallback, and full-run plans still need to be written for the repaired pilot
 - no repaired-pilot run id exists yet because the next run has not been launched

@@ -15,10 +15,13 @@ Current stage: `idea -> experiment-prep` handoff for `idea-5448dd5d`.
   - keep XPFC as an auxiliary bridge rather than the main line
 - Current blockers:
   - the repaired-pilot contract is not executable yet: defect-family choices, vacancy-state realism, and kinetics constraints are still only partially encoded in literature notes
-  - after cleaning the local cache, only `6` relevant arXiv entries remain cached locally, plus `2` journal-only anchors already noted in the survey, so the literature neighborhood is still far below the user-required ~`30` papers
+  - the smoke, fallback, and full-run plans are still missing for the new child line
   - no repaired pilot has been launched yet on the new child line
+- Literature state:
+  - the authoritative quest-level survey already covers the user-required ~`30` directly usable papers
+  - the current worktree-local arXiv cache is only a partial mirror and should not be mistaken for the authoritative literature count
 - Immediate next actions:
   - align experiment-prep documents and config touchpoints with `idea-5448dd5d`
-  - expand and clean the durable literature survey
-  - formalize a literature-grounded h-BN defect-family / prior contract
+  - formalize a literature-grounded h-BN defect-family / vacancy-state / kinetics contract
+  - write the smoke, fallback, and full-run plans
   - prepare one repaired remote pilot on the unchanged metric surface
