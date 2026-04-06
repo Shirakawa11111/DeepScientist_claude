@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-88d6f159",
+  "id": "progress-88d6f159",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:33:24+00:00",
+  "updated_at": "2026-04-06T22:33:24+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-3ecf9a8c",
+  "head_commit": "011ef1c493839f204069d68f62a8e4f9d8a6a3f0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-3ecf9a8c",
+  "message": "现有 outline candidate 的结构我已经读清楚了，马上按同一格式重提，不会再卡在参数层。这个新 outline 会把主实验、site-policy 分析和 claim-boundary 分析三块证据位一次性固定下来。",
+  "summary": "现有 outline candidate 的结构我已经读清楚了，马上按同一格式重提，不会再卡在参数层。这个新 outline 会把主实验、site-policy 分析和 claim-boundary 分析三块证据位一次性固定下来。",
+  "summary_preview": "现有 outline candidate 的结构我已经读清楚了，马上按同一格式重提，不会再卡在参数层。这个新 outline 会把主实验、site-policy 分析和 claim-boundary 分析三块证据位一次性固定下来。",
+  "interaction_phase": "ack",
+  "importance": "low",
+  "attachments": [],
+  "interaction_id": "progress-88d6f159",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-88d6f159",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

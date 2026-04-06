@@ -1,0 +1,57 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-7256f9e0",
+  "id": "report-7256f9e0",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:33:25+00:00",
+  "updated_at": "2026-04-06T22:33:25+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-3ecf9a8c",
+  "head_commit": "011ef1c493839f204069d68f62a8e4f9d8a6a3f0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-3ecf9a8c",
+  "report_type": "paper_outline_candidate",
+  "summary": "Paper outline candidate `outline-004` submitted.",
+  "reason": "Paper outline candidate recorded for later comparison and selection.",
+  "flow_type": "paper_outline",
+  "protocol_step": "candidate",
+  "paths": {
+    "outline_json": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-004.json"
+  },
+  "details": {
+    "outline_id": "outline-004",
+    "title": "Single-event V_B repaired pilot under the unchanged h-BN baseline contract",
+    "review_result": null
+  },
+  "semantic_key": "report:idea:paper_outline_candidate:candidate:2ce2e88a4ca1def4703055e387a3bda8249a14ac6f65777394af2bf73fa9afad",
+  "guidance_vm": {
+    "current_anchor": "baseline",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-7256f9e0",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-004.json"
+    ],
+    "stage_status": "ready"
+  }
+}

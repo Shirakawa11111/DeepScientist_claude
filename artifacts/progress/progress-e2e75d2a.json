@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-e2e75d2a",
+  "id": "progress-e2e75d2a",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:32:43+00:00",
+  "updated_at": "2026-04-06T22:32:43+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-3ecf9a8c",
+  "head_commit": "011ef1c493839f204069d68f62a8e4f9d8a6a3f0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-3ecf9a8c",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-3ecf9a8c",
+  "message": "我已经把两套漂移的计划、状态和摘要文档都改成同一条事实线了：现在它们都明确指向 `idea-3ecf9a8c` 的单事件 V_B 主线，不再继续引用旧的 five-parameter 主叙事。接下来我会补新的 outline candidate，把这条新主线的主实验问题和后续分析位也固定下来。",
+  "summary": "我已经把两套漂移的计划、状态和摘要文档都改成同一条事实线了：现在它们都明确指向 `idea-3ecf9a8c` 的单事件 V_B 主线，不再继续引用旧的 five-parameter 主叙事。接下来我会补新的 outline candidate，把这条新主线的主实验问题和后续分析位也固定下来。",
+  "summary_preview": "我已经把两套漂移的计划、状态和摘要文档都改成同一条事实线了：现在它们都明确指向 `idea-3ecf9a8c` 的单事件 V_B 主线，不再继续引用旧的 five-parameter 主叙事。接下来我会补新的 outline candidate，把这条新主线的主实验问题和后续分析位也固定下来。",
+  "interaction_phase": "ack",
+  "importance": "low",
+  "attachments": [],
+  "interaction_id": "progress-e2e75d2a",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-e2e75d2a",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
