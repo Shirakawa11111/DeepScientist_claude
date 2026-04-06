@@ -1,8 +1,9 @@
 {
   "branch": "idea/002-idea-ea0c4628",
-  "head": "922cf02629df0a45dd3f88408290be5815d12735",
+  "head": "1c1442819a8d145154934b06015120ecab09d512",
   "lines": [
-    "* 922cf02 (HEAD -> idea/002-idea-ea0c4628) idea: sync post-pilot status and scout literature gaps",
+    "* 1c14428 (HEAD -> idea/002-idea-ea0c4628) scout: add defect dynamics and bridge papers",
+    "* 922cf02 idea: sync post-pilot status and scout literature gaps",
     "* f0ba620 artifact: report report-923d80b0",
     "* 154c50d artifact: milestone milestone-d85a5152",
     "| * 4baf72d (run/pilot-hbn-extep-defectspace-001) run: idea run-d5220478",

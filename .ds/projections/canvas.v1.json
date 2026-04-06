@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "projection_id": "canvas.v1",
-  "generated_at": "2026-04-06T20:30:43+00:00",
-  "source_signature": "81c52e922aec71aeac8898c27223f9b8ba13e44a5ec4816ddc8273a4f19ddb38",
+  "generated_at": "2026-04-06T20:32:00+00:00",
+  "source_signature": "136b6effec8c47c6b5817a1689b28b80decfc5ffbb3d36ea47f38dee039566ce",
   "payload": {
     "quest_id": "idea-idea-ea0c4628",
     "default_ref": "main",
     "current_ref": "idea/002-idea-ea0c4628",
-    "head": "922cf02629df0a45dd3f88408290be5815d12735",
+    "head": "1c1442819a8d145154934b06015120ecab09d512",
     "nodes": [
       {
         "ref": "idea/002-idea-ea0c4628",
@@ -18,11 +18,11 @@
         "parent_ref": "run/pilot-hbn-extep-defectspace-001",
         "compare_base": "run/pilot-hbn-extep-defectspace-001",
         "current": true,
-        "head": "922cf02629df0a45dd3f88408290be5815d12735",
-        "updated_at": "2026-04-07T05:30:42+09:00",
-        "subject": "idea: sync post-pilot status and scout literature gaps",
-        "commit_count": 20,
-        "ahead": 3,
+        "head": "1c1442819a8d145154934b06015120ecab09d512",
+        "updated_at": "2026-04-07T05:32:00+09:00",
+        "subject": "scout: add defect dynamics and bridge papers",
+        "commit_count": 21,
+        "ahead": 4,
         "behind": 1,
         "run_id": null,
         "run_kind": null,

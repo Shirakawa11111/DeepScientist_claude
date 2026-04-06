@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "projection_id": "details.v1",
-  "generated_at": "2026-04-06T20:30:43+00:00",
-  "source_signature": "eee125d5e20f82345788ab33e6dd0f2f7ec1ab4404e587b1708641f7277cd60a",
+  "generated_at": "2026-04-06T20:32:00+00:00",
+  "source_signature": "c01e88697428d298a7bb991ef7e10be89b0b934f5c1fe104704bc64691855074",
   "payload": {
     "quest_id": "idea-idea-ea0c4628",
     "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-04-06T20:30:45+00:00",
+  "updated_at": "2026-04-06T20:32:03+00:00",
   "projections": {
     "details": {
       "projection_id": "details.v1",
@@ -8,9 +8,9 @@
       "progress_current": 3,
       "progress_total": 3,
       "current_step": null,
-      "source_signature": "eee125d5e20f82345788ab33e6dd0f2f7ec1ab4404e587b1708641f7277cd60a",
-      "generated_at": "2026-04-06T20:30:43+00:00",
-      "last_success_at": "2026-04-06T20:30:43+00:00",
+      "source_signature": "c01e88697428d298a7bb991ef7e10be89b0b934f5c1fe104704bc64691855074",
+      "generated_at": "2026-04-06T20:32:00+00:00",
+      "last_success_at": "2026-04-06T20:32:00+00:00",
       "error": null
     },
     "canvas": {
@@ -19,9 +19,9 @@
       "progress_current": 3,
       "progress_total": 3,
       "current_step": null,
-      "source_signature": "81c52e922aec71aeac8898c27223f9b8ba13e44a5ec4816ddc8273a4f19ddb38",
-      "generated_at": "2026-04-06T20:30:43+00:00",
-      "last_success_at": "2026-04-06T20:30:43+00:00",
+      "source_signature": "136b6effec8c47c6b5817a1689b28b80decfc5ffbb3d36ea47f38dee039566ce",
+      "generated_at": "2026-04-06T20:32:00+00:00",
+      "last_success_at": "2026-04-06T20:32:00+00:00",
       "error": null
     },
     "git_canvas": {
@@ -30,9 +30,9 @@
       "progress_current": 3,
       "progress_total": 3,
       "current_step": null,
-      "source_signature": "4c9627c1b12e08563c29d5e22ee0f003b5cebfbef590bb02454ac70f5b706ae4",
-      "generated_at": "2026-04-06T20:30:45+00:00",
-      "last_success_at": "2026-04-06T20:30:45+00:00",
+      "source_signature": "4b84e501c4b7d6eca8cc967ad73a0db0504ca55a40ec6e6031255f997b5d58eb",
+      "generated_at": "2026-04-06T20:32:03+00:00",
+      "last_success_at": "2026-04-06T20:32:03+00:00",
       "error": null
     }
   }
