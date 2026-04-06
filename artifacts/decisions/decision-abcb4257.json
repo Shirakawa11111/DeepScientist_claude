@@ -1,0 +1,80 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-abcb4257",
+  "id": "decision-abcb4257",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:04:01+00:00",
+  "updated_at": "2026-04-06T22:04:01+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-52398ac2"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-836a4bbe",
+  "head_commit": "27d0018956d5063a5395a95d202646e5da825c6b",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-836a4bbe",
+  "stage": "idea",
+  "decision_type": "stage_handoff",
+  "title": "Close idea-stage narrowing on idea-da29eba2 and hand off to experiment preparation",
+  "verdict": "continue",
+  "action": "continue",
+  "summary": "The idea-stage narrowing is now complete on idea-da29eba2. The quest has a durable child line, updated control documents, and a paper-outline seed that all agree on the same executable claim boundary: a five-parameter defect-mix repaired pilot with explicit non-kinetic caveat. The next justified stage is experiment preparation, not another ideation pass.",
+  "reason": "The strongest line remains ExTeP, the literature gate is already satisfied, and the latest code-realism recheck resolved the remaining wording drift. Another ideation pass would add churn without improving evidence-per-run. The honest next bottleneck is implementation wiring: runner adaptation, site-policy choice, workflow metric exposure, and smoke/full-run planning.",
+  "selected_option": "Hand off idea-da29eba2 directly to experiment preparation with the narrowed executable contract and updated outline seed.",
+  "selection_criteria": [
+    "durable alignment between idea, control docs, and paper seed",
+    "honest match between claim boundary and current code support",
+    "preservation of accepted baseline comparability",
+    "minimum additional route churn before the next measured checkpoint"
+  ],
+  "supporting_evidence": [
+    "idea-da29eba2 now exists as the active child line with the narrowed method brief",
+    "PLAN.md and CHECKLIST.md in the active worktree now match the five-parameter defect-mix contract",
+    "quest-level plan/status/summary now point to idea-da29eba2 as the active line",
+    "outline-003 seeds the paper-facing evidence needs without overstating unsupported kinetics"
+  ],
+  "alternatives_not_chosen": [
+    {
+      "option": "Open yet another idea branch before touching experiment prep",
+      "reason": "The remaining work is no longer route ambiguity; it is implementation wiring and run planning."
+    },
+    {
+      "option": "Return to the broader kinetics wording on idea-836a4bbe",
+      "reason": "That would reintroduce a claim boundary the current repo cannot yet execute honestly."
+    }
+  ],
+  "residual_risk": "The next stage may still need a small workflow patch for fracture-strength exposure and a concrete choice on defect-site policy before the repaired pilot is ready to launch.",
+  "next_recommended_stage": "experiment",
+  "next_recommended_action": "Use idea-da29eba2 as the active experiment-prep line, wire the extended defect-space builder into the runners, finalize smoke/full-run plans, and launch the repaired pilot.",
+  "comment": "Record the explicit handoff from the narrowed idea line idea-da29eba2 into experiment preparation after syncing docs and outline seed.",
+  "run_id": "run-52398ac2",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:34b746f42a5f6e5b3c94be1922542a616da0f162a64865f2d5942214370a55be",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The strongest line remains ExTeP, the literature gate is already satisfied, and the latest code-realism recheck resolved the remaining wording drift. Another ideation pass would add churn without improving evidence-per-run. The honest next bottleneck is implementation wiring: runner adaptation, site-policy choice, workflow metric exposure, and smoke/full-run planning.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-abcb4257",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
