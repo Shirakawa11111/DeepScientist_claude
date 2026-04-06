@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-48ab2418",
+  "id": "progress-48ab2418",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:46:35+00:00",
+  "updated_at": "2026-04-06T22:46:35+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-32fa3d35",
+  "head_commit": "c0b1661aa4ceb6b51b3bb5b93e7677601a679948",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-32fa3d35",
+  "message": "有结果了：现在已经确认，问题不在代码功能缺失，而在科学合同还没写透。backend 其实已经支持单空位的中心约束模式，但当前 repaired-pilot 合同只写了成对事件的约束，所以真正缺的是一次更明确的主线锁定，而不是重做整条路线。接下来我会把这轮文献/候选比较补成 durable 记录，并决定是直接把这条线交给 experiment，还是再提交一条更窄的 child line 把实验对象和论文叙事一起锁死。",
+  "summary": "有结果了：现在已经确认，问题不在代码功能缺失，而在科学合同还没写透。backend 其实已经支持单空位的中心约束模式，但当前 repaired-pilot 合同只写了成对事件的约束，所以真正缺的是一次更明确的主线锁定，而不是重做整条路线。接下来我会把这轮文献/候选比较补成 durable 记录，并决定是直接把这条线交给 experiment，还是再提交一条更窄的 child line 把实验对象和论文叙事一起锁死。",
+  "summary_preview": "有结果了：现在已经确认，问题不在代码功能缺失，而在科学合同还没写透。backend 其实已经支持单空位的中心约束模式，但当前 repaired-pilot 合同只写了成对事件的约束，所以真正缺的是一次更明确的主线锁定，而不是重做整条路线。接下来我会把这轮文献/候选比较补成 durable 记录，并决定是直接把这条线交给 experiment，还是再提交一条更窄的 child line 把实验对象和论文叙事一起锁死。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-48ab2418",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-48ab2418",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

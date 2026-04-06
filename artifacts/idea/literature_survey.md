@@ -7,8 +7,10 @@
 - baseline anchor:
   - `hbn-local-poc-20260406`
   - variant `sw_bn_like_single`
+- active line under review:
+  - `idea-32fa3d35`
 - purpose:
-  - test whether the current child line `idea-836a4bbe` is already the right experiment-facing contract
+  - decide whether `idea-32fa3d35` is already the final experiment-facing contract
   - decide whether one more narrower child line is justified before experiment prep
 
 ## Active Comparison Contract
@@ -16,8 +18,8 @@
 - comparison surface:
   - typed h-BN single-defect baseline case `sw_like_single`
   - geometry source `true_hbn_supercell_builder`
-  - accepted defect family anchor `SW_BN_like`
-  - XPFC closed-loop capability exists but is not required by the baseline contract
+  - accepted one-event defect surface
+  - ExTeP repaired-pilot execution path stays primary
 - primary metric:
   - `youngs_modulus_gpa`
 - required comparison metrics:
@@ -29,116 +31,120 @@
   - `event_actual_total`
   - typed atom-count integrity and `is_valid`
 - implication:
-  - the next repaired pilot must stay on the accepted mechanical, formation-proxy, and typed-species surface
+  - the next repaired pilot must remain on the accepted one-event mechanical and formation-proxy surface
+  - no new dataset, no widened multi-event regime, and no XPFC-primary pivot are justified for the next main run
 
 ## Reused Prior Survey Coverage
 
-This pass reuses three durable evidence pools instead of reopening a broad search from scratch:
+This pass reuses the already completed quest-level paper neighborhood instead of reopening a broad search.
 
-1. quest-level completed survey under `../../../artifacts/idea/literature_survey.md`
-   - already covers the user-requested neighborhood of about `30` directly usable papers
-   - covers h-BN mechanics, vacancy and impurity chemistry, grain boundaries, binary PFC / XPFC, and PFC-to-MD bridging
-2. imported baseline contract and verification
+1. authoritative prior scout and idea passes
+   - the quest already recovered about `30` directly usable papers across h-BN mechanics, vacancy and impurity chemistry, grain boundaries, binary PFC / XPFC, and PFC-to-MD bridging
+2. durable paper and knowledge memory from the latest narrowing rounds
+   - `memory/papers/post-pilot-h-bn-defect-prior-survey-delta-for-the-refined-extep-child-line.md`
+   - `memory/knowledge/why-xpfc-remains-auxiliary-after-the-post-pilot-scout-delta.md`
+   - `memory/knowledge/h-bn-defect-prior-realism-after-post-pilot-scout-pass.md`
+3. accepted baseline contract and verification
    - `baselines/imported/hbn-local-poc-20260406/json/metric_contract.json`
    - `baselines/imported/hbn-local-poc-20260406/verification.md`
-3. imported local-worktree audit / planning documents
-   - `/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_00_audit/hbn_migration_gap_report.md`
-   - `/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_03_xpfc/hbn_xpfc_migration_plan.md`
 
-Representative reused papers from the completed quest-level survey include:
+Representative reused anchors remain:
 
 - `1705.07822` on inversion domains and grain-boundary structures in binary 2D materials
 - `2112.11553` on grain rotation and coupled grain-boundary motion in binary hexagonal materials
 - `2111.14289` on PFC-to-MD transfer for graphene / h-BN grain boundaries
-- direct h-BN defect, vacancy, impurity, and mechanics anchors such as `2404.07166`, `2204.11671`, and `1301.2104`
+- direct h-BN defect and mechanics anchors such as `2404.07166`, `2204.11671`, and `1301.2104`
 
 ## Newly Added Evidence From This Pass
 
-### Narrow overlap recheck
+### Contract-level code recheck
 
-- A targeted external sweep did not surface a near-identical h-BN route that already packages defect-family repair, active-vacancy caution, and the current ExTeP baseline-comparable pilot surface as one same-structure mainline.
-- The closest papers remain ingredient-level anchors:
-  - defect engineering and vacancy generation realism
-  - experimentally active vacancy-state evidence
-  - tensile or fracture sensitivity to vacancy defects
-  - grain-boundary or bridge-side supporting evidence
-- This means the current route still has room as a transfer-and-repair line, but the honest contribution stays incremental rather than novel in mechanism family.
+- The backend already supports explicit single-vacancy center-gauged placement.
+- In `src/multiscale_modules/workflow/hbn_extep_backend.py`, ranked center-gauge selection is only applied to single vacancies when `single_vacancy_mode=paired_center_gauge` is written through explicitly.
+- The current repaired-pilot contract path and validated smoke output still set only `pair_event_mode=paired_center_gauge`.
+- Therefore the remaining gap is not missing capability; it is that the scientific contract and execution preset are still not fully aligned.
 
-### Code-realism recheck
+### Paper-seed recheck
 
-- The current repo can already express one stable five-parameter extended defect mix:
-  - total event density `rho_evt`
-  - B/N split for single vacancies `beta_b`
-  - pair fractions `p_vbn` and `p_as`
-  - optional `p_sw_like`
-- The backend also already supports site-policy and protocol controls that can stay fixed during the repaired pilot.
-- However, the current code does not yet expose:
-  - charge-state-aware vacancy activation
-  - explicit migration-barrier or defect-kinetics fields
-- Therefore the current `idea-836a4bbe` wording is still slightly too broad if it keeps implying stronger kinetics-aware defect motion than the repo can actually run today.
+- `outline-004` already captures the categorical one-event `V_B` story under the unchanged baseline contract.
+- However, its current framing still treats site-policy sensitivity as a main-text follow-up question rather than making the center-gauged single-vacancy choice part of the main experiment object.
+- For the next main run, it is cleaner to lock center-gauged placement into the main contract first and leave any residual site-policy sweep as later supplementary analysis.
+
+### Narrow overlap and value recheck
+
+- No near-identical route surfaced that already packages all of the following as one same-structure next step:
+  - an h-BN ExTeP repaired pilot
+  - an unchanged one-event baseline-comparison surface
+  - an explicitly center-gauged categorical `V_B` contract
+  - an interpretability-first claim boundary that avoids overclaiming true kinetics
+- The honest value of the route therefore remains:
+  - transfer-and-repair value
+  - cleaner causal isolation of defect identity vs placement
+  - infrastructure value for later analysis and paper writing
+- The route does not become mechanism-novel; it remains incremental but defensible.
 
 ## Current Frontier
 
 ### Incumbent
 
-- `route_a_extep_five_parameter_extended_defect_mix_continue_line`
+- `route_a_contract_locked_center_gauged_vb_continue_line`
 - summary:
   - continue the ExTeP h-BN line on one more child branch
-  - freeze the next repaired pilot around the already representable five-parameter extended defect mix
-  - keep vacancy-state realism as a caution and interpretation layer, not as a falsely implemented charge-state model
-  - keep kinetics as a paper-facing limitation and future branch candidate rather than overclaiming it in the executable contract
+  - freeze the next repaired pilot around a center-gauged categorical one-event `V_B` contract on the unchanged baseline surface
+  - state explicitly that the main claim is interpretability-first rather than a stronger kinetics or charge-state realism claim
+  - treat site-policy sweep, five-parameter mix, and true-kinetics extensions as later analysis or future branches
 
 ### Serious alternatives
 
-- `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-  - skip another child line and treat the current `idea-836a4bbe` wording as already precise enough
-- `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
-  - widen the code surface first so the next pilot can claim stronger vacancy activation or kinetics realism
+- `route_b_keep_idea_32fa3d35_and_move_directly_to_experiment`
+  - treat the current active child line as already precise enough and skip another idea promotion
+- `route_c_branch_to_site_policy_sweep_or_true_kinetics_before_main_pilot`
+  - spend the next round on broader site-policy exploration or stronger kinetics realism before a clean main repaired pilot exists
 
 ## Final Ranking
 
-1. `route_a_extep_five_parameter_extended_defect_mix_continue_line`
-2. `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-3. `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
+1. `route_a_contract_locked_center_gauged_vb_continue_line`
+2. `route_b_keep_idea_32fa3d35_and_move_directly_to_experiment`
+3. `route_c_branch_to_site_policy_sweep_or_true_kinetics_before_main_pilot`
 
 ## Why The Winner Now Dominates
 
-- The completed `~30` paper neighborhood still supports the ExTeP repaired-pilot line as the best evidence-per-run choice.
-- The codebase can already run the five-parameter defect-mix contract with small wiring work, so this route is concrete rather than aspirational.
-- Freezing one more child line avoids overclaiming kinetics or charge-state realism that the repo cannot yet execute honestly.
-- This is a better scientific handoff than pushing the current broader wording straight into experiment prep.
+- The current active line already identified the right confound, but it still frames the last step mainly as a config repair.
+- A final contract-lock child line is cheap because the required backend capability already exists; it buys a cleaner experiment object without widening the baseline contract.
+- This extra narrowing also aligns idea wording, experiment handoff, and paper seed around the same claim boundary: a center-gauged categorical `V_B` repaired pilot, not a broader defect-mix or quasi-kinetics story.
+- The next main run should be the first interpretable repaired pilot, not an analysis-first detour.
 
 ## Why The Alternatives Lost
 
-- `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-  - loses because it leaves the experiment package carrying stronger semantics than the code currently supports
-- `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
-  - loses because it would require a wider refactor before another comparable pilot, raising cost and delaying the next evidence checkpoint
+- `route_b_keep_idea_32fa3d35_and_move_directly_to_experiment`
+  - loses because it still leaves an avoidable ambiguity between a config-level fix and the actual scientific object of the next run
+  - it would carry that ambiguity into both experiment planning and later paper framing
+- `route_c_branch_to_site_policy_sweep_or_true_kinetics_before_main_pilot`
+  - loses because it spends the next round on secondary uncertainty before the quest has one clean repaired-pilot result on the narrowed contract
+  - it also raises cost and scope without improving immediate baseline comparability
 
 ## Main Residual Risks
 
-- Vacancy activation is still only indirectly represented through species-resolved fractions rather than true charge-state modeling.
-- Fracture strength and formation-energy proxies still need cleaner experiment-facing exposure if they must participate directly in automated workflow outputs.
-- The current runner templates still hard-code the old single-case configuration and do not yet call the extended defect-mix builder.
+- The route remains incremental rather than mechanism-novel.
+- True charge-state activation and explicit migration-barrier kinetics are still absent and must stay in limitations or future branches.
+- If the center-gauged main run still proves highly placement-sensitive, a follow-up analysis campaign will be required.
 
-## Still-Open Translation Gaps
+## Still-Missing Or Unresolved Overlaps
 
-- wire the existing extended defect-space builder into smoke and remote runner templates
-- decide whether center-gauged site policy belongs in the main repaired pilot or only in a fallback
-- expose `fracture_strength` cleanly enough if it must be a workflow-facing metric instead of a backend-side summary only
-- collect any targeted fracture or migration-barrier papers that help interpretation, but treat them as focused follow-up rather than a blocking literature gate
+- A focused later read on fracture-specific h-BN failure papers may still help interpretation, but it is no longer a blocking idea gate.
+- A later bridge-specific paper pass may still help XPFC/PFC follow-up framing, but XPFC remains auxiliary for the current mainline.
+- No blocking literature overlap remains for promoting one more narrower ExTeP child line now.
 
 ## Recommended Next Anchor
 
 - primary next stage: `idea`
 - immediate route:
-  1. submit one more continue-line child that freezes the five-parameter extended defect-mix contract
-  2. update the paper seed so the main claim no longer overstates kinetics realism
-  3. hand that new child line into `experiment` for smoke, fallback, and full-run planning
+  1. submit one more continue-line child that locks the main experiment object as a center-gauged categorical one-event `V_B` repaired pilot
+  2. refresh the paper seed so the main-text question follows that locked contract
+  3. hand the new child line into `experiment` for smoke, fallback, and full-run planning
 
 ## Promotion Rule
 
-- the user-requested `~30` paper neighborhood remains satisfied through the authoritative quest-level survey plus this narrow overlap recheck
-- `idea-836a4bbe` should not be the final experiment-facing wording because it still overstates code-supported kinetics
-- open one more child line now to lock the narrower executable contract
-- after that child line is submitted, do not open another idea branch unless smoke validation or the next repaired pilot produces new disconfirming evidence
+- the user-requested `~30` paper neighborhood remains satisfied through the authoritative earlier survey plus this narrower contract-level recheck
+- `idea-32fa3d35` is strong enough to dominate the frontier, but one final child line is still justified because it converts a config-level fix into a paper-defensible experiment object
+- after that child line is submitted, do not open another idea branch unless the next smoke or main repaired pilot produces new disconfirming evidence
