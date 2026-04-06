@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "projection_id": "details.v1",
-  "generated_at": "2026-04-06T18:31:19+00:00",
-  "source_signature": "e8805e52a2b0090aaa5b3fc2ff66476ac78c2561a5136c1cbb260d88f32e51ea",
+  "generated_at": "2026-04-06T18:38:28+00:00",
+  "source_signature": "3ea76cd2dd067dfb2d781c64396f27b3a5184dad77c37bae034ccd440090b294",
   "payload": {
     "quest_id": "002",
     "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
@@ -263,69 +263,6 @@
         "summary": "已用您给的远程服务器路线完成基线 smoke。`nanolab2023` 上的 h-BN LAMMPS 最小化在 `64 MPI x 2 OMP` 下正常退出，写出了最小化数据文件，且输入/输出都保持 `3598` 个原子。可复用的远端执行入口在 [run_remote_smoke.sh](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/local/hbn-local-poc-20260406-remote-smoke/run_remote_smoke.sh)，验证说明在 [verification.md](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/verification.md)，镜像回本地的关键日志在 [hbn_extep_minimize.log](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log)。\n\n这条基线已经被确认并写回 quest 文档：[status.md](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/status.md) 和 [SUMMARY.md](/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/SUMMARY.md)。我已经把路线切到 `idea` 阶段，下一步会基于这条已确认基线开始做文献约束下的方向筛选。",
         "created_at": "2026-04-06T18:18:42+00:00",
         "raw_event_type": "item.completed"
-      },
-      {
-        "id": "artifact:progress-fa49c375",
-        "kind": "artifact",
-        "title": "progress-fa49c375",
-        "summary": "我继续在做基线收口。上一轮已经把远程服务器上的 h-BN LAMMPS 最小化 smoke 跑通；这一步我会核对当前基线记录、比较指标契约和已有材料，确认还缺哪一个关键验证，随后直接把基线门槛关掉或补齐最后一处缺口。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:19:07+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-fa49c375.json"
-        ]
-      },
-      {
-        "id": "artifact:progress-716e4b90",
-        "kind": "artifact",
-        "title": "progress-716e4b90",
-        "summary": "我已经把问题缩到很具体了：不是算例没过，而是“基线接受”只写进了说明文档和决策记录，还没有真正写进系统的 baseline gate 状态。接下来我会按基线合同里的正式字段补一次确认，让后续阶段不再依赖口头和文档推断。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:20:09+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-716e4b90.json"
-        ]
-      },
-      {
-        "id": "artifact:baseline-d7c4505e",
-        "kind": "artifact",
-        "title": "baseline-d7c4505e",
-        "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The direct LAMMPS command-path trust gap is closed; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
-        "status": "confirmed",
-        "reason": "Finalize the pending baseline gate using the imported metric contract and the successful remote LAMMPS smoke verification.",
-        "created_at": "2026-04-06T18:22:02+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-d7c4505e.json"
-        ]
-      },
-      {
-        "id": "artifact:milestone-56f5f5f8",
-        "kind": "artifact",
-        "title": "milestone-56f5f5f8",
-        "summary": "阶段里程碑：h-BN 基线现在已经有了正式的系统级确认记录，不再只是文档和说明里的“已接受”。当前可用的对照基线仍是导入的 `sw_bn_like_single`，并且远端 `64 MPI × 2 OMP` 的直接 LAMMPS 最小化 smoke 已经把最关键的命令路径信任缺口补上。接下来我会转入 `idea` 阶段，开始基于这条已确认基线做文献约束下的方向筛选。",
-        "status": "completed",
-        "reason": null,
-        "created_at": "2026-04-06T18:23:03+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-56f5f5f8.json"
-        ]
-      },
-      {
-        "id": "artifact:progress-b50c42ef",
-        "kind": "artifact",
-        "title": "progress-b50c42ef",
-        "summary": "我已经从基线收口切到方向选择阶段。下一步我会先把当前仓库里可复用的 h-BN / XPFC / multiscale 证据和文献阅读要求对齐，缩成少量真正值得比较的候选路线，而不是直接进入实现。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:23:19+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-b50c42ef.json"
-        ]
       },
       {
         "id": "tool:run-e5464851:item_107:166",
@@ -1439,6 +1376,69 @@
         "paths": [
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/runs/run-18825389.json"
         ]
+      },
+      {
+        "id": "artifact:progress-4bc78f9d",
+        "kind": "artifact",
+        "title": "progress-4bc78f9d",
+        "summary": "我现在继续按基线阶段处理，重点是把“已经有本地基线记录”与“系统里基线闸门仍是 pending”这个不一致先核对清楚。当前最可能的两条路是：1. 现有本地 case run 和记录已经足够，直接正式确认基线；2. 现有证据还差一次更可信的复现，那就用您提供的 128 核服务器把 LAMMPS 命令先做一次受控验证。接下来我会先对照基线技能要求、任务文档和现有运行产物，确认缺口到底在哪一层。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:35:53+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4bc78f9d.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-be3d39e1",
+        "kind": "artifact",
+        "title": "progress-be3d39e1",
+        "summary": "我这边已经把问题缩小了：更像是“基线证据和说明都已经接受，但系统级引用没有真正挂上去”，而不是算例本身还没通过。所以当前最可能缺的不是再跑一次远端 LAMMPS，而是把现有基线合同和确认记录重新对准到运行时状态。接下来我会先核对现有基线产物、控制文件和确认记录；如果合同已经完整，就直接补一次正式确认，不再重复同一类 smoke。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:36:30+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-be3d39e1.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-f7d1a0f5",
+        "kind": "artifact",
+        "title": "progress-f7d1a0f5",
+        "summary": "我这边已经把现有基线产物核对到基本闭环了：正式基线记录本身就是 `confirmed`，指标合同和验证说明也都在，而且验证说明明确写了“足以打开基线闸门”。所以现在剩下的问题更像是运行时引用没同步，而不是证据不够。接下来我再核对另一条基线记录和清单状态，然后直接尝试把系统级确认补齐。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:37:16+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-f7d1a0f5.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-4a558105",
+        "kind": "artifact",
+        "title": "progress-4a558105",
+        "summary": "我已经把基线清单也对上了，结论没有变化：控制文件同样写成了“已接受并转入下一阶段”。所以现在最像是运行时状态没有同步，而不是基线内容还缺证据。这一步之后我会顺手看一下当前是否还有遗留中的后台会话，然后直接补系统级基线确认，避免再被状态漂移绊住。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:37:53+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4a558105.json"
+        ]
+      },
+      {
+        "id": "artifact:baseline-9452feb3",
+        "kind": "artifact",
+        "title": "baseline-9452feb3",
+        "summary": "Accept the imported h-BN baseline after the direct remote LAMMPS smoke closed the command-path trust gap on the user-provided MPI server; keep the imported metric contract as the canonical comparison surface.",
+        "status": "confirmed",
+        "reason": "Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref and clear the pending baseline gate using the already verified imported baseline.",
+        "created_at": "2026-04-06T18:38:28+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-9452feb3.json"
+        ]
       }
     ],
     "changed_files": [
@@ -1491,21 +1491,51 @@
         "writable": null
       },
       {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-fa49c375.json",
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0e931805.json",
         "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-fa49c375.json",
+        "document_id": "path::artifacts/progress/progress-0e931805.json",
         "writable": null
       },
       {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-716e4b90.json",
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c8ec800a.json",
         "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-716e4b90.json",
+        "document_id": "path::artifacts/progress/progress-c8ec800a.json",
         "writable": null
       },
       {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-d7c4505e.json",
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/runs/run-18825389.json",
         "source": "artifact",
-        "document_id": "path::artifacts/baselines/baseline-d7c4505e.json",
+        "document_id": "path::artifacts/runs/run-18825389.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4bc78f9d.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-4bc78f9d.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-be3d39e1.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-be3d39e1.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-f7d1a0f5.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-f7d1a0f5.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4a558105.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-4a558105.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-9452feb3.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/baselines/baseline-9452feb3.json",
         "writable": null
       },
       {
@@ -1524,36 +1554,6 @@
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
         "source": "artifact_path",
         "document_id": "path::baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-56f5f5f8.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/milestones/milestone-56f5f5f8.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-b50c42ef.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-b50c42ef.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0e931805.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-0e931805.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c8ec800a.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-c8ec800a.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/runs/run-18825389.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/runs/run-18825389.json",
         "writable": null
       }
     ]

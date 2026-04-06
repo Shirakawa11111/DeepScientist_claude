@@ -329,10 +329,62 @@
       "reply_schema": {},
       "created_at": "2026-04-06T18:28:09+00:00",
       "updated_at": "2026-04-06T18:28:09+00:00"
+    },
+    {
+      "interaction_id": "progress-4bc78f9d",
+      "artifact_id": "progress-4bc78f9d",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我现在继续按基线阶段处理，重点是把“已经有本地基线记录”与“系统里基线闸门仍是 pending”这个不一致先核对清楚。当前最可能的两条路是：1. 现有本地 case run 和记录已经足够，直接正式确认基线；2. 现有证据还差一次更可信的复现，那就用您提供的 128 核服务器把 LAMMPS 命令先做一次受控验证。接下来我会先对照基线技能要求、任务文档和现有运行产物，确认缺口到底在哪一层。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:35:53+00:00",
+      "updated_at": "2026-04-06T18:35:53+00:00"
+    },
+    {
+      "interaction_id": "progress-be3d39e1",
+      "artifact_id": "progress-be3d39e1",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我这边已经把问题缩小了：更像是“基线证据和说明都已经接受，但系统级引用没有真正挂上去”，而不是算例本身还没通过。所以当前最可能缺的不是再跑一次远端 LAMMPS，而是把现有基线合同和确认记录重新对准到运行时状态。接下来我会先核对现有基线产物、控制文件和确认记录；如果合同已经完整，就直接补一次正式确认，不再重复同一类 smoke。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:36:30+00:00",
+      "updated_at": "2026-04-06T18:36:30+00:00"
+    },
+    {
+      "interaction_id": "progress-f7d1a0f5",
+      "artifact_id": "progress-f7d1a0f5",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我这边已经把现有基线产物核对到基本闭环了：正式基线记录本身就是 `confirmed`，指标合同和验证说明也都在，而且验证说明明确写了“足以打开基线闸门”。所以现在剩下的问题更像是运行时引用没同步，而不是证据不够。接下来我再核对另一条基线记录和清单状态，然后直接尝试把系统级确认补齐。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:37:16+00:00",
+      "updated_at": "2026-04-06T18:37:16+00:00"
+    },
+    {
+      "interaction_id": "progress-4a558105",
+      "artifact_id": "progress-4a558105",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经把基线清单也对上了，结论没有变化：控制文件同样写成了“已接受并转入下一阶段”。所以现在最像是运行时状态没有同步，而不是基线内容还缺证据。这一步之后我会顺手看一下当前是否还有遗留中的后台会话，然后直接补系统级基线确认，避免再被状态漂移绊住。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:37:53+00:00",
+      "updated_at": "2026-04-06T18:37:53+00:00"
     }
   ],
-  "last_outbound_interaction_id": "progress-c8ec800a",
-  "latest_thread_interaction_id": "progress-c8ec800a",
-  "default_reply_interaction_id": "progress-c8ec800a",
+  "last_outbound_interaction_id": "progress-4a558105",
+  "latest_thread_interaction_id": "progress-4a558105",
+  "default_reply_interaction_id": "progress-4a558105",
   "last_reply_message_id": "msg-d85e576c"
 }

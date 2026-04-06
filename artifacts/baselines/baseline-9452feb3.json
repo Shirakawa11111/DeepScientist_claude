@@ -1,0 +1,342 @@
+{
+  "kind": "baseline",
+  "schema_version": 1,
+  "artifact_id": "baseline-9452feb3",
+  "id": "baseline-9452feb3",
+  "quest_id": "002",
+  "created_at": "2026-04-06T18:38:28+00:00",
+  "updated_at": "2026-04-06T18:38:28+00:00",
+  "source": {
+    "kind": "system",
+    "role": "artifact"
+  },
+  "status": "confirmed",
+  "branch": "main",
+  "head_commit": "2c8b9d7d836140d6ebe8a20b69a281b608c5ec68",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "summary": "Accept the imported h-BN baseline after the direct remote LAMMPS smoke closed the command-path trust gap on the user-provided MPI server; keep the imported metric contract as the canonical comparison surface.",
+  "reason": "Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref and clear the pending baseline gate using the already verified imported baseline.",
+  "baseline_id": "hbn-local-poc-20260406",
+  "baseline_variant_id": "sw_bn_like_single",
+  "baseline_kind": "imported",
+  "default_variant_id": "sw_bn_like_single",
+  "baseline_variants": [
+    {
+      "variant_id": "sw_bn_like_single",
+      "label": "sw_bn_like_single",
+      "metrics_summary": {
+        "youngs_modulus_gpa": 728.8887494071296,
+        "fracture_strength_gpa": 16.276708,
+        "toughness_gj_m3": 0.165273999945,
+        "formation_energy_proxy_ev": 8.09387403619985,
+        "formation_energy_per_event_ev": 8.09387403619985,
+        "event_actual_total": 1.0,
+        "input_atoms": 3598.0,
+        "input_b": 1799.0,
+        "input_n": 1799.0,
+        "minimized_atoms": 3598.0,
+        "minimized_b": 1799.0,
+        "minimized_n": 1799.0,
+        "is_valid": 1.0
+      }
+    }
+  ],
+  "metric_contract": {
+    "comparison_surface": {
+      "case_name": "sw_like_single",
+      "geometry_source": "true_hbn_supercell_builder",
+      "cell_numbers": [
+        30,
+        30
+      ],
+      "defect_family": "SW_BN_like",
+      "event_actual_total": 1,
+      "xpfc_enabled_closed_loop": true
+    },
+    "verification_state": {
+      "existing_external_outputs_audited": true,
+      "fresh_smoke_rerun_completed": false,
+      "fresh_smoke_rerun_status": "superseded_by_direct_remote_lammps_smoke",
+      "direct_remote_lammps_smoke_completed": true,
+      "direct_remote_lammps_smoke_status": "passed",
+      "notes": [
+        "Two fresh smoke launches initially looked stalled because import-heavy startup emitted no early logs.",
+        "The fresh Python smoke route was superseded by a narrower direct remote LAMMPS smoke on the user-provided MPI server.",
+        "The direct remote smoke passed on nanolab2023 with 64 MPI ranks x 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header."
+      ]
+    },
+    "contract_id": "hbn-local-poc-20260406",
+    "primary_metric_id": "youngs_modulus_gpa",
+    "metrics": [
+      {
+        "metric_id": "youngs_modulus_gpa",
+        "label": "youngs_modulus_gpa",
+        "direction": "maximize",
+        "description": "Young's modulus from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "fracture_strength_gpa",
+        "label": "fracture_strength_gpa",
+        "direction": "maximize",
+        "description": "Fracture strength from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "toughness_gj_m3",
+        "label": "toughness_gj_m3",
+        "direction": "maximize",
+        "description": "Toughness from the imported baseline comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "formation_energy_proxy_ev",
+        "label": "formation_energy_proxy_ev",
+        "direction": "minimize",
+        "description": "Baseline-side formation-energy proxy from the imported comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "formation_energy_per_event_ev",
+        "label": "formation_energy_per_event_ev",
+        "direction": "minimize",
+        "description": "Baseline-side per-event formation energy from the imported comparison snapshot.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "event_actual_total",
+        "label": "event_actual_total",
+        "direction": "maximize",
+        "description": "Defect-event count in the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_atoms",
+        "label": "input_atoms",
+        "direction": "maximize",
+        "description": "Input atom count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_b",
+        "label": "input_b",
+        "direction": "maximize",
+        "description": "Input boron count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "input_n",
+        "label": "input_n",
+        "direction": "maximize",
+        "description": "Input nitrogen count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_atoms",
+        "label": "minimized_atoms",
+        "direction": "maximize",
+        "description": "Minimized atom count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_b",
+        "label": "minimized_b",
+        "direction": "maximize",
+        "description": "Minimized boron count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "minimized_n",
+        "label": "minimized_n",
+        "direction": "maximize",
+        "description": "Minimized nitrogen count for the accepted baseline case.",
+        "derivation": "Read from baseline_vs_closed_loop_comparison.csv baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      },
+      {
+        "metric_id": "is_valid",
+        "label": "is_valid",
+        "direction": "maximize",
+        "description": "Validity flag for the accepted baseline case represented as 1 for valid.",
+        "derivation": "Derived from the imported baseline comparison snapshot boolean baseline_value.",
+        "source_ref": "baseline_vs_closed_loop_comparison.csv",
+        "required": true,
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default"
+      }
+    ]
+  },
+  "primary_metric": {
+    "metric_id": "youngs_modulus_gpa",
+    "value": 728.8887494071296,
+    "direction": "maximize"
+  },
+  "metrics_summary": {
+    "youngs_modulus_gpa": 728.8887494071296,
+    "fracture_strength_gpa": 16.276708,
+    "toughness_gj_m3": 0.165273999945,
+    "formation_energy_proxy_ev": 8.09387403619985,
+    "formation_energy_per_event_ev": 8.09387403619985,
+    "event_actual_total": 1.0,
+    "input_atoms": 3598.0,
+    "input_b": 1799.0,
+    "input_n": 1799.0,
+    "minimized_atoms": 3598.0,
+    "minimized_b": 1799.0,
+    "minimized_n": 1799.0,
+    "is_valid": 1.0
+  },
+  "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
+  "paths": {
+    "baseline_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
+    "attachment_yaml": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
+    "metric_contract_json": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
+  },
+  "flow_type": "baseline_gate",
+  "protocol_step": "confirm",
+  "details": {
+    "baseline_gate": "confirmed",
+    "baseline_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
+    "baseline_root_rel_path": "baselines/imported/hbn-local-poc-20260406",
+    "metric_contract_json_rel_path": "baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+    "source_mode": "imported",
+    "comment": "Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref and clear the pending baseline gate using the already verified imported baseline."
+  },
+  "startup_contract": {
+    "schema_version": 4,
+    "workspace_mode": "autonomous",
+    "user_language": "zh",
+    "need_research_paper": true,
+    "research_intensity": "balanced",
+    "decision_policy": "autonomous",
+    "launch_mode": "standard",
+    "standard_profile": "canonical_research_graph",
+    "custom_profile": "freeform",
+    "review_followup_policy": "audit_only",
+    "baseline_execution_policy": "auto",
+    "manuscript_edit_mode": "none",
+    "scope": "baseline_plus_direction",
+    "baseline_mode": "restore_from_url",
+    "resource_policy": "balanced",
+    "time_budget_hours": 24,
+    "git_strategy": "semantic_head_plus_controlled_integration",
+    "runtime_constraints": "",
+    "objectives": [],
+    "baseline_urls": [],
+    "paper_urls": [],
+    "entry_state_summary": "",
+    "review_summary": "",
+    "review_materials": [],
+    "custom_brief": "",
+    "project_display": {
+      "template": "experiment",
+      "accent_color": "sage"
+    }
+  },
+  "guidance_vm": {
+    "current_anchor": "baseline",
+    "recommended_skill": "idea",
+    "recommended_action": "continue",
+    "summary": "Baseline gate confirmed. Move into the next algorithmic route-selection stage relative to the accepted baseline.",
+    "why_now": "The accepted baseline is now explicitly available as the downstream comparison anchor, so the next leverage point is to choose and promote the strongest next direction.",
+    "complete_when": [
+      "At least one candidate idea is recorded durably.",
+      "A decision artifact selects, rejects, or branches the current direction."
+    ],
+    "alternative_routes": [
+      {
+        "action": "publish_baseline",
+        "label": "Publish baseline",
+        "when": "The confirmed baseline should also be reused by future quests.",
+        "tradeoff": "Adds packaging work now, but improves future reuse."
+      },
+      {
+        "action": "continue",
+        "label": "Stay on baseline verification",
+        "when": "Important comparability questions are still open even after confirmation.",
+        "tradeoff": "Keeps caution high, but delays ideation."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.submit_idea(mode='create', lineage_intent='continue_line'|'branch_alternative', ...)",
+        "purpose": "Create the first accepted idea branch as a durable research node."
+      },
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Select the next route with explicit reasons."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "baseline",
+    "source_artifact_id": "baseline-9452feb3",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
+    ],
+    "stage_status": "ready"
+  }
+}

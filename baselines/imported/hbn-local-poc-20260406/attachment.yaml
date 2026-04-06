@@ -34,7 +34,7 @@ notes:
 - No top-level dependency manifest was found in the source worktree; the current fast
   path depends on the local virtualenv.
 - Quest-local metric contract and verification note are still pending.
-attached_at: '2026-04-06T18:22:02+00:00'
+attached_at: '2026-04-06T18:38:28+00:00'
 source_baseline_id: hbn-local-poc-20260406
 source_variant_id: sw_bn_like_single
 entry:
@@ -46,11 +46,9 @@ entry:
   created_at: '2026-04-06T18:15:56+00:00'
   updated_at: '2026-04-06T18:15:56+00:00'
   path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406
-  summary: Accepted the imported h-BN baseline after a direct remote LAMMPS smoke
-    passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized
-    data file, and preserved the 3598-atom header. The direct LAMMPS command-path
-    trust gap is closed; the higher-level Python and tensile path remain reuse-with-audit
-    evidence rather than freshly rerun evidence.
+  summary: Accept the imported h-BN baseline after the direct remote LAMMPS smoke
+    closed the command-path trust gap on the user-provided MPI server; keep the imported
+    metric contract as the canonical comparison surface.
   baseline_kind: imported
   primary_metric:
     metric_id: youngs_modulus_gpa
@@ -384,7 +382,7 @@ entry:
 confirmation:
   source_mode: imported
   baseline_root: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406
-  comment: Finalize the pending baseline gate using the imported metric contract and
-    the successful remote LAMMPS smoke verification.
+  comment: Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref
+    and clear the pending baseline gate using the already verified imported baseline.
   metric_contract_json_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
   metric_contract_json_rel_path: baselines/imported/hbn-local-poc-20260406/json/metric_contract.json

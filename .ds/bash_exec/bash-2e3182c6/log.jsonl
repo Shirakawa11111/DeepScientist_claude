@@ -1,0 +1,222 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-2e3182c6 ts=2026-04-06T18:37:06+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:37:06+00:00"}
+{"seq": 2, "stream": "stdout", "line": "{", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 3, "stream": "stdout", "line": "  \"kind\": \"baseline\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 4, "stream": "stdout", "line": "  \"schema_version\": 1,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 5, "stream": "stdout", "line": "  \"artifact_id\": \"baseline-f210935f\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 6, "stream": "stdout", "line": "  \"id\": \"baseline-f210935f\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 7, "stream": "stdout", "line": "  \"quest_id\": \"002\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 8, "stream": "stdout", "line": "  \"created_at\": \"2026-04-06T18:15:56+00:00\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 9, "stream": "stdout", "line": "  \"updated_at\": \"2026-04-06T18:15:56+00:00\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 10, "stream": "stdout", "line": "  \"source\": {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 11, "stream": "stdout", "line": "    \"kind\": \"system\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 12, "stream": "stdout", "line": "    \"role\": \"artifact\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 13, "stream": "stdout", "line": "  },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 14, "stream": "stdout", "line": "  \"status\": \"confirmed\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 15, "stream": "stdout", "line": "  \"branch\": \"main\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 16, "stream": "stdout", "line": "  \"head_commit\": \"eb952a25d474d3f92291d1cfb9be2630f39bd989\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 17, "stream": "stdout", "line": "  \"workspace_root\": \"/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 18, "stream": "stdout", "line": "  \"workspace_rel_path\": \".\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 19, "stream": "stdout", "line": "  \"summary\": \"Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 20, "stream": "stdout", "line": "  \"reason\": \"Confirm the imported h-BN baseline after successful remote smoke verification of the direct LAMMPS minimization path\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 21, "stream": "stdout", "line": "  \"baseline_id\": \"hbn-local-poc-20260406\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 22, "stream": "stdout", "line": "  \"baseline_variant_id\": \"sw_bn_like_single\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 23, "stream": "stdout", "line": "  \"baseline_kind\": \"imported\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 24, "stream": "stdout", "line": "  \"default_variant_id\": \"sw_bn_like_single\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 25, "stream": "stdout", "line": "  \"baseline_variants\": [", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 26, "stream": "stdout", "line": "    {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 27, "stream": "stdout", "line": "      \"variant_id\": \"sw_bn_like_single\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 28, "stream": "stdout", "line": "      \"label\": \"sw_bn_like_single\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 29, "stream": "stdout", "line": "      \"metrics_summary\": {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 30, "stream": "stdout", "line": "        \"youngs_modulus_gpa\": 728.8887494071296,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 31, "stream": "stdout", "line": "        \"fracture_strength_gpa\": 16.276708,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 32, "stream": "stdout", "line": "        \"toughness_gj_m3\": 0.165273999945,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 33, "stream": "stdout", "line": "        \"formation_energy_proxy_ev\": 8.09387403619985,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 34, "stream": "stdout", "line": "        \"formation_energy_per_event_ev\": 8.09387403619985,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 35, "stream": "stdout", "line": "        \"event_actual_total\": 1.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 36, "stream": "stdout", "line": "        \"input_atoms\": 3598.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 37, "stream": "stdout", "line": "        \"input_b\": 1799.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 38, "stream": "stdout", "line": "        \"input_n\": 1799.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 39, "stream": "stdout", "line": "        \"minimized_atoms\": 3598.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 40, "stream": "stdout", "line": "        \"minimized_b\": 1799.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 41, "stream": "stdout", "line": "        \"minimized_n\": 1799.0,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 42, "stream": "stdout", "line": "        \"is_valid\": 1.0", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 43, "stream": "stdout", "line": "      }", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 44, "stream": "stdout", "line": "    }", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 45, "stream": "stdout", "line": "  ],", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 46, "stream": "stdout", "line": "  \"metric_contract\": {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 47, "stream": "stdout", "line": "    \"comparison_surface\": {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 48, "stream": "stdout", "line": "      \"case_name\": \"sw_like_single\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 49, "stream": "stdout", "line": "      \"geometry_source\": \"true_hbn_supercell_builder\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 50, "stream": "stdout", "line": "      \"cell_numbers\": [", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 51, "stream": "stdout", "line": "        30,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 52, "stream": "stdout", "line": "        30", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 53, "stream": "stdout", "line": "      ],", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 54, "stream": "stdout", "line": "      \"defect_family\": \"SW_BN_like\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 55, "stream": "stdout", "line": "      \"event_actual_total\": 1,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 56, "stream": "stdout", "line": "      \"xpfc_enabled_closed_loop\": true", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 57, "stream": "stdout", "line": "    },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 58, "stream": "stdout", "line": "    \"verification_state\": {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 59, "stream": "stdout", "line": "      \"existing_external_outputs_audited\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 60, "stream": "stdout", "line": "      \"fresh_smoke_rerun_completed\": false,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 61, "stream": "stdout", "line": "      \"fresh_smoke_rerun_status\": \"superseded_by_direct_remote_lammps_smoke\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 62, "stream": "stdout", "line": "      \"direct_remote_lammps_smoke_completed\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 63, "stream": "stdout", "line": "      \"direct_remote_lammps_smoke_status\": \"passed\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 64, "stream": "stdout", "line": "      \"notes\": [", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 65, "stream": "stdout", "line": "        \"Two fresh smoke launches initially looked stalled because import-heavy startup emitted no early logs.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 66, "stream": "stdout", "line": "        \"The fresh Python smoke route was superseded by a narrower direct remote LAMMPS smoke on the user-provided MPI server.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 67, "stream": "stdout", "line": "        \"The direct remote smoke passed on nanolab2023 with 64 MPI ranks x 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header.\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 68, "stream": "stdout", "line": "      ]", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 69, "stream": "stdout", "line": "    },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 70, "stream": "stdout", "line": "    \"contract_id\": \"hbn-local-poc-20260406\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 71, "stream": "stdout", "line": "    \"primary_metric_id\": \"youngs_modulus_gpa\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 72, "stream": "stdout", "line": "    \"metrics\": [", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 73, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 74, "stream": "stdout", "line": "        \"metric_id\": \"youngs_modulus_gpa\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 75, "stream": "stdout", "line": "        \"label\": \"youngs_modulus_gpa\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 76, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 77, "stream": "stdout", "line": "        \"description\": \"Young's modulus from the imported baseline comparison snapshot.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 78, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 79, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 80, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 81, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 82, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 83, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 84, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 85, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 86, "stream": "stdout", "line": "        \"metric_id\": \"fracture_strength_gpa\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 87, "stream": "stdout", "line": "        \"label\": \"fracture_strength_gpa\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 88, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 89, "stream": "stdout", "line": "        \"description\": \"Fracture strength from the imported baseline comparison snapshot.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 90, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 91, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 92, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 93, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 94, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 95, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 96, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 97, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 98, "stream": "stdout", "line": "        \"metric_id\": \"toughness_gj_m3\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 99, "stream": "stdout", "line": "        \"label\": \"toughness_gj_m3\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 100, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 101, "stream": "stdout", "line": "        \"description\": \"Toughness from the imported baseline comparison snapshot.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 102, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 103, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 104, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 105, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 106, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 107, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 108, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 109, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 110, "stream": "stdout", "line": "        \"metric_id\": \"formation_energy_proxy_ev\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 111, "stream": "stdout", "line": "        \"label\": \"formation_energy_proxy_ev\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 112, "stream": "stdout", "line": "        \"direction\": \"minimize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 113, "stream": "stdout", "line": "        \"description\": \"Baseline-side formation-energy proxy from the imported comparison snapshot.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 114, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 115, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 116, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 117, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 118, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 119, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 120, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 121, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 122, "stream": "stdout", "line": "        \"metric_id\": \"formation_energy_per_event_ev\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 123, "stream": "stdout", "line": "        \"label\": \"formation_energy_per_event_ev\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 124, "stream": "stdout", "line": "        \"direction\": \"minimize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 125, "stream": "stdout", "line": "        \"description\": \"Baseline-side per-event formation energy from the imported comparison snapshot.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 126, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 127, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 128, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 129, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 130, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 131, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 132, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 133, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 134, "stream": "stdout", "line": "        \"metric_id\": \"event_actual_total\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 135, "stream": "stdout", "line": "        \"label\": \"event_actual_total\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 136, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 137, "stream": "stdout", "line": "        \"description\": \"Defect-event count in the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 138, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 139, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 140, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 141, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 142, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 143, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 144, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 145, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 146, "stream": "stdout", "line": "        \"metric_id\": \"input_atoms\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 147, "stream": "stdout", "line": "        \"label\": \"input_atoms\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 148, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 149, "stream": "stdout", "line": "        \"description\": \"Input atom count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 150, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 151, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 152, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 153, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 154, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 155, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 156, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 157, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 158, "stream": "stdout", "line": "        \"metric_id\": \"input_b\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 159, "stream": "stdout", "line": "        \"label\": \"input_b\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 160, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 161, "stream": "stdout", "line": "        \"description\": \"Input boron count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 162, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 163, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 164, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 165, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 166, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 167, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 168, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 169, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 170, "stream": "stdout", "line": "        \"metric_id\": \"input_n\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 171, "stream": "stdout", "line": "        \"label\": \"input_n\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 172, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 173, "stream": "stdout", "line": "        \"description\": \"Input nitrogen count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 174, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 175, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 176, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 177, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 178, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 179, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 180, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 181, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 182, "stream": "stdout", "line": "        \"metric_id\": \"minimized_atoms\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 183, "stream": "stdout", "line": "        \"label\": \"minimized_atoms\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 184, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 185, "stream": "stdout", "line": "        \"description\": \"Minimized atom count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 186, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 187, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 188, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 189, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 190, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 191, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 192, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 193, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 194, "stream": "stdout", "line": "        \"metric_id\": \"minimized_b\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 195, "stream": "stdout", "line": "        \"label\": \"minimized_b\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 196, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 197, "stream": "stdout", "line": "        \"description\": \"Minimized boron count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 198, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 199, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 200, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 201, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 202, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 203, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 204, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 205, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 206, "stream": "stdout", "line": "        \"metric_id\": \"minimized_n\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 207, "stream": "stdout", "line": "        \"label\": \"minimized_n\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 208, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 209, "stream": "stdout", "line": "        \"description\": \"Minimized nitrogen count for the accepted baseline case.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 210, "stream": "stdout", "line": "        \"derivation\": \"Read from baseline_vs_closed_loop_comparison.csv baseline_value.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 211, "stream": "stdout", "line": "        \"source_ref\": \"baseline_vs_closed_loop_comparison.csv\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 212, "stream": "stdout", "line": "        \"required\": true,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 213, "stream": "stdout", "line": "        \"unit\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 214, "stream": "stdout", "line": "        \"decimals\": null,", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 215, "stream": "stdout", "line": "        \"chart_group\": \"default\"", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 216, "stream": "stdout", "line": "      },", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 217, "stream": "stdout", "line": "      {", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 218, "stream": "stdout", "line": "        \"metric_id\": \"is_valid\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 219, "stream": "stdout", "line": "        \"label\": \"is_valid\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 220, "stream": "stdout", "line": "        \"direction\": \"maximize\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 221, "stream": "stdout", "line": "        \"description\": \"Validity flag for the accepted baseline case represented as 1 for valid.\",", "timestamp": "2026-04-06T18:37:07+00:00"}
+{"seq": 222, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-2e3182c6 ts=2026-04-06T18:37:07+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:37:07+00:00"}
