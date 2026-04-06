@@ -53,9 +53,33 @@ Close the most important literature gaps that still block the post-pilot idea li
    - route implication:
      - supports keeping the PFC family in the frontier, but does not remove the need for h-BN-specific semantic repair on the ExTeP side
 
+6. `2512.11206` - *Machine learned potential for defected single layer hexagonal boron nitride*
+   - why it matters:
+     - gives directly h-BN-specific defect and grain-boundary dynamics, including a first-step `4|8` grain-boundary activation barrier around `2.2 eV`
+     - helps constrain which defect or grain-boundary transformations should be treated as kinetically slow instead of freely mobile
+   - route implication:
+     - strengthens the next semantics-repair pass by adding motion and barrier realism, not just static defect taxonomy
+
+7. `1710.05790` - *Study of Uniaxial Tensile Properties of Hexagonal Boron Nitride Nanoribbons*
+   - why it matters:
+     - directly ties vacancy defects to reduced tensile strength and strain in h-BN under MD
+     - provides a simple defect-to-mechanics direction of effect for the modulus / strength / toughness side of the next pilot
+   - route implication:
+     - reduces uncertainty about whether vacancy-heavy priors should be expected to weaken mechanical response
+
+8. `1806.07936` - *Heat transport in pristine and polycrystalline single-layer hexagonal boron nitride*
+   - why it matters:
+     - shows a concrete PFC-to-MD bridge on h-BN, where large-scale bicrystalline and polycrystalline samples are generated with PFC and then evaluated with atomistic MD
+     - supports the credibility of keeping a PFC-generated auxiliary route alive for later multiscale reconstruction or analysis
+   - route implication:
+     - strengthens the auxiliary multiscale bridge story without displacing the ExTeP mainline
+
 ## Updated Judgment
 
 - The new h-BN defect-engineering papers strengthen the case for a literature-grounded defect-family and prior redesign before the next main pilot.
+- The new defect-dynamics and tensile-response papers make the next pilot constraints more concrete:
+  - some grain-boundary motions are kinetically costly
+  - vacancy defects should not be treated as mechanically neutral
 - The new PFC papers strengthen the auxiliary value of binary / structural PFC for graphene-hBN-like interfaces and reconstruction thinking.
 - They do **not** overturn the current ranking:
   - ExTeP semantics-repair-first remains the best immediate line
@@ -63,8 +87,8 @@ Close the most important literature gaps that still block the post-pilot idea li
 
 ## Remaining Missing Clusters
 
-- h-BN defect migration barriers and transformation pathways
-- tensile / fracture-side studies that connect specific h-BN defect families to modulus, strength, and toughness changes
+- h-BN defect migration barriers and transformation pathways beyond the first grain-boundary mobility anchors now collected
+- tensile / fracture-side studies that connect a broader set of h-BN defect families to modulus, strength, and toughness changes
 - direct h-BN-specific PFC / XPFC or chemistry-aware coarse-grained models
 - continuum-to-atomistic reconstruction papers for binary two-dimensional lattices
 
