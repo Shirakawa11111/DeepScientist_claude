@@ -1,0 +1,83 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-88f27828",
+  "id": "decision-88f27828",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:35:37+00:00",
+  "updated_at": "2026-04-06T19:35:37+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-0d53fdc3"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-9b37276b",
+  "head_commit": "6bc5e490b25fcb028ad36fdb7309c4ce86089b53",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "decision_type": "post_main_result_route",
+  "summary": "Keep the ExTeP h-BN mainline active, trust the remote-comparable execution path, and continue with a calibrated broader pilot before writing.",
+  "reason": "The remote smoke proved the selected line can execute end-to-end on the target server while preserving the accepted comparison surface. However, the metric signal is mixed and the backend still marks SW_BN_like as proof-of-concept, so the strongest next move is another experiment pass on the same line rather than writing or switching routes.",
+  "verdict": "continue",
+  "action": "continue",
+  "run_id": "pilot-hbn-extep-defectspace-001",
+  "idea_id": "idea-9b37276b",
+  "chosen_option": {
+    "id": "continue_same_line_with_calibrated_defect_semantics",
+    "title": "Continue the ExTeP h-BN line with calibrated defect semantics and a broader pilot",
+    "why": "This preserves the now-trusted remote path while addressing the main scientific weakness exposed by the pilot."
+  },
+  "alternatives": [
+    {
+      "id": "write_from_current_pilot",
+      "status": "deferred",
+      "reason_not_chosen": "The current evidence is valid but still pilot-grade, and the mixed metric deltas plus proof-of-concept defect semantics are too weak for paper-facing claims."
+    },
+    {
+      "id": "shift_to_xpfc_primary",
+      "status": "deferred",
+      "reason_not_chosen": "XPFC remains an auxiliary bridge and would lower claim defensibility at this stage."
+    },
+    {
+      "id": "launch_broader_sweep_immediately_without_semantic_fix",
+      "status": "rejected",
+      "reason_not_chosen": "Scaling the current proof-of-concept defect semantics would spend compute before the main scientific caveat is repaired."
+    }
+  ],
+  "main_risk": "The next larger pilot could still produce mixed or weaker mechanical deltas if the SW-like defect implementation remains under-constrained relative to h-BN chemistry.",
+  "next_anchor": "experiment",
+  "next_skill": "experiment",
+  "evidence_paths": [
+    "experiments/main/pilot-hbn-extep-defectspace-001/RUN.md",
+    "experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json",
+    "experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single/backend_summary.json"
+  ],
+  "comment": "Record the post-run route judgment after the first quest-local remote smoke.",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:708cb9ad1df92b05137be8e01e5af1cc91e7dd5a8bf814edb5d55fed5e692181",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The remote smoke proved the selected line can execute end-to-end on the target server while preserving the accepted comparison surface. However, the metric signal is mixed and the backend still marks SW_BN_like as proof-of-concept, so the strongest next move is another experiment pass on the same line rather than writing or switching routes.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-88f27828",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
