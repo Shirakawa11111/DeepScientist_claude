@@ -1,0 +1,207 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-e56cd2c9",
+  "id": "milestone-e56cd2c9",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:33:29+00:00",
+  "updated_at": "2026-04-06T19:33:29+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "run/pilot-hbn-extep-defectspace-001",
+  "head_commit": "1f142a46920dc59bd60dc7d7a78422d5ac79e4a8",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-defectspace-001",
+  "message": "Main experiment `pilot-hbn-extep-defectspace-001` finished on branch `run/pilot-hbn-extep-defectspace-001`.\n\nOutcome:\n- Metric: youngs_modulus_gpa=734.414, baseline=728.8887, delta=5.5253\n- Verdict: Mixed Valid Pilot\n- Breakthrough level: minor\n- Recommended next route: Analysis Or Write\n\nConclusion:\nThe remote path and baseline comparability are now trusted for this run line, but the scientific signal is still only pilot-grade because the metric deltas are mixed and the SW_BN_like semantics remain proof-of-concept.\n\nEvaluation summary:\n- Comparability: All required baseline metric ids were populated and the atom/species-count integrity surface matched baseline exactly.\n\nFiles:\n- Run log: `.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RUN.md`\n- Result: `.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json`",
+  "summary": "Main experiment `pilot-hbn-extep-defectspace-001` finished on branch `run/pilot-hbn-extep-defectspace-001`. Outcome: - Metric: youngs_modulus_gpa=734.414, baseline=728.8887, delta=5.5253 - Verdict: Mixed Valid Pilot - B…",
+  "summary_preview": "Main experiment `pilot-hbn-extep-defectspace-001` finished on branch `run/pilot-hbn-extep-defectspace-001`. Outcome: - Metric: youngs_modulus_gpa=734.414, baseline=728.8887, delta=5.5253 - Verdict: Mixed Valid Pilot - B…",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [
+    {
+      "kind": "main_experiment_recorded",
+      "run_id": "pilot-hbn-extep-defectspace-001",
+      "branch": "run/pilot-hbn-extep-defectspace-001",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001",
+      "run_md_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RUN.md",
+      "result_json_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json",
+      "verdict": "mixed_valid_pilot",
+      "primary_metric_id": "youngs_modulus_gpa",
+      "delta_vs_baseline": 5.525270893058064,
+      "breakthrough": true,
+      "breakthrough_level": "minor",
+      "need_research_paper": true,
+      "recommended_next_route": "analysis_or_write",
+      "evaluation_summary": {
+        "comparability": "All required baseline metric ids were populated and the atom/species-count integrity surface matched baseline exactly."
+      },
+      "connector_metric_charts": [
+        {
+          "metric_id": "youngs_modulus_gpa",
+          "label": "Youngs Modulus GPA",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/youngs-modulus-gpa-timeline.png",
+          "baseline_value": 728.8887494071296,
+          "latest_value": 734.4140203001876,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "fracture_strength_gpa",
+          "label": "Fracture Strength GPA",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/fracture-strength-gpa-timeline.png",
+          "baseline_value": 16.276708,
+          "latest_value": 15.557662,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "toughness_gj_m3",
+          "label": "Toughness GJ M3",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/toughness-gj-m3-timeline.png",
+          "baseline_value": 0.165273999945,
+          "latest_value": 0.16539694775,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "formation_energy_proxy_ev",
+          "label": "Formation Energy Proxy EV",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/formation-energy-proxy-ev-timeline.png",
+          "baseline_value": 8.09387403619985,
+          "latest_value": 8.09388200039757,
+          "point_count": 2,
+          "direction": "minimize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "formation_energy_per_event_ev",
+          "label": "Formation Energy PER Event EV",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/formation-energy-per-event-ev-timeline.png",
+          "baseline_value": 8.09387403619985,
+          "latest_value": 8.09388200039757,
+          "point_count": 2,
+          "direction": "minimize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "event_actual_total",
+          "label": "Event Actual Total",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/event-actual-total-timeline.png",
+          "baseline_value": 1.0,
+          "latest_value": 1.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "input_atoms",
+          "label": "Input Atoms",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/input-atoms-timeline.png",
+          "baseline_value": 3598.0,
+          "latest_value": 3598.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "input_b",
+          "label": "Input B",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/input-b-timeline.png",
+          "baseline_value": 1799.0,
+          "latest_value": 1799.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "input_n",
+          "label": "Input N",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/input-n-timeline.png",
+          "baseline_value": 1799.0,
+          "latest_value": 1799.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "minimized_atoms",
+          "label": "Minimized Atoms",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/minimized-atoms-timeline.png",
+          "baseline_value": 3598.0,
+          "latest_value": 3598.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "minimized_b",
+          "label": "Minimized B",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/minimized-b-timeline.png",
+          "baseline_value": 1799.0,
+          "latest_value": 1799.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "minimized_n",
+          "label": "Minimized N",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/minimized-n-timeline.png",
+          "baseline_value": 1799.0,
+          "latest_value": 1799.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        },
+        {
+          "metric_id": "is_valid",
+          "label": "IS Valid",
+          "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/connector-charts/is-valid-timeline.png",
+          "baseline_value": 1.0,
+          "latest_value": 1.0,
+          "point_count": 2,
+          "direction": "maximize",
+          "style": "branded"
+        }
+      ]
+    }
+  ],
+  "interaction_id": "milestone-e56cd2c9",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-e56cd2c9",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
