@@ -2,22 +2,22 @@
 
 ## 1. Objective
 
-- move the selected child idea `idea-32fa3d35` into experiment preparation without reopening broad route selection unnecessarily
+- move the selected child idea `idea-675c4b98` into experiment preparation without reopening broad route selection unnecessarily
 - preserve the accepted h-BN baseline contract while translating the post-smoke single-event `V_B` contract into a center-gauged single-vacancy full-run plan
 
 ## 2. Current Best-Supported Route
 
 - incumbent:
-  - continue the ExTeP h-BN line on the active child branch `idea-32fa3d35`
+  - continue the ExTeP h-BN line on the active child branch `idea-675c4b98`
   - keep the newly validated repaired-pilot scripts, but freeze the next scientific round as a categorical one-event `V_B` pilot with explicit center-gauged single-vacancy placement on the unchanged comparison surface
 - kept alive but not primary:
   - the broader five-parameter mix as a smoke-validation or future-branch surface
-  - the parent `idea-3ecf9a8c` categorical `V_B` line as the immediate foundation, but no longer as a sufficient final contract because its single-vacancy site policy is still too loose
+  - the parent `idea-32fa3d35` center-gauged single-vacancy `V_B` line as the immediate foundation, but no longer as the direct launch target because its scientific object is still framed as a confound diagnosis rather than as a fully locked claim boundary
   - XPFC bridge as an auxiliary route
   - a future charge-state or true-kinetics extension as a later branch rather than the next main step
 - rejected for now:
   - launching the full run under the old five-parameter mix wording
-  - launching the full run under the parent `idea-3ecf9a8c` wording without explicit single-vacancy placement freeze
+  - launching the full run directly from `idea-32fa3d35` without the final contract-locking child line
   - immediately relaxing the accepted one-event comparison surface into a multi-event mix
   - an immediate refactor-first true-kinetics line
   - an immediate XPFC-primary pivot
@@ -76,14 +76,14 @@
 
 ## 6. Next Actions
 
-1. freeze the final scientific `V_B` single-event contract and explicit `single_vacancy_mode=paired_center_gauge` site policy for `idea-32fa3d35`
+1. freeze the final scientific `V_B` single-event contract and explicit `single_vacancy_mode=paired_center_gauge` site policy for `idea-675c4b98`
 2. write smoke, fallback, and full-run plans around that center-gauged categorical contract on the dedicated repaired-pilot scripts
 3. launch the first scientific repaired pilot on the narrowed contract
 4. re-run route judgment from the first scientific repaired-pilot result
 
 ## 7. Success Criteria
 
-- the selected child line `idea-32fa3d35` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
+- the selected child line `idea-675c4b98` has current `PLAN.md` and `CHECKLIST.md` that match the real next run
 - the repaired-pilot contract is explicit, categorical, center-gauged for single vacancies, and traceable to the recovered literature neighborhood plus the validated smoke evidence
 - the runner wiring is concrete enough that the run can be launched from dedicated quest-local scripts instead of ad hoc commands
 - the repaired pilot remains baseline-comparable on all required metrics

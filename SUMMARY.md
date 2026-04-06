@@ -7,11 +7,12 @@ Current quest state: the accepted h-BN baseline is stable, the first remote ExTe
   - confirmed that the remote LAMMPS path and baseline comparison contract are trustworthy
   - completed the dedicated repaired-pilot smoke, which exposed workflow-facing `fracture_strength` and showed that the accepted one-event surface realizes a single `V_B` event rather than a true mixed defect package
   - identified the last hidden confound in that repaired smoke: single-vacancy placement still fell back to random selection because only `pair_event_mode` was frozen
-  - promoted child idea `idea-32fa3d35`, which keeps ExTeP primary, XPFC auxiliary, and narrows the next round further to an honest center-gauged categorical `V_B` study
+  - promoted child idea `idea-675c4b98`, which converts `idea-32fa3d35` from the last confound-diagnosis line into a foundation and locks the next round as an honest center-gauged categorical `V_B` study with an explicit claim boundary
   - downgraded the broader five-parameter mix from the main claim to smoke-validation or future-branch material
 - Why it matters:
   - the project is no longer blocked by remote execution, baseline trust, or literature count
   - the next round now has an honest and falsifiable experiment contract instead of a broader repaired-pilot story that the accepted one-event surface cannot support
+  - the idea-to-experiment handoff is now explicit enough to carry one plan, one checklist, and one paper seed without mixing "confound diagnosis" and "launch target" into the same line
   - the remaining site-policy ambiguity is no longer vague; it is isolated to one explicit missing single-vacancy placement setting
   - experiment preparation can proceed with lower route-drift risk
 - Main blocker:

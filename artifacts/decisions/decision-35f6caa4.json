@@ -1,0 +1,86 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-35f6caa4",
+  "id": "decision-35f6caa4",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:57:57+00:00",
+  "updated_at": "2026-04-06T22:57:57+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-ce3d97da"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "9565cd2fcdd807febc4829891eb255aded81fdbc",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "decision_type": "idea_route_selection",
+  "verdict": "continue",
+  "action": "continue",
+  "summary": "Selected the contract-locked center-gauged single-vacancy V_B repaired-pilot line as the active handoff route into experiment.",
+  "reason": "After the repaired-pilot smoke exposed that single-vacancy placement still falls back to random selection unless single_vacancy_mode is written explicitly, the final child line idea-675c4b98 dominates because it removes that ambiguity cheaply while preserving the accepted sw_bn_like_single comparison surface, the recovered literature neighborhood, and the existing repaired-pilot execution path.",
+  "chosen_option": {
+    "id": "route_a_contract_locked_center_gauged_single_vacancy_vb",
+    "title": "Contract-locked center-gauged single-vacancy V_B repaired-pilot line",
+    "why": "Best fit to the accepted baseline contract and the strongest immediate path to a clean first scientific repaired pilot."
+  },
+  "alternatives": [
+    {
+      "id": "route_b_direct_handoff_from_idea_32fa3d35",
+      "status": "deferred",
+      "reason_not_chosen": "Useful as the foundation, but too implicit as the direct launch target because it still mixes confound diagnosis with the main experiment object."
+    },
+    {
+      "id": "route_c_site_policy_sweep_first",
+      "status": "deferred",
+      "reason_not_chosen": "Potentially informative, but it raises cost and blurs the first paper-facing claim before the first clean center-gauged categorical result exists."
+    },
+    {
+      "id": "route_d_true_kinetics_or_charge_state_extension_first",
+      "status": "rejected",
+      "reason_not_chosen": "Current code and evidence do not yet support that executable contract honestly enough for the next measured step."
+    }
+  ],
+  "main_risk": "Even with the contract lock-in, the first scientific repaired pilot may still show placement sensitivity or only ambiguous improvement, which would require a follow-up analysis campaign or claim downgrade.",
+  "next_anchor": "experiment",
+  "next_skill": "experiment",
+  "evidence_paths": [
+    "artifacts/idea/literature_survey.md",
+    "memory/ideas/idea-675c4b98/idea.md",
+    "experiments/main/pilot-hbn-extep-repaired-001/scripts/repaired_pilot_contract.py",
+    "experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/config.normalized.json",
+    "experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/hbn_defect_centers.txt",
+    "baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+    "paper/outlines/candidates/outline-004.json"
+  ],
+  "comment": "Idea stage closed on the contract-locked child line; experiment should now write through single_vacancy_mode=paired_center_gauge and finalize smoke/fallback/full-run planning.",
+  "run_id": "run-ce3d97da",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:90bca8db613817be3a143f10df1431049552e162b92448860d1545b56d4ba8d4",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "After the repaired-pilot smoke exposed that single-vacancy placement still falls back to random selection unless single_vacancy_mode is written explicitly, the final child line idea-675c4b98 dominates because it removes that ambiguity cheaply while preserving the accepted sw_bn_like_single comparison surface, the recovered literature neighborhood, and the existing repaired-pilot execution path.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-35f6caa4",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

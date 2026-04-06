@@ -2,7 +2,7 @@
 
 ## Identity
 
-- idea id: `idea-32fa3d35`
+- idea id: `idea-675c4b98`
 - stage: `experiment-prep`
 - next planned run id: `pending` (`repaired pilot` on the center-gauged categorical one-event V_B line is not launched yet)
 
