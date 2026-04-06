@@ -1,0 +1,449 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-ea9b1fd3 ts=2026-04-06T17:12:29+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 2, "stream": "stdout", "line": "from __future__ import annotations", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 3, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 4, "stream": "stdout", "line": "import json", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 5, "stream": "stdout", "line": "import os", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 6, "stream": "stdout", "line": "from pathlib import Path", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 7, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 8, "stream": "stdout", "line": "import matplotlib.pyplot as plt", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 9, "stream": "stdout", "line": "import numpy as np", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 10, "stream": "stdout", "line": "from scipy.spatial import cKDTree", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 11, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 12, "stream": "stdout", "line": "from multiscale_modules.structure_generation.BinaryVoronoiDensityField2D import (", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 13, "stream": "stdout", "line": "    BinaryVoronoiDensityField2D,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 14, "stream": "stdout", "line": ")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 15, "stream": "stdout", "line": "from multiscale_modules.structure_generation.LargeScaleVoronoiGenerator import (", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 16, "stream": "stdout", "line": "    LargeScaleVoronoiGenerator,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 17, "stream": "stdout", "line": ")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 18, "stream": "stdout", "line": "from multiscale_modules.workflow.DataReader import DataReader", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 19, "stream": "stdout", "line": "from multiscale_modules.xpfc.HBNXPFCModel_POC import HBNXPFCModelPOC", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 20, "stream": "stdout", "line": "from multiscale_modules.xpfc.Nondimensionalizer import Nondimensionalizer", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 21, "stream": "stdout", "line": "from utils.common import _shift_and_rescale_real", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 22, "stream": "stdout", "line": "from utils.utils import (", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 23, "stream": "stdout", "line": "    evaluate_structure_changes,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 24, "stream": "stdout", "line": "    save_binary_physical_fields_as_lammps_data,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 25, "stream": "stdout", "line": "    visualize_atoms_2d,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 26, "stream": "stdout", "line": ")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 27, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 28, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 29, "stream": "stdout", "line": "class HBNSimulation:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 30, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 31, "stream": "stdout", "line": "    Minimal h-BN binary XPFC proof-of-concept simulation.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 32, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 33, "stream": "stdout", "line": "    Current scope:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 34, "stream": "stdout", "line": "    - typed atomistic input", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 35, "stream": "stdout", "line": "    - binary Voronoi mapping -> (n0, eta0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 36, "stream": "stdout", "line": "    - structural XPFC on total density n", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 37, "stream": "stdout", "line": "    - chemistry field eta frozen or lightly smoothed", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 38, "stream": "stdout", "line": "    - typed atomistic reconstruction using eta sign", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 39, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 40, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 41, "stream": "stdout", "line": "    def __init__(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 42, "stream": "stdout", "line": "        self,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 43, "stream": "stdout", "line": "        structure_file: str,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 44, "stream": "stdout", "line": "        defect_file: str,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 45, "stream": "stdout", "line": "        output_dir: str = \"./output\",", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 46, "stream": "stdout", "line": "        simulation_overrides: dict | None = None,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 47, "stream": "stdout", "line": "    ):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 48, "stream": "stdout", "line": "        self.structure_file = structure_file", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 49, "stream": "stdout", "line": "        self.defect_file = defect_file", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 50, "stream": "stdout", "line": "        self.output_dir = output_dir", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 51, "stream": "stdout", "line": "        self.reader = DataReader(structure_file, defect_file)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 52, "stream": "stdout", "line": "        os.makedirs(self.output_dir, exist_ok=True)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 53, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 54, "stream": "stdout", "line": "        self.GRID_PARAMS = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 55, "stream": "stdout", "line": "            \"nx_long_edge\": 512,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 56, "stream": "stdout", "line": "            \"boundary_method\": \"alpha_shape\",", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 57, "stream": "stdout", "line": "            \"alpha_shape_scale\": 0.72,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 58, "stream": "stdout", "line": "            \"boundary_margin_factor\": 1.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 59, "stream": "stdout", "line": "        }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 60, "stream": "stdout", "line": "        self.XPFC_PARAMS = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 61, "stream": "stdout", "line": "            \"X\": 2.5,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 62, "stream": "stdout", "line": "            \"m\": 3,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 63, "stream": "stdout", "line": "            \"eta\": 0.25,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 64, "stream": "stdout", "line": "            \"chi\": 0.5,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 65, "stream": "stdout", "line": "            \"r0_a0_ratio\": 1.22604,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 66, "stream": "stdout", "line": "            \"peak_target\": 0.98,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 67, "stream": "stdout", "line": "            \"mean_target\": 0.18,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 68, "stream": "stdout", "line": "            \"constraint_weight\": 0.01,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 69, "stream": "stdout", "line": "            \"a0\": 1.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 70, "stream": "stdout", "line": "            \"R\": 4 * np.pi / np.sqrt(3) * 1.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 71, "stream": "stdout", "line": "            \"eta_evolution_mode\": \"frozen\",", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 72, "stream": "stdout", "line": "            \"eta_diffusivity\": 0.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 73, "stream": "stdout", "line": "            \"eta_constraint_weight\": 0.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 74, "stream": "stdout", "line": "        }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 75, "stream": "stdout", "line": "        self.VORONOI_PARAMS = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 76, "stream": "stdout", "line": "            \"sigma_normal\": 0.005,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 77, "stream": "stdout", "line": "            \"sigma_defect\": 0.002,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 78, "stream": "stdout", "line": "            \"w_normal\": 1.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 79, "stream": "stdout", "line": "            \"w_defect\": 2.5,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 80, "stream": "stdout", "line": "            \"defect_radius\": 0.012,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 81, "stream": "stdout", "line": "        }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 82, "stream": "stdout", "line": "        self.EVOLUTION_PARAMS = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 83, "stream": "stdout", "line": "            \"dt\": 1e-7,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 84, "stream": "stdout", "line": "            \"steps\": 20000,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 85, "stream": "stdout", "line": "            \"scheme\": \"semi-implicit\",", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 86, "stream": "stdout", "line": "            \"mobility\": 1.0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 87, "stream": "stdout", "line": "            \"save_every\": 200,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 88, "stream": "stdout", "line": "            \"verbose\": True,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 89, "stream": "stdout", "line": "            \"activate_C3_step\": 0,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 90, "stream": "stdout", "line": "        }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 91, "stream": "stdout", "line": "        self.LAMMPS_PARAMS = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 92, "stream": "stdout", "line": "            \"boron_atom_type\": 1,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 93, "stream": "stdout", "line": "            \"nitrogen_atom_type\": 2,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 94, "stream": "stdout", "line": "            \"atom_type_masses\": {1: 10.81, 2: 14.007},", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 95, "stream": "stdout", "line": "            \"margin\": 10,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 96, "stream": "stdout", "line": "        }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 97, "stream": "stdout", "line": "        self.PLOT_PARAMS = {\"figsize\": (20, 20)}", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 98, "stream": "stdout", "line": "        self._apply_overrides(simulation_overrides or {})", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 99, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 100, "stream": "stdout", "line": "    @staticmethod", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 101, "stream": "stdout", "line": "    def _update_params(target: dict, updates: dict) -> None:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 102, "stream": "stdout", "line": "        for key, value in updates.items():", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 103, "stream": "stdout", "line": "            target[key] = value", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 104, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 105, "stream": "stdout", "line": "    def _apply_overrides(self, overrides: dict) -> None:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 106, "stream": "stdout", "line": "        if not overrides:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 107, "stream": "stdout", "line": "            return", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 108, "stream": "stdout", "line": "        self._update_params(self.GRID_PARAMS, overrides.get(\"grid\", {}))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 109, "stream": "stdout", "line": "        self._update_params(self.XPFC_PARAMS, overrides.get(\"xpfc\", {}))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 110, "stream": "stdout", "line": "        self._update_params(self.VORONOI_PARAMS, overrides.get(\"voronoi\", {}))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 111, "stream": "stdout", "line": "        self._update_params(self.EVOLUTION_PARAMS, overrides.get(\"evolution\", {}))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 112, "stream": "stdout", "line": "        self._update_params(self.LAMMPS_PARAMS, overrides.get(\"lammps\", {}))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 113, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 114, "stream": "stdout", "line": "    def load_data(self):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 115, "stream": "stdout", "line": "        try:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 116, "stream": "stdout", "line": "            atom_records = self.reader.read_structure_atoms(include_types=True)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 117, "stream": "stdout", "line": "            if atom_records:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 118, "stream": "stdout", "line": "                atom_ids, atom_types, xs, ys, zs = zip(*atom_records)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 119, "stream": "stdout", "line": "                self.atom_ids = np.asarray(atom_ids, dtype=int)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 120, "stream": "stdout", "line": "                self.atom_types = np.asarray(atom_types, dtype=int)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 121, "stream": "stdout", "line": "                self.atoms = [(float(x), float(y), float(z)) for x, y, z in zip(xs, ys, zs)]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 122, "stream": "stdout", "line": "            else:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 123, "stream": "stdout", "line": "                raise ValueError(\"No typed atoms found in structure file\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 124, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 125, "stream": "stdout", "line": "            defect_path = Path(self.defect_file)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 126, "stream": "stdout", "line": "            if defect_path.exists():", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 127, "stream": "stdout", "line": "                self.defects_centers = self.reader.read_defect_centers()", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 128, "stream": "stdout", "line": "            else:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 129, "stream": "stdout", "line": "                self.defects_centers = []", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 130, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 131, "stream": "stdout", "line": "            self.rho_surf = self.reader.compute_atomic_surface_density(margin=0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 132, "stream": "stdout", "line": "            self.x_bounds, self.y_bounds = self.reader.compute_bounds_from_structure(margin=0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 133, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 134, "stream": "stdout", "line": "            print(f\"h-BN surface density: {self.rho_surf:.4e} atoms/Å²\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 135, "stream": "stdout", "line": "            print(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 136, "stream": "stdout", "line": "                f\"Atom count: {len(self.atoms)}, unique types: {sorted(set(self.atom_types.tolist()))}, \"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 137, "stream": "stdout", "line": "                f\"defect centers: {len(self.defects_centers)}\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 138, "stream": "stdout", "line": "            )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 139, "stream": "stdout", "line": "            return True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 140, "stream": "stdout", "line": "        except Exception as exc:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 141, "stream": "stdout", "line": "            print(f\"h-BN data load failed: {exc}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 142, "stream": "stdout", "line": "            return False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 143, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 144, "stream": "stdout", "line": "    def visualize_atoms(self):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 145, "stream": "stdout", "line": "        try:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 146, "stream": "stdout", "line": "            visualize_atoms_2d(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 147, "stream": "stdout", "line": "                self.atoms,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 148, "stream": "stdout", "line": "                **self.PLOT_PARAMS,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 149, "stream": "stdout", "line": "                save_path=f\"{self.output_dir}/atoms_2d.png\",", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 150, "stream": "stdout", "line": "            )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 151, "stream": "stdout", "line": "            return True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 152, "stream": "stdout", "line": "        except Exception as exc:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 153, "stream": "stdout", "line": "            print(f\"h-BN atom visualization failed: {exc}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 154, "stream": "stdout", "line": "            return False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 155, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 156, "stream": "stdout", "line": "    def nondimensionalize(self):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 157, "stream": "stdout", "line": "        try:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 158, "stream": "stdout", "line": "            self.nd = Nondimensionalizer(self.x_bounds, self.y_bounds)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 159, "stream": "stdout", "line": "            self.atoms_nd = self.nd.nondimensionalize_coords(self.atoms)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 160, "stream": "stdout", "line": "            self.Lx_nd, self.Ly_nd = self.nd.Lx_nd, self.nd.Ly_nd", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 161, "stream": "stdout", "line": "            self.defects_nd = self.nd.nondimensionalize_2d(self.defects_centers)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 162, "stream": "stdout", "line": "            print(f\"h-BN nondimensional extents: x=[0,{self.Lx_nd}], y=[0,{self.Ly_nd}]\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 163, "stream": "stdout", "line": "            return True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 164, "stream": "stdout", "line": "        except Exception as exc:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 165, "stream": "stdout", "line": "            print(f\"h-BN nondimensionalization failed: {exc}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 166, "stream": "stdout", "line": "            return False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 167, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 168, "stream": "stdout", "line": "    def setup_grid(self):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 169, "stream": "stdout", "line": "        self.NX = int(self.GRID_PARAMS[\"nx_long_edge\"])", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 170, "stream": "stdout", "line": "        if self.Lx_nd >= self.Ly_nd:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 171, "stream": "stdout", "line": "            self.NY = int(round(self.NX * self.Ly_nd / self.Lx_nd))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 172, "stream": "stdout", "line": "        else:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 173, "stream": "stdout", "line": "            self.NY = int(round(self.NX * self.Lx_nd / self.Ly_nd))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 174, "stream": "stdout", "line": "        self.NY += self.NY % 2", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 175, "stream": "stdout", "line": "        self.dx = (", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 176, "stream": "stdout", "line": "            self.Lx_nd / (self.NX - 1)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 177, "stream": "stdout", "line": "            if self.Lx_nd >= self.Ly_nd", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 178, "stream": "stdout", "line": "            else self.Ly_nd / (self.NY - 1)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 179, "stream": "stdout", "line": "        )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 180, "stream": "stdout", "line": "        print(f\"h-BN grid = {self.NX}x{self.NY}, dx={self.dx:.4e}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 181, "stream": "stdout", "line": "        return True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 182, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 183, "stream": "stdout", "line": "    def compute_binary_voronoi_density(self):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 184, "stream": "stdout", "line": "        try:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 185, "stream": "stdout", "line": "            vor_gen = LargeScaleVoronoiGenerator(self.atoms_nd, scale_factor=1)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 186, "stream": "stdout", "line": "            points_nd = np.asarray(self.atoms_nd)[:, :2]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 187, "stream": "stdout", "line": "            if points_nd.shape[0] >= 4:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 188, "stream": "stdout", "line": "                tree = cKDTree(points_nd)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 189, "stream": "stdout", "line": "                dists, _ = tree.query(points_nd, k=2)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 190, "stream": "stdout", "line": "                d_nn = float(np.median(dists[:, 1]))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 191, "stream": "stdout", "line": "                alpha = float(self.GRID_PARAMS.get(\"alpha_shape_scale\", 0.72)) / max(d_nn, 1e-6)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 192, "stream": "stdout", "line": "                margin = float(self.GRID_PARAMS.get(\"boundary_margin_factor\", 1.0)) * d_nn", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 193, "stream": "stdout", "line": "                vor_gen.create_bounding_polygon(method=\"alpha_shape\", alpha=alpha, margin=margin)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 194, "stream": "stdout", "line": "            else:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 195, "stream": "stdout", "line": "                vor_gen.create_bounding_polygon(method=\"convex_hull\", margin=0.0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 196, "stream": "stdout", "line": "            vor_gen.create_clipped_voronoi_with_bounding_polygon(finite_radius=100.0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 197, "stream": "stdout", "line": "            cell_polygons = vor_gen.export_cell_polygons(normalize=True)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 198, "stream": "stdout", "line": "            if not cell_polygons:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 199, "stream": "stdout", "line": "                raise RuntimeError(\"Voronoi polygons are empty after clipping\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 200, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 201, "stream": "stdout", "line": "            polygon_indices = sorted(cell_polygons.keys())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 202, "stream": "stdout", "line": "            points_for_polygons = np.asarray(self.atoms_nd)[polygon_indices]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 203, "stream": "stdout", "line": "            atom_types_for_polygons = self.atom_types[np.asarray(polygon_indices, dtype=int)]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 204, "stream": "stdout", "line": "            ordered_polygons = {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 205, "stream": "stdout", "line": "                idx: cell_polygons[point_idx]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 206, "stream": "stdout", "line": "                for idx, point_idx in enumerate(polygon_indices)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 207, "stream": "stdout", "line": "            }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 208, "stream": "stdout", "line": "            self.binary_voronoi_density = BinaryVoronoiDensityField2D(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 209, "stream": "stdout", "line": "                points_for_polygons,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 210, "stream": "stdout", "line": "                atom_types_for_polygons,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 211, "stream": "stdout", "line": "                ordered_polygons,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 212, "stream": "stdout", "line": "                nx=self.NX,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 213, "stream": "stdout", "line": "                ny=self.NY,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 214, "stream": "stdout", "line": "                defect_centers=self.defects_nd,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 215, "stream": "stdout", "line": "                strict_gaussian_norm=True,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 216, "stream": "stdout", "line": "                x_bounds=(0, self.Lx_nd),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 217, "stream": "stdout", "line": "                y_bounds=(0, self.Ly_nd),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 218, "stream": "stdout", "line": "                **self.VORONOI_PARAMS,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 219, "stream": "stdout", "line": "            )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 220, "stream": "stdout", "line": "            self.binary_voronoi_density.compute_density_fields_fast()", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 221, "stream": "stdout", "line": "            self.binary_voronoi_density.visualize_total_density_field(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 222, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 223, "stream": "stdout", "line": "__CUT__", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 224, "stream": "stdout", "line": "from __future__ import annotations", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 225, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 226, "stream": "stdout", "line": "import json", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 227, "stream": "stdout", "line": "import hashlib", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 228, "stream": "stdout", "line": "import math", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 229, "stream": "stdout", "line": "import os", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 230, "stream": "stdout", "line": "import re", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 231, "stream": "stdout", "line": "import shutil", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 232, "stream": "stdout", "line": "import subprocess", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 233, "stream": "stdout", "line": "from dataclasses import asdict, dataclass", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 234, "stream": "stdout", "line": "from pathlib import Path", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 235, "stream": "stdout", "line": "from typing import Dict, Iterable, List, Mapping, Sequence", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 236, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 237, "stream": "stdout", "line": "import numpy as np", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 238, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 239, "stream": "stdout", "line": "from rw_lab.lammps_data import Atom, AtomType, LammpsData, SimBox", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 240, "stream": "stdout", "line": "from testing.tensile.tensile_analysis import TensileAnalyzer", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 241, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 242, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 243, "stream": "stdout", "line": "@dataclass(frozen=True)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 244, "stream": "stdout", "line": "class HBNExTePBackendSettings:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 245, "stream": "stdout", "line": "    b_n_bond_length: float = 1.446", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 246, "stream": "stdout", "line": "    cell_numbers: tuple[int, int] = (30, 30)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 247, "stream": "stdout", "line": "    box_buffer_xy: float = 5.0", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 248, "stream": "stdout", "line": "    z_half_span: float = 20.0", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 249, "stream": "stdout", "line": "    geometry_builder: str = \"true_hbn_supercell_builder\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 250, "stream": "stdout", "line": "    match_graphene_reference_extent: bool = False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 251, "stream": "stdout", "line": "    graphene_reference_data: str = \"src/pristine_graphene_reference/graphene_minimized.data\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 252, "stream": "stdout", "line": "    random_seed: int = 42", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 253, "stream": "stdout", "line": "    edge_width: float = 5.0", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 254, "stream": "stdout", "line": "    tensile_protocol: str = \"dynamic_grip_pull\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 255, "stream": "stdout", "line": "    tensile_temperature_k: float = 5.0", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 256, "stream": "stdout", "line": "    tensile_timestep_ps: float = 0.001", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 257, "stream": "stdout", "line": "    tensile_erate: float = 0.0002", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 258, "stream": "stdout", "line": "    tensile_pre_relax_steps: int = 10000", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 259, "stream": "stdout", "line": "    tensile_pre_pull_equil_steps: int = 5000", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 260, "stream": "stdout", "line": "    tensile_steps: int = 1000000", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 261, "stream": "stdout", "line": "    tensile_total_strain: float = 0.20", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 262, "stream": "stdout", "line": "    tensile_quasistatic_increments: int = 400", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 263, "stream": "stdout", "line": "    thickness_angstrom: float = 3.33", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 264, "stream": "stdout", "line": "    lammps_executable: str = \"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 265, "stream": "stdout", "line": "    mpi_ranks: int = 1", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 266, "stream": "stdout", "line": "    omp_threads: int = 1", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 267, "stream": "stdout", "line": "    use_omp_package: bool = False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 268, "stream": "stdout", "line": "    require_bn_extep: bool = True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 269, "stream": "stdout", "line": "    use_xpfc_poc: bool = False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 270, "stream": "stdout", "line": "    xpfc_output_subdir: str = \"xpfc_poc\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 271, "stream": "stdout", "line": "    xpfc_structure_filename: str = \"hbn_reconstructed_from_xpfc.data\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 272, "stream": "stdout", "line": "    xpfc_simulation_overrides: dict | None = None", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 273, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 274, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 275, "stream": "stdout", "line": "_PRISTINE_REFERENCE_CACHE: Dict[str, Dict[str, float | int | str | bool]] = {}", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 276, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 277, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 278, "stream": "stdout", "line": "def _project_root() -> Path:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 279, "stream": "stdout", "line": "    return Path(__file__).resolve().parents[3]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 280, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 281, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 282, "stream": "stdout", "line": "def _canonical_bn_extep() -> Path:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 283, "stream": "stdout", "line": "    return _project_root() / \"src\" / \"lammps_scripts\" / \"BN.extep\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 284, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 285, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 286, "stream": "stdout", "line": "def _find_lammps_executable(explicit: str = \"\") -> str:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 287, "stream": "stdout", "line": "    if explicit:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 288, "stream": "stdout", "line": "        return explicit", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 289, "stream": "stdout", "line": "    for candidate in (\"lmp_serial\", \"lmp_mpi\", \"lmp\"):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 290, "stream": "stdout", "line": "        resolved = shutil.which(candidate)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 291, "stream": "stdout", "line": "        if resolved:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 292, "stream": "stdout", "line": "            return resolved", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 293, "stream": "stdout", "line": "    raise FileNotFoundError(\"No LAMMPS executable found (checked lmp_serial, lmp_mpi, lmp)\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 294, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 295, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 296, "stream": "stdout", "line": "def _sanitize_extep_text(text: str) -> str:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 297, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 298, "stream": "stdout", "line": "    Normalize Fortran-style floating-point exponents (d/D) to e/E.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 299, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 300, "stream": "stdout", "line": "    Some distributed BN.extep copies use literals like `0.0d0`, while the local", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 301, "stream": "stdout", "line": "    LAMMPS ExTeP parser expects standard `e` notation.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 302, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 303, "stream": "stdout", "line": "    return re.sub(r\"(?<=[\\d.])[dD](?=[+-]?\\d)\", \"e\", text)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 304, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 305, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 306, "stream": "stdout", "line": "def _write_sanitized_bn_extep(case_dir: Path, source_file: Path) -> Path:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 307, "stream": "stdout", "line": "    target_file = case_dir / \"BN.extep\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 308, "stream": "stdout", "line": "    sanitized = _sanitize_extep_text(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 309, "stream": "stdout", "line": "        source_file.read_text(encoding=\"utf-8\", errors=\"ignore\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 310, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 311, "stream": "stdout", "line": "    target_file.write_text(sanitized, encoding=\"utf-8\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 312, "stream": "stdout", "line": "    return target_file", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 313, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 314, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 315, "stream": "stdout", "line": "def _largest_remainder_counts(total: int, fractions: Mapping[str, float]) -> Dict[str, int]:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 316, "stream": "stdout", "line": "    if total <= 0:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 317, "stream": "stdout", "line": "        return {key: 0 for key in fractions}", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 318, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 319, "stream": "stdout", "line": "    normalized = dict(fractions)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 320, "stream": "stdout", "line": "    raw = {key: normalized[key] * total for key in normalized}", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 321, "stream": "stdout", "line": "    counts = {key: int(math.floor(value)) for key, value in raw.items()}", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 322, "stream": "stdout", "line": "    remainder = total - sum(counts.values())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 323, "stream": "stdout", "line": "    ranked = sorted(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 324, "stream": "stdout", "line": "        normalized.keys(),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 325, "stream": "stdout", "line": "        key=lambda key: raw[key] - counts[key],", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 326, "stream": "stdout", "line": "        reverse=True,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 327, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 328, "stream": "stdout", "line": "    for key in ranked[:remainder]:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 329, "stream": "stdout", "line": "        counts[key] += 1", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 330, "stream": "stdout", "line": "    return counts", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 331, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 332, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 333, "stream": "stdout", "line": "def _read_lammps_atomic_coords(data_file: Path) -> np.ndarray:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 334, "stream": "stdout", "line": "    atoms: List[tuple[float, float, float]] = []", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 335, "stream": "stdout", "line": "    in_atoms = False", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 336, "stream": "stdout", "line": "    for line in data_file.read_text(encoding=\"utf-8\", errors=\"ignore\").splitlines():", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 337, "stream": "stdout", "line": "        stripped = line.strip()", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 338, "stream": "stdout", "line": "        if stripped.startswith(\"Atoms\"):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 339, "stream": "stdout", "line": "            in_atoms = True", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 340, "stream": "stdout", "line": "            continue", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 341, "stream": "stdout", "line": "        if not in_atoms or not stripped:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 342, "stream": "stdout", "line": "            continue", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 343, "stream": "stdout", "line": "        if stripped.startswith(\"Velocities\") or stripped.startswith(\"Bonds\"):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 344, "stream": "stdout", "line": "            break", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 345, "stream": "stdout", "line": "        parts = stripped.split()", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 346, "stream": "stdout", "line": "        if len(parts) >= 5:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 347, "stream": "stdout", "line": "            try:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 348, "stream": "stdout", "line": "                atoms.append((float(parts[2]), float(parts[3]), float(parts[4])))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 349, "stream": "stdout", "line": "            except ValueError:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 350, "stream": "stdout", "line": "                continue", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 351, "stream": "stdout", "line": "    if not atoms:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 352, "stream": "stdout", "line": "        raise ValueError(f\"Failed to parse atomic coordinates from {data_file}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 353, "stream": "stdout", "line": "    return np.asarray(atoms, dtype=float)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 354, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 355, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 356, "stream": "stdout", "line": "def _reference_graphene_extent(reference_file: Path) -> tuple[float, float] | None:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 357, "stream": "stdout", "line": "    if not reference_file.exists():", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 358, "stream": "stdout", "line": "        return None", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 359, "stream": "stdout", "line": "    coords = _read_lammps_atomic_coords(reference_file)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 360, "stream": "stdout", "line": "    x_extent = float(coords[:, 0].max() - coords[:, 0].min())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 361, "stream": "stdout", "line": "    y_extent = float(coords[:, 1].max() - coords[:, 1].min())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 362, "stream": "stdout", "line": "    return x_extent, y_extent", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 363, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 364, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 365, "stream": "stdout", "line": "def _rotation_matrix_2d(angle_degrees: float) -> np.ndarray:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 366, "stream": "stdout", "line": "    theta = math.radians(float(angle_degrees))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 367, "stream": "stdout", "line": "    return np.asarray(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 368, "stream": "stdout", "line": "        [", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 369, "stream": "stdout", "line": "            [math.cos(theta), -math.sin(theta)],", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 370, "stream": "stdout", "line": "            [math.sin(theta), math.cos(theta)],", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 371, "stream": "stdout", "line": "        ],", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 372, "stream": "stdout", "line": "        dtype=float,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 373, "stream": "stdout", "line": "    )", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 374, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 375, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 376, "stream": "stdout", "line": "def _count_low_coord_atoms(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 377, "stream": "stdout", "line": "    positions: np.ndarray,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 378, "stream": "stdout", "line": "    atom_types: np.ndarray,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 379, "stream": "stdout", "line": "    *,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 380, "stream": "stdout", "line": "    cutoff: float,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 381, "stream": "stdout", "line": ") -> dict[str, int]:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 382, "stream": "stdout", "line": "    degrees = _hetero_neighbor_degrees(positions, atom_types, cutoff=cutoff)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 383, "stream": "stdout", "line": "    return {", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 384, "stream": "stdout", "line": "        \"degree_lt_2\": int(np.sum(degrees < 2)),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 385, "stream": "stdout", "line": "        \"degree_1\": int(np.sum(degrees == 1)),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 386, "stream": "stdout", "line": "        \"degree_2\": int(np.sum(degrees == 2)),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 387, "stream": "stdout", "line": "        \"degree_3\": int(np.sum(degrees == 3)),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 388, "stream": "stdout", "line": "    }", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 389, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 390, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 391, "stream": "stdout", "line": "def _build_true_hbn_supercell_builder(", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 392, "stream": "stdout", "line": "    *,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 393, "stream": "stdout", "line": "    b_n_bond_length: float,", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 394, "stream": "stdout", "line": "    cell_numbers: tuple[int, int],", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 395, "stream": "stdout", "line": ") -> tuple[np.ndarray, np.ndarray, dict[str, float]]:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 396, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 397, "stream": "stdout", "line": "    Build a true h-BN finite strip from an h-BN supercell, rather than reusing", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 398, "stream": "stdout", "line": "    the graphene geometry template.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 399, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 400, "stream": "stdout", "line": "    Construction strategy:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 401, "stream": "stdout", "line": "    - start from the exact h-BN honeycomb primitive lattice", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 402, "stream": "stdout", "line": "    - rotate into an armchair-like tensile orientation", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 403, "stream": "stdout", "line": "    - crop a rectangular specimen whose extent is controlled by `cell_numbers`", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 404, "stream": "stdout", "line": "    - remove only pathological degree<2 atoms introduced by the crop", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 405, "stream": "stdout", "line": "    \"\"\"", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 406, "stream": "stdout", "line": "    nx, ny = cell_numbers", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 407, "stream": "stdout", "line": "    if nx <= 0 or ny <= 0:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 408, "stream": "stdout", "line": "        raise ValueError(f\"cell_numbers must be positive, got {cell_numbers}\")", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 409, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 410, "stream": "stdout", "line": "    a_bn = float(b_n_bond_length)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 411, "stream": "stdout", "line": "    lattice_constant = math.sqrt(3.0) * a_bn", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 412, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 413, "stream": "stdout", "line": "    primitive_a1 = np.array([math.sqrt(3.0) * a_bn, 0.0, 0.0], dtype=float)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 414, "stream": "stdout", "line": "    primitive_a2 = np.array([0.5 * math.sqrt(3.0) * a_bn, 1.5 * a_bn, 0.0], dtype=float)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 415, "stream": "stdout", "line": "    basis = [", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 416, "stream": "stdout", "line": "        (np.array([0.0, 0.0, 0.0], dtype=float), 1),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 417, "stream": "stdout", "line": "        (np.array([0.5 * math.sqrt(3.0) * a_bn, 0.5 * a_bn, 0.0], dtype=float), 2),", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 418, "stream": "stdout", "line": "    ]", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 419, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 420, "stream": "stdout", "line": "    target_lx = 3.0 * a_bn * nx", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 421, "stream": "stdout", "line": "    target_ly = math.sqrt(3.0) * a_bn * ny", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 422, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 423, "stream": "stdout", "line": "    # Generate a larger pristine supercell, then crop a clean finite strip.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 424, "stream": "stdout", "line": "    pad = max(nx, ny) + 4", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 425, "stream": "stdout", "line": "    coords: list[np.ndarray] = []", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 426, "stream": "stdout", "line": "    types: list[int] = []", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 427, "stream": "stdout", "line": "    for i in range(-pad, nx + pad):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 428, "stream": "stdout", "line": "        for j in range(-pad, ny + pad):", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 429, "stream": "stdout", "line": "            origin = i * primitive_a1 + j * primitive_a2", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 430, "stream": "stdout", "line": "            for basis_atom, atom_type in basis:", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 431, "stream": "stdout", "line": "                coords.append(origin + basis_atom)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 432, "stream": "stdout", "line": "                types.append(int(atom_type))", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 433, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 434, "stream": "stdout", "line": "    positions = np.asarray(coords, dtype=float)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 435, "stream": "stdout", "line": "    atom_types = np.asarray(types, dtype=int)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 436, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 437, "stream": "stdout", "line": "    # Rotate so the left/right tensile edges are armchair-like rather than the", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 438, "stream": "stdout", "line": "    # old graphene-template inherited boundary chain.", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 439, "stream": "stdout", "line": "    rotation = _rotation_matrix_2d(90.0)", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 440, "stream": "stdout", "line": "    positions[:, :2] = positions[:, :2] @ rotation.T", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 441, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 442, "stream": "stdout", "line": "    x_center = 0.5 * float(positions[:, 0].min() + positions[:, 0].max())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 443, "stream": "stdout", "line": "    y_center = 0.5 * float(positions[:, 1].min() + positions[:, 1].max())", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 444, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 445, "stream": "stdout", "line": "__CUT2__", "timestamp": "2026-04-06T17:12:29+00:00"}
+{"seq": 446, "stream": "stdout", "line": "749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6\tHEAD", "timestamp": "2026-04-06T17:12:30+00:00"}
+{"seq": 447, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:30+00:00"}
+{"seq": 448, "stream": "stdout", "line": "__CUT3__", "timestamp": "2026-04-06T17:12:30+00:00"}
+{"seq": 449, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-ea9b1fd3 ts=2026-04-06T17:12:31+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T17:12:31+00:00"}

@@ -1,0 +1,43 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-0827edd3 ts=2026-04-06T17:12:56+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+# State Audit Template
+
+## Intake Summary
+
+- launch mode:
+- custom profile:
+- user intent:
+- recommended next anchor:
+
+## Asset Matrix
+
+| Area | Current asset | Trust level | Why | Missing proof | Recommended action |
+| --- | --- | --- | --- | --- | --- |
+| Baseline |  |  |  |  |  |
+| Main experiment |  |  |  |  |  |
+| Analysis |  |  |  |  |  |
+| Draft / paper |  |  |  |  |  |
+| Review package |  |  |  |  |  |
+| Git / branches |  |  |  |  |  |
+
+## Reusable Assets
+
+- baseline:
+- metrics:
+- figures:
+- draft sections:
+- review materials:
+
+## Conflicts / Unknowns
+
+- conflicting baseline/result state:
+- unclear provenance:
+- missing metric contract:
+- stale draft risk:
+
+## Route Recommendation
+
+- next anchor:
+- why now:
+- what should not be repeated:
+- what still needs verification:
+__DS_BASH_STATUS__ status=completed bash_id=bash-0827edd3 ts=2026-04-06T17:12:57+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

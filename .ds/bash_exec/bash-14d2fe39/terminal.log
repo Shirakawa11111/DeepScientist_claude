@@ -1,0 +1,444 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-14d2fe39 ts=2026-04-06T17:11:39+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+# graphene -> h-BN 迁移缺口表
+
+审计范围:
+- `PROJECT_ROOT=/Users/bojingkai/Desktop/20250612-2`
+- 主代码树: `src/`
+- 镜像/打包副本: `optimization_complete_package/`，可视为历史快照，不是当前主编辑目标
+- 当前活动论文文件:
+  - `src/docs/Development of an Automated Approach to the Design of Material Functions via Precise Control of Lattice Defects.tex`
+  - `src/docs/Supplementary_Information.tex`
+- 重要旧稿分支:
+  - `src/docs/Multi-simulation_paper.tex`
+
+核心结论:
+- 当前 graphene 多尺度框架不是“把晶格常数从 C 改成 h-BN 就能运行”的体系。
+- 最大迁移阻塞有 3 个:
+  1. 整个原子级和 XPFC 逆映射链条默认只有一种原子类型 `C`。
+  2. 缺陷空间是“无化学标签的 sp2 碳网络拓扑缺陷”，没有 B/N 子晶格约束。
+  3. 弯曲刚度、DFT 校准、AIREBO 验证、论文叙述都建立在 graphene/carbon 专属理论上。
+- 因此，`h-BN` 迁移应判断为:
+  - 算法骨架可部分复用；
+  - 科学后端必须大改；
+  - 论文文字与图表基本要重写。
+
+跨模块总览:
+- 可直接复用的主要是“外壳”:
+  - 目录/任务编排
+  - LAMMPS data 读写框架
+  - Voronoi/CIC/FFT 并行基础设施
+  - GP/EHVI/Pareto 的数值优化骨架
+  - 拉伸日志解析和应力应变积分逻辑
+- 必须重写的主要是“物理内核”:
+  - 双组分 B/N 结构生成
+  - B/N 势函数与 LAMMPS 输入
+  - species-aware 缺陷语义
+  - 二元 h-BN XPFC 或等价的双场/带子晶格映射
+  - 碳纳米管/Huckel 弯曲刚度模型
+  - graphene 专属论文与图表叙述
+
+---
+
+## 1. LAMMPS 原子级模拟输入、势函数文件、结构生成器
+
+定位到的主文件:
+- `src/multiscale_modules/workflow/graphene_pipeline.py`
+- `src/multiscale_modules/structure_generation/MaterialStructureDesigner.py`
+- `src/lammps_scripts/minimize.in`
+- `src/lammps_scripts/tensile.in`
+- `src/lammps_scripts/CH.airebo`
+- `src/utils/create_pristine_graphene.py`
+- `src/utils/utils.py`
+- `src/optimization/prepare_pareto_dft_validation.py`
+
+A. 当前哪些代码/公式/假设只适用于单组分 C 网络
+- `graphene_pipeline.py:217-218` 将原子类型硬编码为 `AtomType(1, 12.011)`，注释直接写明“假设所有原子都是碳原子”。
+- `GrapheneSimulation.py:79` 将 XPFC 重建后写回 LAMMPS 的原子质量固定为 `12.011`。
+- `utils.py:397-398` 的 `save_physical_field_as_lammps_data()` 默认 `atom_type=1, mass=12.0`，只能重建单组分。
+- `lammps_scripts/minimize.in:15-16` 与 `tensile.in:27-28` 固定使用 `pair_style airebo` 和 `pair_coeff * * CH.airebo C`。
+- 仓库势函数搜索结果只发现 `CH.airebo` 及其复制品，没有任何 B/N 或 h-BN 势文件。
+- `MaterialStructureDesigner.py:6-35` 以 `a_cc`、4 原子 basis、单一蜂窝几何直接生成 graphene 基底，没有 B/N 交替子晶格。
+- `create_pristine_graphene.py:15-29` 将 pristine 参考样品写死为 graphene，边界默认 `zigzag/armchair`，并用 zero-defect C 网络做基线。
+- `prepare_pareto_dft_validation.py:357-358, 423, 441-448, 528-533` 的 DFT 导出只写 `C` 元素、`C.pbe...UPF`、`SystemLabel graphene`、`graphene_sample_*`。
+
+B. 哪些模块可以直接复用
+- `GrapheneWorkflow` 的任务编排框架可复用，但类名和配置字段需要改名。
+- `rw_lab/lammps_data.py` 的 `Atom/AtomType/LammpsData/SimBox` 数据结构可直接复用。
+- LAMMPS 脚本模板化、结果目录组织、日志保存、样本目录管理可复用。
+- `prepare_pareto_dft_validation.py` 的文件导出骨架可复用，但元素和模板内容必须改。
+
+C. 哪些模块必须重写
+- 势函数与 `pair_coeff` 模板必须重写为 h-BN 的双组分相互作用模型。
+- 结构生成器必须重写为 B/N 交替子晶格，并在 `.data` 文件中写入至少两种 atom type。
+- XPFC 逆映射后的原子写回必须支持 B/N 物种分配，而不是单一 peak -> 单一 `C`。
+- 所有 DFT/QE/SIESTA/VASP 导出模板必须改为 B/N 双元素输入。
+- 所有 `graphene_*` 文件名、`Graphene*` 类名、`CH.airebo` 依赖应系统性替换。
+
+D. 哪些模块只需要参数替换
+- 在完成双组分重写之后，下列数值可以只做参数替换:
+  - 盒子尺寸、真空层厚度、时间步长、最小化容差、应变率、热浴温度
+  - 边界尺寸和左右冻结区域长度
+- `zigzag/armchair` 作为边类型概念本身可保留，但必须建立在 h-BN 子晶格敏感的边终止定义上，而不是当前几何重排逻辑。
+
+E. 哪些地方会影响论文文字与图表表述
+- 主文方法部分关于 `AIREBO`, `CH.airebo`, `C-C bond length`, `graphene` baseline 的文字全部要改。
+- 所有 pristine/reference 图和 caption 中的 graphene、`a_CC=1.421 A`、`3,600 atoms`、`zigzag/armchair graphene` 表述会受影响。
+- DFT 验证图、输入包、附录中的 `Graphene defect validation` 命名也要全部替换。
+
+结论:
+- 该模块不是参数迁移，而是“结构生成 + 势函数 + 物种写回 + DFT 导出”的成套重写。
+
+---
+
+## 2. 缺陷生成与参数化模块
+
+定位到的主文件:
+- `src/multiscale_modules/structure_generation/DislocationDefectAdder.py`
+- `src/multiscale_modules/structure_generation/EdgeTypeAdjuster.py`
+- `src/multiscale_modules/structure_generation/Explicit57BoundaryBuilder.py`
+
+A. 当前哪些代码/公式/假设只适用于单组分 C 网络
+- `DislocationDefectAdder.py:27` 将键长固定为 `self.a_cc = 1.421`。
+- `DislocationDefectAdder.py:38-41` 缺陷类型只支持 `Stone-Wales`, `5_7_single`, `interstitial`。
+- `DislocationDefectAdder.py:148-185` 和多处 `degree == 3` 检查默认理想结构是三配位、无化学标签的 graphene 邻接图。
+- 多处算法通过“同 y 邻居”“同一列/同一行”“配对邻居”来识别可翻转键，例如 `:759-769`, `:1331-1346`, `:1432-1447`；这些是为 graphene 当前坐标构型写的几何启发式。
+- `EdgeTypeAdjuster.py:12-13, 38-59, 71-135` 的边界重排只生成 graphene 风格 `zigzag/armchair` 碳边，没有 B/N 端面区分。
+- 当前缺陷语义是“无化学标签拓扑重连”，对 h-BN 会忽略:
+  - B/N 子晶格奇偶性
+  - B-B / N-N 键的高能代价
+  - B vacancy / N vacancy / antisite / BN divacancy 等化学特异缺陷
+
+B. 哪些模块可以直接复用
+- 缺陷密度和缺陷比例的配置接口可作为新的 h-BN 缺陷参数接口骨架。
+- 邻接图构建、中心筛选、最小缺陷间距、批量缺陷投放、`custom_defect_pattern` 的调度框架可复用。
+- 以 graph 为基础记录 defect centers、输出 `dislocation_positions.txt` 的流程可复用。
+
+C. 哪些模块必须重写
+- `DislocationDefectAdder` 的缺陷定义本身必须重写为 h-BN 合法缺陷集。
+- 所有基于“同 y 配对”和 `a_cc` 的局部几何操作必须改为 species-aware 规则。
+- 邻接图必须带元素标签或子晶格标签，否则会生成物理上不成立的 B-B / N-N 重连。
+- `EdgeTypeAdjuster` 必须重写为 B-edge / N-edge / mixed-edge 可区分的边界生成器。
+- 论文里若继续使用低维参数化，变量也应从 `SW/INT/5-7` 改为 h-BN 真实缺陷族。
+
+D. 哪些模块只需要参数替换
+- 缺陷总密度范围、最小间距、custom pattern 的调度方式可以保留为参数层。
+- 如果 h-BN 仍采用蜂窝二维片层，行列/边方向的“模式名称”可以延续，但其物理语义要重新定义。
+
+E. 哪些地方会影响论文文字与图表表述
+- 主文和 SI 中关于 SW/INT/DD/5-7 的缺陷分类、形成机制、拓扑解释都要重写。
+- 所有“六元环=pristine graphene, 五元环/七元环=SW 或 grain boundary motif”类表述只能部分借用，不能直接照抄到 h-BN。
+- 若 h-BN 使用 vacancy/antisite/divacancy 设计空间，Figure 2、Figure 3、SI Note 1、Note 3、Note 5 的图例和 caption 都会变。
+
+结论:
+- 此模块可复用的是“图算法外壳”，不可复用的是“缺陷物理语义”。
+
+---
+
+## 3. XPFC / continuum-to-atomistic 映射模块
+
+定位到的主文件:
+- `src/multiscale_modules/workflow/GrapheneSimulation.py`
+- `src/multiscale_modules/xpfc/GrapheneXPFCModel.py`
+- `src/multiscale_modules/xpfc/GrapheneXPFCModel_Parallel.py`
+- `src/multiscale_modules/xpfc/Nondimensionalizer.py`
+- `src/multiscale_modules/structure_generation/LargeScaleVoronoiGenerator.py`
+- `src/multiscale_modules/structure_generation/VoronoiDensityField2D.py`
+- `src/utils/utils.py`
+
+A. 当前哪些代码/公式/假设只适用于单组分 C 网络
+- `GrapheneSimulation.py:43-57` 的 XPFC 参数集是 graphene 定标值:
+  - `m = 3`
+  - `r0_a0_ratio = 1.22604`
+  - `eta = 0.25`
+  - `chi = 0.5`
+  - `constraint_weight = 0.01`
+  - `R = 4*pi/sqrt(3)`
+- `GrapheneXPFCModel.py:17-48` 明确是 `GrapheneXPFCModel`，只处理单一标量密度场 `n`。
+- `GrapheneXPFCModel.py:124-142` 的 `C2/C3` kernel 只编码一个六角晶格标量场；它不区分 B 子晶格和 N 子晶格。
+- `GrapheneSimulation.py:79` 和 `utils.py:397-398` 将 XPFC 重建出的原子全部写成单一质量碳原子。
+- `GrapheneSimulation.py:409-410` 的键阈值采用 `1.6 * 1.421`。
+- `GrapheneSimulation.py:530-542` 的成功判据默认为 graphene 工作流，配套论文中还把“99.7% three-fold coordination”当作 graphene 结构保真指标。
+
+最关键的科学缺口:
+- 当前 forward mapping 从 atomistic -> density field 基本可以泛化。
+- 当前 inverse mapping 从 density peaks -> atoms 只能恢复“一个无标签蜂窝点集”，不能恢复 h-BN 所需的 B/N 两子晶格和物种顺序。
+- 这意味着只改 `a0` 或 `r0_a0_ratio` 不能把当前 XPFC 直接变成 h-BN。
+
+B. 哪些模块可以直接复用
+- `Nondimensionalizer.py` 可直接复用。
+- `LargeScaleVoronoiGenerator.py` 的 Voronoi 裁剪逻辑可直接复用。
+- `VoronoiDensityField2D.py` 的 CIC + Gaussian + FFT 卷积基础设施可直接复用。
+- `GrapheneXPFCModel_Parallel.py` 的 FFTW/CuPy 并行加速框架可复用。
+- `DataReader.py` 的结构/缺陷坐标读取框架可复用。
+
+C. 哪些模块必须重写
+- XPFC 核心模型必须改成适用于 h-BN 的 binary / two-sublattice / two-field 版本，或者其他可保留 B/N 标签的 continuum 表述。
+- XPFC 到 atomistic 的逆映射必须重写为 species-aware 重建，而不是单峰值集合。
+- `GrapheneSimulation` 需要改成 material-agnostic 驱动类，并替换所有 graphene 参数、质量、键长、coordination 假设。
+- 论文中所有“GS experimental elastic constants”“graphene symmetry”“m=3 paired kernels preserve graphene sixfold symmetry”的解释都要跟着重写。
+
+D. 哪些模块只需要参数替换
+- 在双组分 XPFC 定义建立之后，下列项可以作为新材料参数替换:
+  - 网格大小
+  - `sigma_normal/sigma_defect`
+  - `w_normal/w_defect`
+  - `dt`, `steps`, `save_every`
+  - `vacuum_threshold_for_mask`
+- 但这些只能算“二次调参”；并不能替代对 model form 的重写。
+
+E. 哪些地方会影响论文文字与图表表述
+- 主文 XPFC 方法段、SI Note 8、有关 `m=3`, `lambda=0.01`, `r0/a0`, graphene 六角对称性的文字要重写。
+- “299/300 atom conservation + 99.7% three-fold coordination” 的验证口径需要改成 h-BN 的 species-aware 口径。
+- XPFC 重建图、evolution 图、结构差分图中的解释不能再默认“peak = carbon atom”。
+
+结论:
+- 原子到连续场的前向映射可较大幅度复用。
+- 连续场到 h-BN 双组分原子的逆映射是根本性重写点。
+
+---
+
+## 4. BO / surrogate / Pareto 搜索模块
+
+定位到的主文件:
+- `src/optimization/optimize_graphene.py`
+- `src/optimization/continue_optimization.py`
+- `src/optimization/acquisition_functions.py`
+- `src/optimization/convergence_monitor.py`
+- `revision_support/04_gp_bo_audit/gp_bo_audit_report.md`
+
+A. 当前哪些代码/公式/假设只适用于单组分 C 网络
+- `optimize_graphene.py:54-145` 和 `continue_optimization.py:301-340` 将设计变量固定为:
+  - `density`
+  - `sw_ratio`
+  - `interstitial_ratio`
+  - 隐含 `five_seven_ratio = 1 - sw_ratio - interstitial_ratio`
+- 参数边界固定为 graphene 当前缺陷族:
+  - `density in [0.01, 0.15]`
+  - `sw_ratio, interstitial_ratio in [0, 0.8]`
+  - `p_57 >= 0.2`
+- `_params_to_config()` 直接把 BO 变量翻译成 graphene workflow 配置和 graphene 缺陷概率。
+- 结果标签、CSV 列名、Pareto 图例、打印文本全部使用 graphene 缺陷语义。
+- 当前论文 Note 9 / Note 10 也把 BO 变量解释为 `SW/INT/DD` 或 `SW/INT/57`。
+
+__CUT__
+# h-BN XPFC / 连续体模块迁移评估与最小重构方案
+
+审计范围:
+- `PROJECT_ROOT=/Users/bojingkai/Desktop/20250612-2`
+- 核心实现文件:
+  - `src/multiscale_modules/workflow/GrapheneSimulation.py`
+  - `src/multiscale_modules/xpfc/GrapheneXPFCModel.py`
+  - `src/multiscale_modules/xpfc/GrapheneXPFCModel_Parallel.py`
+  - `src/multiscale_modules/structure_generation/VoronoiDensityField2D.py`
+  - `src/multiscale_modules/structure_generation/LargeScaleVoronoiGenerator.py`
+  - `src/utils/utils.py`
+  - `src/multiscale_modules/xpfc/Nondimensionalizer.py`
+- 方法文稿:
+  - `src/docs/Supplementary_Information.tex`
+- 现有 XPFC 审计:
+  - `revision_support/02_xpfc_small_scan/xpfc_resolution_summary.md`
+
+结论先行:
+- 当前 XPFC 与 atomistic ↔ continuum 映射链 **不支持** h-BN 的二元蜂窝晶格化学。
+- 当前实现能表达的是:
+  - 一个二维单组分原子点集
+  - 一个单标量密度场
+  - 一个“一个峰值 = 一个等价原子位点”的逆映射
+- 它不能表达的是:
+  - B/N 子晶格占据
+  - lattice site 的非等价性
+  - antisite / B vacancy / N vacancy / BN divacancy 的化学差异
+- 因此，如果目标是 **尽快跑通 h-BN PoC**，最小可行方案不是一步到位做完整二元 XPFC，而是:
+  - 保留现有总密度 XPFC 作为“结构场”
+  - 额外引入一个 B/N 子晶格占据场作为“化学场”
+  - 用总密度场找峰，用化学场给峰分配 B 或 N
+
+当前实现状态:
+
+- 已新增:
+  - `src/multiscale_modules/structure_generation/BinaryVoronoiDensityField2D.py`
+  - `src/multiscale_modules/xpfc/HBNXPFCModel_POC.py`
+  - `src/multiscale_modules/workflow/HBNSimulation.py`
+  - `src/utils/utils.py` 中的 `save_binary_physical_fields_as_lammps_data(...)`
+- 已完成一次 smoke test:
+  - 输入: `tmp/hbn_optimizer_real_glue/sample_000/hbn_with_defects_and_edges.data`
+  - 输出: `tmp/hbn_xpfc_poc_smoke/output/reconstructed_from_hbn_xpfc.data`
+  - 结果: `HBNSimulation.run() == True`
+- 已接入 ExTeP backend 的可选闭环:
+  - `typed h-BN atomistic -> HBNSimulation -> reconstructed typed h-BN -> ExTeP minimize/tensile`
+  - 在 `HBNExTePBackendSettings(use_xpfc_poc=True)` 下可触发
+
+---
+
+## 1. 当前 XPFC 变量、自由能、初值构造和 atomistic mapping 的实现位置
+
+## 1.1 workflow 驱动层
+
+文件:
+- `src/multiscale_modules/workflow/GrapheneSimulation.py`
+
+关键位置:
+
+- `GrapheneSimulation.py:54-68`
+  - `XPFC_PARAMS`
+  - 当前只定义一个模型参数集合，目标是 graphene 单场 XPFC
+- `GrapheneSimulation.py:174-231`
+  - `compute_voronoi_density()`
+  - 从 atomistic 坐标构造单个 `VoronoiDensityField2D`
+- `GrapheneSimulation.py:238-280`
+  - `setup_xpfc_model()`
+  - 从 `voronoi_density.get_density_field()` 构造单个 `n_init`
+  - 然后实例化单个 `GrapheneXPFCModel`
+- `GrapheneSimulation.py:286-296`
+  - `evolve()`
+  - 只演化 `self.model.n`
+- `GrapheneSimulation.py:343-359`
+  - `phi_phys = dimensionalize_field(self.model.n, self.rho_surf)`
+  - 把单场 `n` 还原为单个物理密度场
+- `GrapheneSimulation.py:351-360`
+  - `save_density_field()`
+  - 调用 `save_physical_field_as_lammps_data(...)`
+  - 当前默认按单组分峰值重建 LAMMPS 原子
+
+## 1.2 XPFC 自由能与演化层
+
+文件:
+- `src/multiscale_modules/xpfc/GrapheneXPFCModel.py`
+- `src/multiscale_modules/xpfc/GrapheneXPFCModel_Parallel.py`
+
+关键位置:
+
+- `GrapheneXPFCModel.py:53-61`
+  - 只有一个状态变量 `self.n`
+  - 初值 `n_init` 必须是单个 `shape=(ny,nx)` 数组
+- `GrapheneXPFCModel.py:124-142`
+  - `C2` 和 `C3` kernel 构造全部基于单个场 `n`
+- `GrapheneXPFCModel.py:147-175`
+  - `free_energy(self, n=None)`
+  - 自由能只接受一个密度场
+- `GrapheneXPFCModel.py:177-211`
+  - `chemical_potential(self, n=None)`
+  - 化学势只对一个场求导
+- `GrapheneXPFCModel.py:217-314`
+  - `evolve(...)`
+  - 只对 `self.n` 做 FFT 更新
+
+并行版本:
+
+- `GrapheneXPFCModel_Parallel.py:125-196`
+  - 只是把同一个单场 `n` 的 FFT 计算并行化
+- `GrapheneXPFCModel_Parallel.py:198-230`
+  - 调用父类单场演化逻辑
+
+## 1.3 连续体初值构造层
+
+文件:
+- `src/multiscale_modules/structure_generation/VoronoiDensityField2D.py`
+
+关键位置:
+
+- `VoronoiDensityField2D.py:14-57`
+  - 内部只有一个 `self.density_field`
+- `VoronoiDensityField2D.py:67-129`
+  - `compute_density_field_fast()`
+  - 所有原子共同累加到同一个标量场
+- `VoronoiDensityField2D.py:193-202`
+  - 归一化目标是“总积分 = 总原子数”
+
+## 1.4 atomistic ↔ continuum 映射层
+
+文件:
+- `src/utils/utils.py`
+- `src/multiscale_modules/xpfc/Nondimensionalizer.py`
+
+关键位置:
+
+- `Nondimensionalizer.py:53-57`
+  - `dimensionalize_field(phi_nd, rho_ref)` 只支持单个标量场
+- `utils.py:342-424`
+  - `physical_field_to_lammps_data(...)`
+  - 用单个 `phi_phys` 做峰值检测
+  - 一组 peaks -> 一组 atom positions
+  - 虽然现在函数接口已支持 `atom_type_assignments`，但峰值来源仍然是单场
+
+文稿对应:
+
+- `Supplementary_Information.tex:1175-1242`
+  - 明确把 XPFC 写成单个 $\rho(\mathbf{r})$ 的自由能与演化方程
+
+---
+
+## 2. 当前是否存在单组分假设
+
+答案: **是，三类假设都存在，而且贯穿整个链条。**
+
+## 2.1 只有一个密度场
+
+证据:
+
+- `GrapheneXPFCModel.py:53`
+  - `self.n = np.zeros(self.shape, dtype=np.float64)`
+- `GrapheneSimulation.py:245-279`
+  - 从一个 `density_field` 生成一个 `n_init`
+- `Supplementary_Information.tex:1177-1228`
+  - 所有公式都只写了一个 $\rho$
+
+结论:
+
+- 当前实现是标准单场 XPFC / PFC 变体
+- 不具备二元组分自由度
+
+## 2.2 默认所有 lattice sites 等价
+
+证据:
+
+- `VoronoiDensityField2D.py:78-121`
+  - 所有原子只是同一类点源，不区分元素
+- `GrapheneXPFCModel.py:124-142`
+  - `C2/C3` kernel 只编码一个六角结构场，没有 A/B 子晶格差异
+- `GrapheneSimulation.py:90`
+  - `LAMMPS_PARAMS = {"atom_type": 1, "mass": 12.011, ...}`
+
+结论:
+
+- 当前 lattice site 的自由能地位完全等价
+- 对 graphene 这成立
+- 对 h-BN 这不成立，因为 B 和 N 子晶格不是可交换标签
+
+## 2.3 缺陷只改变拓扑，不改变子晶格化学占据
+
+证据:
+
+- 当前 defect generator 在 XPFC 前只给出一个无元素标签的 atomistic 结构
+- `VoronoiDensityField2D` 只累加位置，不累加 species
+- `physical_field_to_lammps_data(...)` 只根据峰值数和峰值位置生成原子，不从连续场恢复 species
+- 文稿 `Supplementary_Information.tex:1242`
+  - 还把 reconstructed atomic count 和三配位保持率作为主要保真指标，本质上也是单组分拓扑口径
+
+结论:
+
+- 现有缺陷在 continuum 视角里只有“几何/拓扑扰动”
+- 没有“B/N 占位变化”
+
+---
+
+## 3. h-BN 的最小可行扩展方案
+
+## 3.1 A. 需要一个密度场还是两个密度场
+
+结论:
+
+- **不能继续只用一个密度场**
+- 最小可行方案需要 **两场信息**
+
+但实现上有两个等价选择:
+
+### 方案 1: 两个显式密度场
+
+\[
+\rho_B(\mathbf{r}), \quad \rho_N(\mathbf{r})
+\]
+
+优点:
+
+__DS_BASH_STATUS__ status=completed bash_id=bash-14d2fe39 ts=2026-04-06T17:11:40+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

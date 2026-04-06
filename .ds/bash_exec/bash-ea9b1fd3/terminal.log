@@ -1,0 +1,449 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-ea9b1fd3 ts=2026-04-06T17:12:29+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.spatial import cKDTree
+
+from multiscale_modules.structure_generation.BinaryVoronoiDensityField2D import (
+    BinaryVoronoiDensityField2D,
+)
+from multiscale_modules.structure_generation.LargeScaleVoronoiGenerator import (
+    LargeScaleVoronoiGenerator,
+)
+from multiscale_modules.workflow.DataReader import DataReader
+from multiscale_modules.xpfc.HBNXPFCModel_POC import HBNXPFCModelPOC
+from multiscale_modules.xpfc.Nondimensionalizer import Nondimensionalizer
+from utils.common import _shift_and_rescale_real
+from utils.utils import (
+    evaluate_structure_changes,
+    save_binary_physical_fields_as_lammps_data,
+    visualize_atoms_2d,
+)
+
+
+class HBNSimulation:
+    """
+    Minimal h-BN binary XPFC proof-of-concept simulation.
+
+    Current scope:
+    - typed atomistic input
+    - binary Voronoi mapping -> (n0, eta0)
+    - structural XPFC on total density n
+    - chemistry field eta frozen or lightly smoothed
+    - typed atomistic reconstruction using eta sign
+    """
+
+    def __init__(
+        self,
+        structure_file: str,
+        defect_file: str,
+        output_dir: str = "./output",
+        simulation_overrides: dict | None = None,
+    ):
+        self.structure_file = structure_file
+        self.defect_file = defect_file
+        self.output_dir = output_dir
+        self.reader = DataReader(structure_file, defect_file)
+        os.makedirs(self.output_dir, exist_ok=True)
+
+        self.GRID_PARAMS = {
+            "nx_long_edge": 512,
+            "boundary_method": "alpha_shape",
+            "alpha_shape_scale": 0.72,
+            "boundary_margin_factor": 1.0,
+        }
+        self.XPFC_PARAMS = {
+            "X": 2.5,
+            "m": 3,
+            "eta": 0.25,
+            "chi": 0.5,
+            "r0_a0_ratio": 1.22604,
+            "peak_target": 0.98,
+            "mean_target": 0.18,
+            "constraint_weight": 0.01,
+            "a0": 1.0,
+            "R": 4 * np.pi / np.sqrt(3) * 1.0,
+            "eta_evolution_mode": "frozen",
+            "eta_diffusivity": 0.0,
+            "eta_constraint_weight": 0.0,
+        }
+        self.VORONOI_PARAMS = {
+            "sigma_normal": 0.005,
+            "sigma_defect": 0.002,
+            "w_normal": 1.0,
+            "w_defect": 2.5,
+            "defect_radius": 0.012,
+        }
+        self.EVOLUTION_PARAMS = {
+            "dt": 1e-7,
+            "steps": 20000,
+            "scheme": "semi-implicit",
+            "mobility": 1.0,
+            "save_every": 200,
+            "verbose": True,
+            "activate_C3_step": 0,
+        }
+        self.LAMMPS_PARAMS = {
+            "boron_atom_type": 1,
+            "nitrogen_atom_type": 2,
+            "atom_type_masses": {1: 10.81, 2: 14.007},
+            "margin": 10,
+        }
+        self.PLOT_PARAMS = {"figsize": (20, 20)}
+        self._apply_overrides(simulation_overrides or {})
+
+    @staticmethod
+    def _update_params(target: dict, updates: dict) -> None:
+        for key, value in updates.items():
+            target[key] = value
+
+    def _apply_overrides(self, overrides: dict) -> None:
+        if not overrides:
+            return
+        self._update_params(self.GRID_PARAMS, overrides.get("grid", {}))
+        self._update_params(self.XPFC_PARAMS, overrides.get("xpfc", {}))
+        self._update_params(self.VORONOI_PARAMS, overrides.get("voronoi", {}))
+        self._update_params(self.EVOLUTION_PARAMS, overrides.get("evolution", {}))
+        self._update_params(self.LAMMPS_PARAMS, overrides.get("lammps", {}))
+
+    def load_data(self):
+        try:
+            atom_records = self.reader.read_structure_atoms(include_types=True)
+            if atom_records:
+                atom_ids, atom_types, xs, ys, zs = zip(*atom_records)
+                self.atom_ids = np.asarray(atom_ids, dtype=int)
+                self.atom_types = np.asarray(atom_types, dtype=int)
+                self.atoms = [(float(x), float(y), float(z)) for x, y, z in zip(xs, ys, zs)]
+            else:
+                raise ValueError("No typed atoms found in structure file")
+
+            defect_path = Path(self.defect_file)
+            if defect_path.exists():
+                self.defects_centers = self.reader.read_defect_centers()
+            else:
+                self.defects_centers = []
+
+            self.rho_surf = self.reader.compute_atomic_surface_density(margin=0)
+            self.x_bounds, self.y_bounds = self.reader.compute_bounds_from_structure(margin=0)
+
+            print(f"h-BN surface density: {self.rho_surf:.4e} atoms/Å²")
+            print(
+                f"Atom count: {len(self.atoms)}, unique types: {sorted(set(self.atom_types.tolist()))}, "
+                f"defect centers: {len(self.defects_centers)}"
+            )
+            return True
+        except Exception as exc:
+            print(f"h-BN data load failed: {exc}")
+            return False
+
+    def visualize_atoms(self):
+        try:
+            visualize_atoms_2d(
+                self.atoms,
+                **self.PLOT_PARAMS,
+                save_path=f"{self.output_dir}/atoms_2d.png",
+            )
+            return True
+        except Exception as exc:
+            print(f"h-BN atom visualization failed: {exc}")
+            return False
+
+    def nondimensionalize(self):
+        try:
+            self.nd = Nondimensionalizer(self.x_bounds, self.y_bounds)
+            self.atoms_nd = self.nd.nondimensionalize_coords(self.atoms)
+            self.Lx_nd, self.Ly_nd = self.nd.Lx_nd, self.nd.Ly_nd
+            self.defects_nd = self.nd.nondimensionalize_2d(self.defects_centers)
+            print(f"h-BN nondimensional extents: x=[0,{self.Lx_nd}], y=[0,{self.Ly_nd}]")
+            return True
+        except Exception as exc:
+            print(f"h-BN nondimensionalization failed: {exc}")
+            return False
+
+    def setup_grid(self):
+        self.NX = int(self.GRID_PARAMS["nx_long_edge"])
+        if self.Lx_nd >= self.Ly_nd:
+            self.NY = int(round(self.NX * self.Ly_nd / self.Lx_nd))
+        else:
+            self.NY = int(round(self.NX * self.Lx_nd / self.Ly_nd))
+        self.NY += self.NY % 2
+        self.dx = (
+            self.Lx_nd / (self.NX - 1)
+            if self.Lx_nd >= self.Ly_nd
+            else self.Ly_nd / (self.NY - 1)
+        )
+        print(f"h-BN grid = {self.NX}x{self.NY}, dx={self.dx:.4e}")
+        return True
+
+    def compute_binary_voronoi_density(self):
+        try:
+            vor_gen = LargeScaleVoronoiGenerator(self.atoms_nd, scale_factor=1)
+            points_nd = np.asarray(self.atoms_nd)[:, :2]
+            if points_nd.shape[0] >= 4:
+                tree = cKDTree(points_nd)
+                dists, _ = tree.query(points_nd, k=2)
+                d_nn = float(np.median(dists[:, 1]))
+                alpha = float(self.GRID_PARAMS.get("alpha_shape_scale", 0.72)) / max(d_nn, 1e-6)
+                margin = float(self.GRID_PARAMS.get("boundary_margin_factor", 1.0)) * d_nn
+                vor_gen.create_bounding_polygon(method="alpha_shape", alpha=alpha, margin=margin)
+            else:
+                vor_gen.create_bounding_polygon(method="convex_hull", margin=0.0)
+            vor_gen.create_clipped_voronoi_with_bounding_polygon(finite_radius=100.0)
+            cell_polygons = vor_gen.export_cell_polygons(normalize=True)
+            if not cell_polygons:
+                raise RuntimeError("Voronoi polygons are empty after clipping")
+
+            polygon_indices = sorted(cell_polygons.keys())
+            points_for_polygons = np.asarray(self.atoms_nd)[polygon_indices]
+            atom_types_for_polygons = self.atom_types[np.asarray(polygon_indices, dtype=int)]
+            ordered_polygons = {
+                idx: cell_polygons[point_idx]
+                for idx, point_idx in enumerate(polygon_indices)
+            }
+            self.binary_voronoi_density = BinaryVoronoiDensityField2D(
+                points_for_polygons,
+                atom_types_for_polygons,
+                ordered_polygons,
+                nx=self.NX,
+                ny=self.NY,
+                defect_centers=self.defects_nd,
+                strict_gaussian_norm=True,
+                x_bounds=(0, self.Lx_nd),
+                y_bounds=(0, self.Ly_nd),
+                **self.VORONOI_PARAMS,
+            )
+            self.binary_voronoi_density.compute_density_fields_fast()
+            self.binary_voronoi_density.visualize_total_density_field(
+
+__CUT__
+from __future__ import annotations
+
+import json
+import hashlib
+import math
+import os
+import re
+import shutil
+import subprocess
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Dict, Iterable, List, Mapping, Sequence
+
+import numpy as np
+
+from rw_lab.lammps_data import Atom, AtomType, LammpsData, SimBox
+from testing.tensile.tensile_analysis import TensileAnalyzer
+
+
+@dataclass(frozen=True)
+class HBNExTePBackendSettings:
+    b_n_bond_length: float = 1.446
+    cell_numbers: tuple[int, int] = (30, 30)
+    box_buffer_xy: float = 5.0
+    z_half_span: float = 20.0
+    geometry_builder: str = "true_hbn_supercell_builder"
+    match_graphene_reference_extent: bool = False
+    graphene_reference_data: str = "src/pristine_graphene_reference/graphene_minimized.data"
+    random_seed: int = 42
+    edge_width: float = 5.0
+    tensile_protocol: str = "dynamic_grip_pull"
+    tensile_temperature_k: float = 5.0
+    tensile_timestep_ps: float = 0.001
+    tensile_erate: float = 0.0002
+    tensile_pre_relax_steps: int = 10000
+    tensile_pre_pull_equil_steps: int = 5000
+    tensile_steps: int = 1000000
+    tensile_total_strain: float = 0.20
+    tensile_quasistatic_increments: int = 400
+    thickness_angstrom: float = 3.33
+    lammps_executable: str = ""
+    mpi_ranks: int = 1
+    omp_threads: int = 1
+    use_omp_package: bool = False
+    require_bn_extep: bool = True
+    use_xpfc_poc: bool = False
+    xpfc_output_subdir: str = "xpfc_poc"
+    xpfc_structure_filename: str = "hbn_reconstructed_from_xpfc.data"
+    xpfc_simulation_overrides: dict | None = None
+
+
+_PRISTINE_REFERENCE_CACHE: Dict[str, Dict[str, float | int | str | bool]] = {}
+
+
+def _project_root() -> Path:
+    return Path(__file__).resolve().parents[3]
+
+
+def _canonical_bn_extep() -> Path:
+    return _project_root() / "src" / "lammps_scripts" / "BN.extep"
+
+
+def _find_lammps_executable(explicit: str = "") -> str:
+    if explicit:
+        return explicit
+    for candidate in ("lmp_serial", "lmp_mpi", "lmp"):
+        resolved = shutil.which(candidate)
+        if resolved:
+            return resolved
+    raise FileNotFoundError("No LAMMPS executable found (checked lmp_serial, lmp_mpi, lmp)")
+
+
+def _sanitize_extep_text(text: str) -> str:
+    """
+    Normalize Fortran-style floating-point exponents (d/D) to e/E.
+
+    Some distributed BN.extep copies use literals like `0.0d0`, while the local
+    LAMMPS ExTeP parser expects standard `e` notation.
+    """
+    return re.sub(r"(?<=[\d.])[dD](?=[+-]?\d)", "e", text)
+
+
+def _write_sanitized_bn_extep(case_dir: Path, source_file: Path) -> Path:
+    target_file = case_dir / "BN.extep"
+    sanitized = _sanitize_extep_text(
+        source_file.read_text(encoding="utf-8", errors="ignore")
+    )
+    target_file.write_text(sanitized, encoding="utf-8")
+    return target_file
+
+
+def _largest_remainder_counts(total: int, fractions: Mapping[str, float]) -> Dict[str, int]:
+    if total <= 0:
+        return {key: 0 for key in fractions}
+
+    normalized = dict(fractions)
+    raw = {key: normalized[key] * total for key in normalized}
+    counts = {key: int(math.floor(value)) for key, value in raw.items()}
+    remainder = total - sum(counts.values())
+    ranked = sorted(
+        normalized.keys(),
+        key=lambda key: raw[key] - counts[key],
+        reverse=True,
+    )
+    for key in ranked[:remainder]:
+        counts[key] += 1
+    return counts
+
+
+def _read_lammps_atomic_coords(data_file: Path) -> np.ndarray:
+    atoms: List[tuple[float, float, float]] = []
+    in_atoms = False
+    for line in data_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("Atoms"):
+            in_atoms = True
+            continue
+        if not in_atoms or not stripped:
+            continue
+        if stripped.startswith("Velocities") or stripped.startswith("Bonds"):
+            break
+        parts = stripped.split()
+        if len(parts) >= 5:
+            try:
+                atoms.append((float(parts[2]), float(parts[3]), float(parts[4])))
+            except ValueError:
+                continue
+    if not atoms:
+        raise ValueError(f"Failed to parse atomic coordinates from {data_file}")
+    return np.asarray(atoms, dtype=float)
+
+
+def _reference_graphene_extent(reference_file: Path) -> tuple[float, float] | None:
+    if not reference_file.exists():
+        return None
+    coords = _read_lammps_atomic_coords(reference_file)
+    x_extent = float(coords[:, 0].max() - coords[:, 0].min())
+    y_extent = float(coords[:, 1].max() - coords[:, 1].min())
+    return x_extent, y_extent
+
+
+def _rotation_matrix_2d(angle_degrees: float) -> np.ndarray:
+    theta = math.radians(float(angle_degrees))
+    return np.asarray(
+        [
+            [math.cos(theta), -math.sin(theta)],
+            [math.sin(theta), math.cos(theta)],
+        ],
+        dtype=float,
+    )
+
+
+def _count_low_coord_atoms(
+    positions: np.ndarray,
+    atom_types: np.ndarray,
+    *,
+    cutoff: float,
+) -> dict[str, int]:
+    degrees = _hetero_neighbor_degrees(positions, atom_types, cutoff=cutoff)
+    return {
+        "degree_lt_2": int(np.sum(degrees < 2)),
+        "degree_1": int(np.sum(degrees == 1)),
+        "degree_2": int(np.sum(degrees == 2)),
+        "degree_3": int(np.sum(degrees == 3)),
+    }
+
+
+def _build_true_hbn_supercell_builder(
+    *,
+    b_n_bond_length: float,
+    cell_numbers: tuple[int, int],
+) -> tuple[np.ndarray, np.ndarray, dict[str, float]]:
+    """
+    Build a true h-BN finite strip from an h-BN supercell, rather than reusing
+    the graphene geometry template.
+
+    Construction strategy:
+    - start from the exact h-BN honeycomb primitive lattice
+    - rotate into an armchair-like tensile orientation
+    - crop a rectangular specimen whose extent is controlled by `cell_numbers`
+    - remove only pathological degree<2 atoms introduced by the crop
+    """
+    nx, ny = cell_numbers
+    if nx <= 0 or ny <= 0:
+        raise ValueError(f"cell_numbers must be positive, got {cell_numbers}")
+
+    a_bn = float(b_n_bond_length)
+    lattice_constant = math.sqrt(3.0) * a_bn
+
+    primitive_a1 = np.array([math.sqrt(3.0) * a_bn, 0.0, 0.0], dtype=float)
+    primitive_a2 = np.array([0.5 * math.sqrt(3.0) * a_bn, 1.5 * a_bn, 0.0], dtype=float)
+    basis = [
+        (np.array([0.0, 0.0, 0.0], dtype=float), 1),
+        (np.array([0.5 * math.sqrt(3.0) * a_bn, 0.5 * a_bn, 0.0], dtype=float), 2),
+    ]
+
+    target_lx = 3.0 * a_bn * nx
+    target_ly = math.sqrt(3.0) * a_bn * ny
+
+    # Generate a larger pristine supercell, then crop a clean finite strip.
+    pad = max(nx, ny) + 4
+    coords: list[np.ndarray] = []
+    types: list[int] = []
+    for i in range(-pad, nx + pad):
+        for j in range(-pad, ny + pad):
+            origin = i * primitive_a1 + j * primitive_a2
+            for basis_atom, atom_type in basis:
+                coords.append(origin + basis_atom)
+                types.append(int(atom_type))
+
+    positions = np.asarray(coords, dtype=float)
+    atom_types = np.asarray(types, dtype=int)
+
+    # Rotate so the left/right tensile edges are armchair-like rather than the
+    # old graphene-template inherited boundary chain.
+    rotation = _rotation_matrix_2d(90.0)
+    positions[:, :2] = positions[:, :2] @ rotation.T
+
+    x_center = 0.5 * float(positions[:, 0].min() + positions[:, 0].max())
+    y_center = 0.5 * float(positions[:, 1].min() + positions[:, 1].max())
+
+__CUT2__
+749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6	HEAD
+
+__CUT3__
+__DS_BASH_STATUS__ status=completed bash_id=bash-ea9b1fd3 ts=2026-04-06T17:12:31+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

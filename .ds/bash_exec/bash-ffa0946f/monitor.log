@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/bash_exec/monitor.py", line 639, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/bash_exec/monitor.py", line 635, in main
+    return run_monitor(session_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/bash_exec/monitor.py", line 478, in run_monitor
+    _terminate_process(process, process_group_id)
+  File "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/bash_exec/monitor.py", line 189, in _terminate_process
+    terminate_subprocess(
+  File "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/lib/python3.12/site-packages/deepscientist/process_control.py", line 137, in terminate_subprocess
+    os.killpg(process_group_id, signal.SIGKILL if force else signal.SIGTERM)
+PermissionError: [Errno 1] Operation not permitted

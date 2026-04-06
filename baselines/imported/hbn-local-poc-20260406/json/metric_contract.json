@@ -1,0 +1,124 @@
+{
+  "baseline_id": "hbn-local-poc-20260406",
+  "status": "candidate",
+  "variant_id": "sw_bn_like_single",
+  "source_commit": "749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6",
+  "source_kind": "external_local_worktree",
+  "source_snapshot_dir": "baselines/imported/hbn-local-poc-20260406/source_snapshot",
+  "comparison_surface": {
+    "case_name": "sw_like_single",
+    "geometry_source": "true_hbn_supercell_builder",
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "defect_family": "SW_BN_like",
+    "event_actual_total": 1,
+    "xpfc_enabled_closed_loop": true
+  },
+  "required_metric_ids": [
+    "youngs_modulus_gpa",
+    "fracture_strength_gpa",
+    "toughness_gj_m3",
+    "formation_energy_proxy_ev",
+    "formation_energy_per_event_ev",
+    "event_actual_total",
+    "input_atoms",
+    "input_b",
+    "input_n",
+    "minimized_atoms",
+    "minimized_b",
+    "minimized_n",
+    "workflow_state",
+    "is_valid",
+    "validity_status"
+  ],
+  "metrics_summary": {
+    "youngs_modulus_gpa": {
+      "baseline_value": 728.8887494071296,
+      "closed_loop_value": 706.0754364727956,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "fracture_strength_gpa": {
+      "baseline_value": 16.276708,
+      "closed_loop_value": 14.696723,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "toughness_gj_m3": {
+      "baseline_value": 0.165273999945,
+      "closed_loop_value": 0.162833812535,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "formation_energy_proxy_ev": {
+      "baseline_value": 8.09387403619985,
+      "closed_loop_value": 745.6474033073973,
+      "source": "baseline_vs_closed_loop_comparison.csv",
+      "note": "Closed-loop proxy is much larger and remains audit-only until the rerun completes."
+    },
+    "formation_energy_per_event_ev": {
+      "baseline_value": 8.09387403619985,
+      "closed_loop_value": 745.6474033073973,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "event_actual_total": {
+      "baseline_value": 1,
+      "closed_loop_value": 1,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "input_atoms": {
+      "baseline_value": 3598,
+      "closed_loop_value": 3598,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "input_b": {
+      "baseline_value": 1799,
+      "closed_loop_value": 1799,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "input_n": {
+      "baseline_value": 1799,
+      "closed_loop_value": 1799,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "minimized_atoms": {
+      "baseline_value": 3598,
+      "closed_loop_value": 3498,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "minimized_b": {
+      "baseline_value": 1799,
+      "closed_loop_value": 1732,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "minimized_n": {
+      "baseline_value": 1799,
+      "closed_loop_value": 1766,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "workflow_state": {
+      "baseline_value": "backend_completed",
+      "closed_loop_value": "backend_completed",
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "is_valid": {
+      "baseline_value": true,
+      "closed_loop_value": true,
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    },
+    "validity_status": {
+      "baseline_value": "SMOKE_BASELINE",
+      "closed_loop_value": "VALID",
+      "source": "baseline_vs_closed_loop_comparison.csv"
+    }
+  },
+  "verification_state": {
+    "existing_external_outputs_audited": true,
+    "fresh_smoke_rerun_completed": false,
+    "fresh_smoke_rerun_status": "slow_start_under_monitoring",
+    "notes": [
+      "Two fresh smoke launches initially looked stalled because import-heavy startup emitted no early logs.",
+      "A subsequent import-time run proved continued progress through pandas, matplotlib, PIL, and scipy imports.",
+      "Do not confirm the baseline gate until the fresh smoke rerun finishes or the rerun is downgraded with a written reason."
+    ]
+  }
+}

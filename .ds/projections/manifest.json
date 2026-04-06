@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-04-06T17:35:18+00:00",
+  "projections": {
+    "details": {
+      "projection_id": "details.v1",
+      "state": "ready",
+      "progress_current": 3,
+      "progress_total": 3,
+      "current_step": null,
+      "source_signature": "2b364ff1980e02aeac96028740355feacb631c51b6a501d3a1161c6da3b000c8",
+      "generated_at": "2026-04-06T17:35:18+00:00",
+      "last_success_at": "2026-04-06T17:35:18+00:00",
+      "error": null
+    },
+    "canvas": {
+      "projection_id": "canvas.v1",
+      "state": "ready",
+      "progress_current": 3,
+      "progress_total": 3,
+      "current_step": null,
+      "source_signature": "61cbed1a79f103c325ee40278b0c6000ff92be06a53c430ff000b769e0efd48f",
+      "generated_at": "2026-04-06T17:35:18+00:00",
+      "last_success_at": "2026-04-06T17:35:18+00:00",
+      "error": null
+    },
+    "git_canvas": {
+      "projection_id": "git_canvas.v1",
+      "state": "ready",
+      "progress_current": 3,
+      "progress_total": 3,
+      "current_step": null,
+      "source_signature": "3d9523084ea058d92657476ad6655134a7228d221be4e34f1e8e85caab034b44",
+      "generated_at": "2026-04-06T17:24:03+00:00",
+      "last_success_at": "2026-04-06T17:24:03+00:00",
+      "error": null
+    }
+  }
+}

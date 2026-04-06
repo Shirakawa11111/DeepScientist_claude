@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-04-06T17:24:03+00:00",
+  "state": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+    [
+      [
+        ".",
+        [
+          100928091,
+          1775496207886247863,
+          5681
+        ]
+      ]
+    ],
+    [
+      [
+        "baselines/imported/hbn-local-poc-20260406/attachment.yaml",
+        [
+          100982310,
+          1775495751483049350,
+          1140
+        ]
+      ]
+    ]
+  ],
+  "payload": {
+    "quest_id": "002",
+    "primary_metric_id": null,
+    "series": [],
+    "total_runs": 0,
+    "baseline_ref": null
+  }
+}

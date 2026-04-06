@@ -1,0 +1,6 @@
+{
+  "reason": "user_stop",
+  "user_id": "agent:pi",
+  "requested_at": "2026-04-06T17:21:54+00:00",
+  "force": false
+}

@@ -1,0 +1,6 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=terminal-main ts=2026-04-06T17:24:03+00:00 user_id=user:quest_session_prewarm session_id=quest:002:terminal agent_id=user agent_instance_id=none exit_code=none reason=\"none\"", "timestamp": "2026-04-06T17:24:03+00:00"}
+{"seq": 2, "stream": "stdout", "line": "\u001b[?1034h", "timestamp": "2026-04-06T17:24:03+00:00"}
+{"seq": 3, "stream": "stdout", "line": "The default interactive shell is now zsh.", "timestamp": "2026-04-06T17:24:03+00:00"}
+{"seq": 4, "stream": "stdout", "line": "To update your account to use zsh, please run `chsh -s /bin/zsh`.", "timestamp": "2026-04-06T17:24:03+00:00"}
+{"seq": 5, "stream": "stdout", "line": "For more details, please visit https://support.apple.com/kb/HT208050.", "timestamp": "2026-04-06T17:24:03+00:00"}
+{"seq": 6, "stream": "partial", "line": "~/Desktop/Oxford/DeepScientist/quests/002$ ", "timestamp": "2026-04-06T17:24:03+00:00"}

@@ -1,0 +1,366 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-b1929340 ts=2026-04-06T17:12:28+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SRC_ROOT = PROJECT_ROOT / "src"
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
+
+from multiscale_modules.workflow.hbn_extep_backend import (  # noqa: E402
+    HBNExTePBackendSettings,
+    make_hbn_extep_backend_callback,
+)
+from multiscale_modules.workflow.hbn_pipeline import HBNWorkflow  # noqa: E402
+
+
+OUTPUT_ROOT = PROJECT_ROOT / "revision_support" / "hbn_06_case_runs" / "true_hbn_sw_like_single_smoke_local_20260406"
+CASE_DIR = OUTPUT_ROOT / "sw_like_single"
+BN_PAIR_COUNT = 1799.0
+
+
+def main() -> None:
+    CASE_DIR.mkdir(parents=True, exist_ok=True)
+    rho_evt = 1.0 / BN_PAIR_COUNT
+    config = {
+        "material": "h-BN",
+        "output_dir": str(CASE_DIR),
+        "cell_numbers": [30, 30],
+        "defect_event_density_range": [rho_evt, rho_evt],
+        "defect_family_parameters": {
+            "vacancy_boron_fraction": 0.5,
+            "bn_divacancy_fraction": 0.0,
+            "antisite_pair_fraction": 0.0,
+            "sw_like_fraction": 1.0,
+        },
+        "derived_defect_fractions": {
+            "single_vacancy_fraction": 0.0,
+            "b_vacancy_fraction": 0.0,
+            "n_vacancy_fraction": 0.0,
+            "bn_divacancy_fraction": 0.0,
+            "antisite_pair_fraction": 0.0,
+            "sw_like_fraction": 1.0,
+        },
+        "derived_defect_metrics": {
+            "rho_evt": rho_evt,
+            "rho_loss": 0.0,
+            "delta_stoich": 0.0,
+            "rho_vb_evt": 0.0,
+            "rho_vn_evt": 0.0,
+            "rho_vbn_evt": 0.0,
+            "rho_as_evt": 0.0,
+            "rho_sw_like_evt": rho_evt,
+        },
+        "defect_site_policy": {
+            "pair_event_mode": "paired_center_gauge",
+            "x_fraction_range": [0.35, 0.65],
+            "y_fraction_range": [0.25, 0.75],
+        },
+        "edge_types": {},
+    }
+    settings = HBNExTePBackendSettings(
+        geometry_builder="true_hbn_supercell_builder",
+        match_graphene_reference_extent=False,
+        b_n_bond_length=1.446,
+        cell_numbers=(30, 30),
+        lammps_executable="lmp_mpi",
+        mpi_ranks=4,
+        omp_threads=1,
+        use_omp_package=False,
+        use_xpfc_poc=False,
+        tensile_protocol="dynamic_symmetric_grip_pull",
+        tensile_pre_relax_steps=2000,
+        tensile_pre_pull_equil_steps=1000,
+        tensile_steps=20000,
+        tensile_total_strain=0.02,
+    )
+    backend = make_hbn_extep_backend_callback(settings)
+    workflow = HBNWorkflow(config, backend_callback=backend, require_bn_extep=True)
+    result = workflow.execute()
+    summary_path = CASE_DIR / "backend_summary.json"
+    payload = {
+        "workflow_success": bool(result.success),
+        "status_path": result.status_path,
+        "backend_summary_exists": summary_path.exists(),
+    }
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        payload["defect_counts"] = summary.get("defect_counts", {})
+        payload["objectives"] = summary.get("objectives", {})
+    (OUTPUT_ROOT / "smoke_result.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
+
+__CUT__
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+import sys
+
+import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SRC_ROOT = PROJECT_ROOT / "src"
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
+
+from multiscale_modules.workflow.hbn_extep_backend import (  # noqa: E402
+    HBNExTePBackendSettings,
+    make_hbn_extep_backend_callback,
+)
+from multiscale_modules.workflow.hbn_pipeline import HBNWorkflow  # noqa: E402
+from testing.tensile.tensile_analysis import TensileAnalyzer  # noqa: E402
+from revision_support.hbn_06_case_runs.run_hbn_case_suite import (  # noqa: E402
+    count_atoms_in_lammps_data,
+    count_atom_types_in_lammps_data,
+    evaluate_case_validity,
+    load_workflow_status,
+    plot_case_curve,
+    plot_case_overlay,
+)
+
+
+OUTPUT_ROOT = PROJECT_ROOT / "revision_support" / "hbn_06_case_runs" / "true_hbn_closed_loop_sw_like_single_local_20260406"
+STATUS_FILE = OUTPUT_ROOT / "run_status.json"
+BASELINE_DIR = PROJECT_ROOT / "revision_support" / "hbn_06_case_runs" / "true_hbn_sw_like_single_smoke_local_20260406" / "sw_like_single"
+BN_PAIR_COUNT = 1799.0
+
+
+def _now() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def _write_status(state: str, **extra: object) -> None:
+    payload = {"state": state, **extra}
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+    STATUS_FILE.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def build_config(case_dir: Path) -> dict[str, object]:
+    rho_evt = 1.0 / BN_PAIR_COUNT
+    return {
+        "material": "h-BN",
+        "output_dir": str(case_dir),
+        "cell_numbers": [30, 30],
+        "defect_event_density_range": [rho_evt, rho_evt],
+        "defect_family_parameters": {
+            "vacancy_boron_fraction": 0.5,
+            "bn_divacancy_fraction": 0.0,
+            "antisite_pair_fraction": 0.0,
+            "sw_like_fraction": 1.0,
+        },
+        "derived_defect_fractions": {
+            "single_vacancy_fraction": 0.0,
+            "b_vacancy_fraction": 0.0,
+            "n_vacancy_fraction": 0.0,
+            "bn_divacancy_fraction": 0.0,
+            "antisite_pair_fraction": 0.0,
+            "sw_like_fraction": 1.0,
+        },
+        "derived_defect_metrics": {
+            "rho_evt": rho_evt,
+            "rho_loss": 0.0,
+            "delta_stoich": 0.0,
+            "rho_vb_evt": 0.0,
+            "rho_vn_evt": 0.0,
+            "rho_vbn_evt": 0.0,
+            "rho_as_evt": 0.0,
+            "rho_sw_like_evt": rho_evt,
+        },
+        "defect_site_policy": {
+            "pair_event_mode": "paired_center_gauge",
+            "x_fraction_range": [0.35, 0.65],
+            "y_fraction_range": [0.25, 0.75],
+        },
+        "edge_types": {},
+    }
+
+
+def suite_backend():
+    settings = HBNExTePBackendSettings(
+        geometry_builder="true_hbn_supercell_builder",
+        match_graphene_reference_extent=False,
+        b_n_bond_length=1.446,
+        cell_numbers=(30, 30),
+        lammps_executable="lmp_mpi",
+        mpi_ranks=4,
+        omp_threads=1,
+        use_omp_package=False,
+        use_xpfc_poc=True,
+        tensile_protocol="dynamic_symmetric_grip_pull",
+        tensile_pre_relax_steps=2000,
+        tensile_pre_pull_equil_steps=1000,
+        tensile_steps=20000,
+        tensile_total_strain=0.02,
+        xpfc_simulation_overrides={
+            "grid": {"nx_long_edge": 512},
+            "voronoi": {
+                "sigma_normal": 0.0025,
+                "sigma_defect": 0.0015,
+            },
+            "evolution": {
+                "steps": 20,
+                "save_every": 10,
+                "verbose": False,
+            },
+            "xpfc": {
+                "eta_evolution_mode": "frozen",
+            },
+        },
+    )
+    return make_hbn_extep_backend_callback(settings)
+
+
+def collect_case_row(case_name: str, case_dir: Path) -> dict[str, object]:
+    analyzer = TensileAnalyzer(str(case_dir))
+    df = analyzer.extract_lammps_data(str(case_dir / "hbn_extep_tensile_stress_strain.log"))
+    backend_summary = json.loads((case_dir / "backend_summary.json").read_text(encoding="utf-8"))
+    workflow_status = load_workflow_status(case_dir)
+    initial_data = case_dir / "hbn_with_defects_and_edges.data"
+    xpfc_data = case_dir / "hbn_reconstructed_from_xpfc.data"
+    minimized_data = case_dir / "hbn_monolayer_minimized.data"
+    stretched_data = case_dir / "hbn_extep_stretched.data"
+    type_counts_in = count_atom_types_in_lammps_data(initial_data)
+    type_counts_xpfc = count_atom_types_in_lammps_data(xpfc_data) if xpfc_data.exists() else {}
+    type_counts_out = count_atom_types_in_lammps_data(minimized_data)
+    validity = evaluate_case_validity(df, minimized_data, workflow_status)
+    formation = backend_summary.get("formation_energy", {})
+
+    return {
+        "case_name": case_name,
+        "youngs_modulus_gpa": backend_summary["objectives"]["youngs_modulus"],
+        "fracture_strength_gpa": backend_summary["objectives"]["fracture_strength"],
+        "toughness_gj_m3": backend_summary["objectives"]["toughness"],
+        "formation_energy_proxy_ev": formation.get("formation_energy_proxy_ev", ""),
+        "formation_energy_per_event_ev": formation.get("formation_energy_per_event_ev", ""),
+        "event_actual_total": backend_summary["defect_counts"]["event_actual_total"],
+        "sw_bn_like": backend_summary["defect_counts"].get("SW_BN_like", 0),
+        "v_b": backend_summary["defect_counts"]["V_B"],
+        "v_n": backend_summary["defect_counts"]["V_N"],
+        "v_bn": backend_summary["defect_counts"]["V_BN"],
+        "input_atoms": count_atoms_in_lammps_data(initial_data),
+        "input_b": type_counts_in.get(1, 0),
+        "input_n": type_counts_in.get(2, 0),
+        "xpfc_atoms": count_atoms_in_lammps_data(xpfc_data) if xpfc_data.exists() else 0,
+        "xpfc_b": type_counts_xpfc.get(1, 0),
+        "xpfc_n": type_counts_xpfc.get(2, 0),
+        "minimized_atoms": count_atoms_in_lammps_data(minimized_data),
+        "minimized_b": type_counts_out.get(1, 0),
+        "minimized_n": type_counts_out.get(2, 0),
+        "peak_strain": validity["peak_strain"],
+        "peak_stress_gpa_check": validity["peak_stress_gpa"],
+        "final_strain": validity["final_strain"],
+        "final_stress_gpa": validity["final_stress_gpa"],
+        "workflow_state": validity["workflow_state"],
+        "is_valid": validity["is_valid"],
+        "validity_status": validity["validity_status"],
+        "invalid_reasons": validity["invalid_reasons"],
+        "geometry_source": backend_summary.get("structure_meta", {}).get("geometry_source", ""),
+        "effective_b_n_bond_length": backend_summary.get("structure_meta", {}).get("effective_b_n_bond_length", ""),
+        "lattice_constant": backend_summary.get("structure_meta", {}).get("lattice_constant", ""),
+        "structure_used_for_lammps": backend_summary.get("xpfc", {}).get("structure_used_for_lammps", ""),
+        "xpfc_enabled": backend_summary.get("xpfc", {}).get("xpfc_enabled", False),
+        "structure_data_file": str(initial_data),
+        "xpfc_data_file": str(xpfc_data),
+        "minimized_data_file": str(minimized_data),
+        "stretched_data_file": str(stretched_data),
+        "defect_centers_file": str(case_dir / "hbn_defect_centers.txt"),
+        "backend_summary_file": str(case_dir / "backend_summary.json"),
+    }
+
+
+def main() -> None:
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+    suite_dir = OUTPUT_ROOT / "closed_loop_with_xpfc"
+    case_dir = suite_dir / "sw_like_single"
+    case_dir.mkdir(parents=True, exist_ok=True)
+    backend = suite_backend()
+    config = build_config(case_dir)
+
+    _write_status("running", started_at=_now(), active_case="sw_like_single")
+
+    workflow = HBNWorkflow(config, backend_callback=backend, require_bn_extep=True)
+    workflow.execute()
+
+    analyzer = TensileAnalyzer(str(case_dir))
+    df = analyzer.extract_lammps_data(str(case_dir / "hbn_extep_tensile_stress_strain.log"))
+    plot_case_curve(df, "sw_like_single", "true_hbn_closed_loop_sw_like_single", case_dir / "sw_like_single_stress_strain.png")
+
+    row = collect_case_row("sw_like_single", case_dir)
+    summary_df = pd.DataFrame([row])
+    summary_df.to_csv(suite_dir / "case_summary.csv", index=False)
+    summary_df[summary_df["is_valid"]].to_csv(suite_dir / "case_summary_valid_only.csv", index=False)
+
+    baseline_summary_path = BASELINE_DIR / "backend_summary.json"
+    if baseline_summary_path.exists():
+        baseline_summary = json.loads(baseline_summary_path.read_text(encoding="utf-8"))
+        baseline_row = {
+            "case_name": "sw_like_single",
+            "youngs_modulus_gpa": baseline_summary["objectives"]["youngs_modulus"],
+            "fracture_strength_gpa": baseline_summary["objectives"]["fracture_strength"],
+            "toughness_gj_m3": baseline_summary["objectives"]["toughness"],
+            "formation_energy_proxy_ev": baseline_summary["formation_energy"]["formation_energy_proxy_ev"],
+            "formation_energy_per_event_ev": baseline_summary["formation_energy"]["formation_energy_per_event_ev"],
+            "event_actual_total": baseline_summary["defect_counts"]["event_actual_total"],
+            "sw_bn_like": baseline_summary["defect_counts"].get("SW_BN_like", 0),
+            "v_b": baseline_summary["defect_counts"]["V_B"],
+            "v_n": baseline_summary["defect_counts"]["V_N"],
+            "v_bn": baseline_summary["defect_counts"]["V_BN"],
+            "input_atoms": count_atoms_in_lammps_data(BASELINE_DIR / "hbn_with_defects_and_edges.data"),
+            "input_b": count_atom_types_in_lammps_data(BASELINE_DIR / "hbn_with_defects_and_edges.data").get(1, 0),
+            "input_n": count_atom_types_in_lammps_data(BASELINE_DIR / "hbn_with_defects_and_edges.data").get(2, 0),
+            "minimized_atoms": count_atoms_in_lammps_data(BASELINE_DIR / "hbn_monolayer_minimized.data"),
+            "minimized_b": count_atom_types_in_lammps_data(BASELINE_DIR / "hbn_monolayer_minimized.data").get(1, 0),
+            "minimized_n": count_atom_types_in_lammps_data(BASELINE_DIR / "hbn_monolayer_minimized.data").get(2, 0),
+            "peak_strain": None,
+            "peak_stress_gpa_check": None,
+            "final_strain": None,
+            "final_stress_gpa": None,
+            "workflow_state": "backend_completed",
+            "is_valid": True,
+            "validity_status": "SMOKE_BASELINE",
+            "invalid_reasons": "",
+            "geometry_source": baseline_summary.get("structure_meta", {}).get("geometry_source", ""),
+            "effective_b_n_bond_length": baseline_summary.get("structure_meta", {}).get("effective_b_n_bond_length", ""),
+            "lattice_constant": baseline_summary.get("structure_meta", {}).get("lattice_constant", ""),
+        }
+        baseline_df = pd.DataFrame([baseline_row])
+        comparison_df = baseline_df.merge(
+            summary_df,
+            on="case_name",
+            suffixes=("_baseline", "_closed_loop"),
+        )
+        comparison_df["both_valid"] = comparison_df["is_valid_baseline"] & comparison_df["is_valid_closed_loop"]
+        comparison_df.to_csv(OUTPUT_ROOT / "baseline_vs_closed_loop_comparison.csv", index=False)
+
+        baseline_df_case = TensileAnalyzer(str(BASELINE_DIR)).extract_lammps_data(str(BASELINE_DIR / "hbn_extep_tensile_stress_strain.log"))
+        plot_case_overlay(
+            "sw_like_single",
+            baseline_df_case,
+            df,
+            OUTPUT_ROOT / "sw_like_single_overlay.png",
+        )
+
+    data_manifest = {
+        "sw_like_single": {
+            "structure_data_file": row["structure_data_file"],
+            "xpfc_data_file": row["xpfc_data_file"],
+            "minimized_data_file": row["minimized_data_file"],
+            "stretched_data_file": row["stretched_data_file"],
+            "defect_centers_file": row["defect_centers_file"],
+__DS_BASH_STATUS__ status=completed bash_id=bash-b1929340 ts=2026-04-06T17:12:28+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

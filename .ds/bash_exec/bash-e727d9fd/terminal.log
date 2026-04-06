@@ -1,0 +1,6 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-e727d9fd ts=2026-04-06T17:20:49+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+Traceback (most recent call last):
+  File "/opt/homebrew/anaconda3/bin/sample", line 5, in <module>
+    from sample import main
+ModuleNotFoundError: No module named 'sample'
+__DS_BASH_STATUS__ status=failed bash_id=bash-e727d9fd ts=2026-04-06T17:20:50+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=1 reason="none"

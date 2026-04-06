@@ -1,0 +1,139 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-d1de979c ts=2026-04-06T17:12:55+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+# Baseline Plan Template
+
+Use this when the `baseline` stage becomes concrete enough to act.
+Keep it short when the route is simple. For fast-path attach/import/prebound validation, a one-screen plan is enough if it preserves the route, command path, outputs, acceptance condition, and fallback.
+Expand the optional sections only when the route is ambiguous, code-touching, broken, multi-variant, or intended for reuse beyond the current quest.
+
+## 1. Core Contract
+
+- quest goal:
+- user's core requirements:
+- non-negotiable user constraints:
+- chosen baseline route:
+  - attach / import / reproduce / repair
+- baseline id:
+- variant id:
+- source paper:
+- source repo:
+- source commit / version / tag:
+- task:
+- dataset / split:
+- metric contract:
+- expected command path:
+- expected outputs:
+- acceptance condition:
+- cheapest fallback:
+
+## 2. Execution Path
+
+- working directory:
+- environment plan:
+- required downloads:
+- hardware assumptions:
+- smoke test needed:
+  - yes / no
+- smoke command:
+- main validation or run command:
+- expected runtime / budget:
+- durable log path:
+- verification targets:
+- fastest failure signal:
+
+## 3. Risks And Revision
+
+- main risks:
+- when to escalate from fast path to full audit:
+- revision note:
+
+## 4. Optional Expansion
+
+Fill this only when the route is no longer simple.
+
+- fallback repo or mirror:
+- checkpoints / models:
+- likely external blockers:
+- safe efficiency levers to try first:
+- health signals that justify continued monitoring rather than intervention:
+- conditions that require plan revision or kill-and-relaunch:
+- paper summary in `1-3` bullets:
+- repo summary in `1-3` bullets:
+- what the baseline actually does:
+- what the likely bottlenecks or brittle points are:
+- what still needs verification:
+
+## 5. Optional Code Touchpoints
+
+List the main files or modules only when you expect real inspection or edits.
+
+| Path | Role | Why it matters now | Expected action | Notes |
+|---|---|---|---|---|
+| | | | inspect / modify / leave alone | |
+
+## 6. Optional Verification Plan
+
+- required result files:
+- required metric keys:
+- comparability checks:
+- acceptance condition:
+- downgrade / blocked condition:
+
+## 7. Checklist Link
+
+- checklist path:
+- which item should move next:
+
+## 8. Revision Log
+
+| Time | What changed | Why it changed | Impact on execution |
+|---|---|---|---|
+| | | | |
+
+__CUT__
+# Baseline Checklist Template
+
+Use this as a living checklist.
+Keep it short by default. For a fast path, complete the core checklist first and expand only if the route becomes complex or unstable.
+
+## Identity
+
+- baseline id:
+- route:
+- owner stage:
+
+## Core
+
+- [ ] baseline object and route are explicit
+- [ ] dataset / split and metric contract are explicit enough to judge comparability
+- [ ] `PLAN.md` captures the command path, expected outputs, acceptance condition, and fallback
+- [ ] smoke decision is explicit:
+  - skipped for a justified reason, or run once with outputs checked
+- [ ] real validation/run decision is explicit:
+  - skipped for a justified reason, or launched/read with durable evidence
+- [ ] expected result files and required metrics are checked
+- [ ] baseline is accepted, blocked, or waived with a durable note
+
+## Closeout
+
+- [ ] concise `1-2` sentence baseline summary written
+- [ ] next stage named explicitly
+
+## Optional Expansion
+
+Fill this only when the route becomes full-audit, repair-heavy, or publication-oriented.
+
+- [ ] paper source identified
+- [ ] repo source identified
+- [ ] paper read enough to restate the core method faithfully
+- [ ] repo read enough to identify the real entrypoints
+- [ ] main files to inspect or modify listed
+- [ ] working directory confirmed
+- [ ] environment route chosen
+- [ ] key dependencies checked
+- [ ] model / data download path confirmed
+- [ ] fallback source recorded for critical downloads
+- [ ] monitoring cadence started
+- [ ] health signals confirmed
+- [ ] any execution deviation reflected back into `PLAN.md`
+- [ ] verification note written
+__DS_BASH_STATUS__ status=completed bash_id=bash-d1de979c ts=2026-04-06T17:12:56+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

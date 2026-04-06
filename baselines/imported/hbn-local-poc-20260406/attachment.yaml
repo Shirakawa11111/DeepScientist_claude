@@ -1,0 +1,19 @@
+baseline_id: hbn-local-poc-20260406
+status: candidate
+route: import
+source_type: local_git_worktree
+source_path: /Users/bojingkai/Desktop/20250612-2
+source_commit: 749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6
+origin_url: https://github.com/Shirakawa11111/Multi-scale-simulation.git
+user_supplied_repo_url: https://github.com/Shirakawa11111/Multiscale-simulation-of-h-BN-migration.git
+user_supplied_repo_reachable: false
+selected_variant: sw_bn_like_single
+selected_artifacts:
+  - revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406/smoke_result.json
+  - revision_support/hbn_06_case_runs/true_hbn_closed_loop_sw_like_single_local_20260406/run_status.json
+  - revision_support/hbn_06_case_runs/true_hbn_closed_loop_sw_like_single_local_20260406/baseline_vs_closed_loop_comparison.csv
+trust_status: usable_with_verification
+notes:
+  - External source contains h-BN migration audit notes and h-BN-specific XPFC PoC code.
+  - No top-level dependency manifest was found in the source worktree; the current fast path depends on the local virtualenv.
+  - Quest-local metric contract and verification note are still pending.

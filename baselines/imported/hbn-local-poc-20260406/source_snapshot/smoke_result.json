@@ -1,0 +1,21 @@
+{
+  "workflow_success": true,
+  "status_path": "/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406/sw_like_single/workflow_status.json",
+  "backend_summary_exists": true,
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 0,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 1,
+    "atoms_removed": 0
+  },
+  "objectives": {
+    "youngs_modulus": 728.8887494071296,
+    "bending_rigidity": 0.0,
+    "toughness": 0.165273999945,
+    "fracture_strength": 16.276708
+  }
+}

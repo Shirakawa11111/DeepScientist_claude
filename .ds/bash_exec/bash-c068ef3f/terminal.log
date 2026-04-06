@@ -1,0 +1,9 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-c068ef3f ts=2026-04-06T17:11:20+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason="none"
+/Users/bojingkai/Desktop/20250612-2/src/multiscale_modules/workflow/hbn_extep_backend.py|67920
+/Users/bojingkai/Desktop/20250612-2/src/multiscale_modules/workflow/HBNSimulation.py|15373
+/Users/bojingkai/Desktop/20250612-2/src/multiscale_modules/xpfc/HBNXPFCModel_POC.py|5664
+/Users/bojingkai/Desktop/20250612-2/src/optimization/hbn_defect_space.py|9894
+/Users/bojingkai/Desktop/20250612-2/src/lammps_scripts/BN.extep|6575
+/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_00_audit/hbn_migration_gap_report.md|22768
+/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_03_xpfc/hbn_xpfc_migration_plan.md|16096
+__DS_BASH_STATUS__ status=completed bash_id=bash-c068ef3f ts=2026-04-06T17:11:21+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason="none"

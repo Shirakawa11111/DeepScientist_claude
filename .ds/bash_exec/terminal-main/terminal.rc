@@ -1,0 +1,4 @@
+PS1='\w$ '
+PS2='> '
+PROMPT_COMMAND='printf "__DS_TERMINAL_PROMPT__ cwd_b64=%s ts=%s\n" "$(printf "%s" "$PWD" | base64 | tr -d "\n")" "$(date -u +%FT%TZ)" >> "${DS_TERMINAL_PROMPT_PATH}"'
+bind 'set enable-bracketed-paste off' >/dev/null 2>&1 || true

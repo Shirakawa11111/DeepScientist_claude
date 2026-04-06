@@ -1,0 +1,6 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-e727d9fd ts=2026-04-06T17:20:49+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T17:20:49+00:00"}
+{"seq": 2, "stream": "stdout", "line": "Traceback (most recent call last):", "timestamp": "2026-04-06T17:20:50+00:00"}
+{"seq": 3, "stream": "stdout", "line": "  File \"/opt/homebrew/anaconda3/bin/sample\", line 5, in <module>", "timestamp": "2026-04-06T17:20:50+00:00"}
+{"seq": 4, "stream": "stdout", "line": "    from sample import main", "timestamp": "2026-04-06T17:20:50+00:00"}
+{"seq": 5, "stream": "stdout", "line": "ModuleNotFoundError: No module named 'sample'", "timestamp": "2026-04-06T17:20:50+00:00"}
+{"seq": 6, "stream": "system", "line": "__DS_BASH_STATUS__ status=failed bash_id=bash-e727d9fd ts=2026-04-06T17:20:50+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=1 reason=\"none\"", "timestamp": "2026-04-06T17:20:50+00:00"}

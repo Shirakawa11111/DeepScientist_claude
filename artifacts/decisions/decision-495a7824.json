@@ -1,0 +1,61 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-495a7824",
+  "id": "decision-495a7824",
+  "quest_id": "002",
+  "created_at": "2026-04-06T17:35:17+00:00",
+  "updated_at": "2026-04-06T17:35:17+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-2ef3ce25"
+  },
+  "status": "in_progress",
+  "branch": "main",
+  "head_commit": "f8f39965d3dafb138439fca086f206d36bdd2c8e",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "stage": "baseline",
+  "title": "Use external local h-BN PoC as imported baseline candidate",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The external local worktree already contains the referenced h-BN audit notes, h-BN-specific workflow code, a successful historical smoke artifact, and a valid closed-loop comparison artifact. Fresh reruns show very slow scientific-library imports rather than a clean immediate failure, so the right next move is monitored verification rather than blind rerun churn or premature acceptance.",
+  "summary": "Keep the imported local candidate active, do not confirm the baseline gate yet, and continue monitoring the fresh smoke rerun until it reaches the workflow or fails explicitly.",
+  "evidence": [
+    "external local worktree found at /Users/bojingkai/Desktop/20250612-2",
+    "source commit 749d5cd4e1e1d2945035a2bfe935b4476ae3bdf6 with origin https://github.com/Shirakawa11111/Multi-scale-simulation.git",
+    "quest-local imported snapshot under baselines/imported/hbn-local-poc-20260406/source_snapshot",
+    "quest-local metric contract under baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+    "smoke monitoring note under artifacts/reports/hbn-local-poc-smoke-monitoring-20260406.md"
+  ],
+  "next_recommended_action": "Monitor the active import-time smoke verification until it reaches the real workflow or fails explicitly, then update the verification note and decide baseline accept/block.",
+  "comment": "Record the current baseline route decision after importing source snapshots and opening slow-start smoke monitoring.",
+  "run_id": "run-2ef3ce25",
+  "anchor": "baseline",
+  "semantic_key": "decision:baseline:continue:continue:913caebc19b4abbabc478e07e001a567bd5faa096a3af99dd54c872aa83be3fd",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The external local worktree already contains the referenced h-BN audit notes, h-BN-specific workflow code, a successful historical smoke artifact, and a valid closed-loop comparison artifact. Fresh reruns show very slow scientific-library imports rather than a clean immediate failure, so the right next move is monitored verification rather than blind rerun churn or premature acceptance.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-495a7824",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

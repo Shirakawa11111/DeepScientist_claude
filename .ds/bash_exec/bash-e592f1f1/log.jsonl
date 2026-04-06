@@ -1,0 +1,30 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-e592f1f1 ts=2026-04-06T17:12:25+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=none reason=\"none\"", "timestamp": "2026-04-06T17:12:25+00:00"}
+{"seq": 2, "stream": "stdout", "line": "{", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 3, "stream": "stdout", "line": "  \"workflow_success\": true,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 4, "stream": "stdout", "line": "  \"status_path\": \"/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_sw_like_single_smoke_local_20260406/sw_like_single/workflow_status.json\",", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 5, "stream": "stdout", "line": "  \"backend_summary_exists\": true,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 6, "stream": "stdout", "line": "  \"defect_counts\": {", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 7, "stream": "stdout", "line": "    \"event_target_total\": 1,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 8, "stream": "stdout", "line": "    \"event_actual_total\": 1,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 9, "stream": "stdout", "line": "    \"V_B\": 0,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 10, "stream": "stdout", "line": "    \"V_N\": 0,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 11, "stream": "stdout", "line": "    \"V_BN\": 0,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 12, "stream": "stdout", "line": "    \"AS_pair\": 0,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 13, "stream": "stdout", "line": "    \"SW_BN_like\": 1,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 14, "stream": "stdout", "line": "    \"atoms_removed\": 0", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 15, "stream": "stdout", "line": "  },", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 16, "stream": "stdout", "line": "  \"objectives\": {", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 17, "stream": "stdout", "line": "    \"youngs_modulus\": 728.8887494071296,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 18, "stream": "stdout", "line": "    \"bending_rigidity\": 0.0,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 19, "stream": "stdout", "line": "    \"toughness\": 0.165273999945,", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 20, "stream": "stdout", "line": "    \"fracture_strength\": 16.276708", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 21, "stream": "stdout", "line": "  }", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 22, "stream": "stdout", "line": "}", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 23, "stream": "stdout", "line": "", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 24, "stream": "stdout", "line": "__CUT__", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 25, "stream": "stdout", "line": "{", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 26, "stream": "stdout", "line": "  \"state\": \"completed\",", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 27, "stream": "stdout", "line": "  \"completed_at\": \"2026-04-06T13:52:58+09:00\",", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 28, "stream": "stdout", "line": "  \"output_root\": \"/Users/bojingkai/Desktop/20250612-2/revision_support/hbn_06_case_runs/true_hbn_closed_loop_sw_like_single_local_20260406\"", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 29, "stream": "stdout", "line": "}", "timestamp": "2026-04-06T17:12:26+00:00"}
+{"seq": 30, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-e592f1f1 ts=2026-04-06T17:12:26+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-2ef3ce25 exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T17:12:26+00:00"}
