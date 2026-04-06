@@ -1,0 +1,55 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-9e3d6740 ts=2026-04-06T18:42:10+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason="none"
+quest_id: '002'
+title: Multiscale-simulation-of-h-BN-migration
+quest_root: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002
+status: running
+active_anchor: idea
+baseline_gate: confirmed
+confirmed_baseline_ref:
+  baseline_id: hbn-local-poc-20260406
+  variant_id: sw_bn_like_single
+  baseline_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406
+  baseline_root_rel_path: baselines/imported/hbn-local-poc-20260406
+  metric_contract_json_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+  metric_contract_json_rel_path: baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+  source_mode: imported
+  confirmed_at: '2026-04-06T18:38:28+00:00'
+  comment: Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref
+    and clear the pending baseline gate using the already verified imported
+    baseline.
+__DS_BASH_CR__requested_baseline_ref: null
+
+startup_contract:
+  schema_version: 4
+  workspace_mode: autonomous
+  user_language: zh
+  need_research_paper: true
+  research_intensity: balanced
+  decision_policy: autonomous
+  launch_mode: standard
+  standard_profile: canonical_research_graph
+  custom_profile: freeform
+  review_followup_policy: audit_only
+  baseline_execution_policy: auto
+  manuscript_edit_mode: none
+  scope: baseline_plus_direction
+  baseline_mode: restore_from_url
+  resource_policy: balanced
+  time_budget_hours: 24
+  git_strategy: semantic_head_plus_controlled_integration
+  runtime_constraints: ''
+  objectives: []
+  baseline_urls: []
+  paper_urls: []
+  entry_state_summary: ''
+  review_summary: ''
+  review_materials: []
+  custom_brief: ''
+  project_display:
+    template: experiment
+    accent_color: sage
+default_runner: codex
+created_at: '2026-04-06T16:36:31+00:00'
+updated_at: '2026-04-06T18:41:09+00:00'
+active_run_id: run-625bbf8c
+__DS_BASH_STATUS__ status=completed bash_id=bash-9e3d6740 ts=2026-04-06T18:42:11+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason="none"

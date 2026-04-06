@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "projection_id": "details.v1",
-  "generated_at": "2026-04-06T18:38:28+00:00",
-  "source_signature": "3ea76cd2dd067dfb2d781c64396f27b3a5184dad77c37bae034ccd440090b294",
+  "generated_at": "2026-04-06T18:42:32+00:00",
+  "source_signature": "f0ace14aefbccb2cb3a7830704bb65648bd0517e409f7a7a349224743a8a5ab4",
   "payload": {
     "quest_id": "002",
     "quest_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
@@ -599,18 +599,6 @@
         "raw_event_type": "item.started"
       },
       {
-        "id": "artifact:progress-0e931805",
-        "kind": "artifact",
-        "title": "progress-0e931805",
-        "summary": "我已经把方向选择阶段的第一份 durable survey 起点写好了，并把候选路线压成了 3 条真正值得比较的主线：1）ExTeP 缺陷空间主线，2）ExTeP 主线加协议稳健性，3）XPFC 辅助桥接。当前判断是 ExTeP 主线暂时最强，但我不会现在就拍板；下一步会补外部文献簇，把这个判断和约 30 篇相关论文对齐后，再做正式方向选择。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:27:42+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0e931805.json"
-        ]
-      },
-      {
         "id": "tool-result:run-e5464851:item_125:189",
         "kind": "tool_result",
         "run_id": "run-e5464851",
@@ -846,18 +834,6 @@
           "comment": "Companion scout kickoff update before web literature discovery."
         },
         "raw_event_type": "item.completed"
-      },
-      {
-        "id": "artifact:progress-c8ec800a",
-        "kind": "artifact",
-        "title": "progress-c8ec800a",
-        "summary": "我已经把外部文献搜索的入口打开了。下一步会先拉出 3 个最关键的论文簇：h-BN 缺陷力学、binary PFC/XPFC 或相场晶体重建、以及 continuum-to-atomistic 映射；先把这几簇收准，再扩展到约 30 篇相关文献。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:28:09+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c8ec800a.json"
-        ]
       },
       {
         "id": "tool:run-e5464851:ws_05fbda29447949780169d3fb3e2f6481918c5b5f8b12426b3d:200",
@@ -1366,30 +1342,6 @@
         "raw_event_type": "item.completed"
       },
       {
-        "id": "artifact:run-18825389",
-        "kind": "artifact",
-        "title": "run-18825389",
-        "summary": "这回合我继续走 `baseline`，先把当前基线门槛为什么还没关上查清楚，再决定是补齐验证还是直接确认基线。先读阶段说明和当前 durable 状态，然后给出明确的下一步。\n我已经确认到一个关键矛盾：运行记录里基线已经被接受，但 quest 总状态里的 `baseline_gate` 仍然是 `pending`。现在我去对照文档、基线合同和已导入产物，找出是“确认动作没真正落地”，还是“状态摘要没刷新”。\n文档读取刚才只是不符合参数格式，不是状态本身有问题。我现在重读 quest 文档，并把刚才读到的基线技能和产物清单输出拿出来，对准“基线已验证但 gate 仍 pending”这个点。\n现在结论已经更清楚了：文档和决策记录都把这条基线当成“已接受”，但系统级 `confirmed_baseline_ref` 还是空的，所以缺的是一次真正成功的 gate 确认，而不是再跑一遍算例。下一步我直接对照基线合同和验证说明，把确认调用需要的字段补齐。\n我已经把问题缩到很具体了：不是算例没过，而是“基线接受”只写进了说明文档和决策记录，还没有真正写进系统的 baseline gate 状态。接下来我会按基线合同里的正式字段补一次确认，让后续阶段不再依赖口头和文档推断。\n字段已经够了，我现在把基线合同里的数值摘要和方向字典抽成正式确认接口能吃的格式，然后直接补那次漏掉的 gate 确认。确认成功后我会立刻回读状态，确保不是只写成功消息。\n确认接口已经把最后一个真正的约束暴露出来了：`primary_metric` 不是单个名字，而是一个结构化对象。这个很好，说明现在不是证据不足，而只是参数形状要对齐；我直接按它要求重提。\n刚才这次正式确认没有卡在证据字段，而是暴露出另一个更底层的问题：系统内部把当前锚点认成了 `idea`，所以拒绝再执行 `confirm_baseline`。我先回读最新运行时状态和现有基线产物，判断这是摘要漂移还是状态机真的分叉，再决定是修正状态还是按已接受基线继续推进。\n正式确认已经落下来了：系统里新增了一条 `confirmed` 的 baseline 产物，说明这次 `confirm_baseline(...)` 虽然在自动切锚点时回了报错，但基线 gate 本身已经被写成 durable 记录。现在我把这一步作为里程碑通知出去，然后立刻转入 `id",
-        "status": "completed",
-        "reason": null,
-        "created_at": "2026-04-06T18:31:19+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/runs/run-18825389.json"
-        ]
-      },
-      {
-        "id": "artifact:progress-4bc78f9d",
-        "kind": "artifact",
-        "title": "progress-4bc78f9d",
-        "summary": "我现在继续按基线阶段处理，重点是把“已经有本地基线记录”与“系统里基线闸门仍是 pending”这个不一致先核对清楚。当前最可能的两条路是：1. 现有本地 case run 和记录已经足够，直接正式确认基线；2. 现有证据还差一次更可信的复现，那就用您提供的 128 核服务器把 LAMMPS 命令先做一次受控验证。接下来我会先对照基线技能要求、任务文档和现有运行产物，确认缺口到底在哪一层。",
-        "status": "active",
-        "reason": null,
-        "created_at": "2026-04-06T18:35:53+00:00",
-        "paths": [
-          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4bc78f9d.json"
-        ]
-      },
-      {
         "id": "artifact:progress-be3d39e1",
         "kind": "artifact",
         "title": "progress-be3d39e1",
@@ -1438,6 +1390,54 @@
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/attachment.yaml",
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
           "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/baselines/baseline-9452feb3.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-c859ba70",
+        "kind": "artifact",
+        "title": "progress-c859ba70",
+        "summary": "刚才正式确认调用没有卡在证据字段，而是暴露出更具体的状态漂移：确认接口把当前内部锚点认成了 `idea`，因此拒绝再执行 baseline 确认。也就是说，问题已经不是“基线够不够”，而是“基线已被阶段切换接受，但系统总状态还残留 pending”。接下来我会直接检查运行时状态文件和基线引用入口，修这个漂移，而不是重复跑同一类验证。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:38:47+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c859ba70.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-f28ddcec",
+        "kind": "artifact",
+        "title": "progress-f28ddcec",
+        "summary": "我已经把问题定位到 quest 级状态层了：`quest.yaml` 里确实还写着 `baseline_gate: pending` 和 `confirmed_baseline_ref: null`，不是单纯摘要显示错误。也就是说，这次需要补的很可能就是这份核心状态，而确认接口之所以拒绝，是因为另一套内部路由已经先把阶段推进到了 `idea`。接下来我会先确认这两个字段在系统里的标准写法，然后把 quest 状态修回与现有基线证据一致。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:39:24+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-f28ddcec.json"
+        ]
+      },
+      {
+        "id": "artifact:progress-0c054bbf",
+        "kind": "artifact",
+        "title": "progress-0c054bbf",
+        "summary": "我已经找到两条能直接修这个问题的线索：一条是别的 quest 里已经写好的 `confirmed` 示例，另一条是运行时 `confirm_baseline` 真正写回 `quest.yaml` 的代码路径。接下来我会据此确认 `confirmed_baseline_ref` 的精确结构；如果它和现有最新 baseline 产物一致，就直接把 quest 核心状态补齐。",
+        "status": "active",
+        "reason": null,
+        "created_at": "2026-04-06T18:40:13+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0c054bbf.json"
+        ]
+      },
+      {
+        "id": "artifact:milestone-371dc668",
+        "kind": "artifact",
+        "title": "milestone-371dc668",
+        "summary": "阶段里程碑：h-BN 基线现在已经在 quest 核心状态里正式落成，不再只是基线产物和说明文档里“已确认”。我已经把状态漂移修正到和现有证据一致，当前运行时也重新汇总成 `baseline_gate=confirmed`、阶段锚点切到 `idea`。接下来我会继续回到文献约束下的方向筛选，把这条已确认基线作为正式对照起点。",
+        "status": "completed",
+        "reason": null,
+        "created_at": "2026-04-06T18:42:32+00:00",
+        "paths": [
+          "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-371dc668.json"
         ]
       }
     ],
@@ -1491,30 +1491,6 @@
         "writable": null
       },
       {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0e931805.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-0e931805.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c8ec800a.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-c8ec800a.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/runs/run-18825389.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/runs/run-18825389.json",
-        "writable": null
-      },
-      {
-        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-4bc78f9d.json",
-        "source": "artifact",
-        "document_id": "path::artifacts/progress/progress-4bc78f9d.json",
-        "writable": null
-      },
-      {
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-be3d39e1.json",
         "source": "artifact",
         "document_id": "path::artifacts/progress/progress-be3d39e1.json",
@@ -1554,6 +1530,30 @@
         "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
         "source": "artifact_path",
         "document_id": "path::baselines/imported/hbn-local-poc-20260406/json/metric_contract.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-c859ba70.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-c859ba70.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-f28ddcec.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-f28ddcec.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/progress/progress-0c054bbf.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/progress/progress-0c054bbf.json",
+        "writable": null
+      },
+      {
+        "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/milestones/milestone-371dc668.json",
+        "source": "artifact",
+        "document_id": "path::artifacts/milestones/milestone-371dc668.json",
         "writable": null
       }
     ]

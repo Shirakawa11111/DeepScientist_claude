@@ -1,0 +1,27 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-5ddf1a05 ts=2026-04-06T18:39:59+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason="none"
+quest_id: '001'
+title: Build a surrogate-accelerated inverse identification workflow for hydrogen
+  trapping parameters from TDS curves, starting with a validated 1D Oriani/McNabb-Foster
+  forward-model and benchmark plan derived from the local Research_plan materials.
+quest_root: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001
+status: running
+active_anchor: analysis-campaign
+baseline_gate: confirmed
+confirmed_baseline_ref:
+  baseline_id: tds_forward_month1_scaffold
+  variant_id: oriani_multi_trap_section_4_4_init_only
+  baseline_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold
+  baseline_root_rel_path: baselines/local/tds_forward_month1_scaffold
+  metric_contract_json_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/001/baselines/local/tds_forward_month1_scaffold/json/metric_contract.json
+  metric_contract_json_rel_path: baselines/local/tds_forward_month1_scaffold/json/metric_contract.json
+  source_mode: local
+  confirmed_at: '2026-04-05T20:06:23+00:00'
+  comment: Confirm the scaffold baseline using the strict metric contract schema required
+    by confirm_baseline.
+requested_baseline_ref: null
+startup_contract: null
+default_runner: codex
+created_at: '2026-04-04T17:55:32+00:00'
+updated_at: '2026-04-06T18:03:12+00:00'
+active_run_id: run-521dac6b
+__DS_BASH_STATUS__ status=completed bash_id=bash-5ddf1a05 ts=2026-04-06T18:40:00+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason="none"

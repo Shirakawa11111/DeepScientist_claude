@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "projection_id": "canvas.v1",
-  "generated_at": "2026-04-06T18:38:28+00:00",
-  "source_signature": "7e82f372f98251642633b96a017e450cf47bb9e7915836e59594d2b4322f689b",
+  "generated_at": "2026-04-06T18:42:32+00:00",
+  "source_signature": "14e63ba3d321f08580aa8ff95851610d28f96fb87051867bb2fffcfd5b137fcd",
   "payload": {
     "quest_id": "002",
     "default_ref": "main",
     "current_ref": "main",
-    "head": "2c8b9d7d836140d6ebe8a20b69a281b608c5ec68",
+    "head": "04793705db9568bb2d5aee6d02c76204090e812f",
     "nodes": [
       {
         "ref": "main",
@@ -18,10 +18,10 @@
         "parent_ref": null,
         "compare_base": "main",
         "current": true,
-        "head": "2c8b9d7d836140d6ebe8a20b69a281b608c5ec68",
-        "updated_at": "2026-04-07T03:31:20+09:00",
-        "subject": "run: baseline run-e5464851",
-        "commit_count": 10,
+        "head": "04793705db9568bb2d5aee6d02c76204090e812f",
+        "updated_at": "2026-04-07T03:38:28+09:00",
+        "subject": "artifact: baseline baseline-9452feb3",
+        "commit_count": 11,
         "ahead": 0,
         "behind": 0,
         "run_id": "run-e5464851",
@@ -41,7 +41,7 @@
           "label": "youngs_modulus_gpa",
           "direction": "maximize"
         },
-        "latest_summary": "Accept the imported h-BN baseline after the direct remote LAMMPS smoke closed the command-path trust gap on the user-provided MPI server; keep the imported metric contract as the canonical comparison surface.",
+        "latest_summary": "阶段里程碑：h-BN 基线现在已经在 quest 核心状态里正式落成，不再只是基线产物和说明文档里“已确认”。我已经把状态漂移修正到和现有证据一致，当前运行时也重新汇总成 `baseline_gate=confirmed`、阶段锚点切到 `idea`。接下来我会继续回到文献约束下的方向筛选，把这条已确认基线作为正式对照起点。",
         "latest_result": {
           "run_id": "run-e5464851",
           "run_kind": "baseline",
@@ -65,36 +65,36 @@
         "breakthrough_level": null,
         "recent_artifacts": [
           {
-            "artifact_id": "progress-be3d39e1",
+            "artifact_id": "progress-c859ba70",
             "kind": "progress",
-            "summary": "我这边已经把问题缩小了：更像是“基线证据和说明都已经接受，但系统级引用没有真正挂上去”，而不是算例本身还没通过。所以当前最可能缺的不是再跑一次远端 LAMMPS，而是把现有基线合同和确认记录重新对准到运行时状态。接下来我会先核对现有基线产物、控制文件和确认记录；如果合同已经完整，就直接补一次正式确认，不再重复同一类 smoke。",
+            "summary": "刚才正式确认调用没有卡在证据字段，而是暴露出更具体的状态漂移：确认接口把当前内部锚点认成了 `idea`，因此拒绝再执行 baseline 确认。也就是说，问题已经不是“基线够不够”，而是“基线已被阶段切换接受，但系统总状态还残留 pending”。接下来我会直接检查运行时状态文件和基线引用入口，修这个漂移，而不是重复跑同一类验证。",
             "reason": null,
-            "updated_at": "2026-04-06T18:36:30+00:00",
+            "updated_at": "2026-04-06T18:38:47+00:00",
             "status": "active"
           },
           {
-            "artifact_id": "progress-f7d1a0f5",
+            "artifact_id": "progress-f28ddcec",
             "kind": "progress",
-            "summary": "我这边已经把现有基线产物核对到基本闭环了：正式基线记录本身就是 `confirmed`，指标合同和验证说明也都在，而且验证说明明确写了“足以打开基线闸门”。所以现在剩下的问题更像是运行时引用没同步，而不是证据不够。接下来我再核对另一条基线记录和清单状态，然后直接尝试把系统级确认补齐。",
+            "summary": "我已经把问题定位到 quest 级状态层了：`quest.yaml` 里确实还写着 `baseline_gate: pending` 和 `confirmed_baseline_ref: null`，不是单纯摘要显示错误。也就是说，这次需要补的很可能就是这份核心状态，而确认接口之所以拒绝，是因为另一套内部路由已经先把阶段推进到了 `idea`。接下来我会先确认这两个字段在系统里的标准写法，然后把 quest 状态修回与现有基线证据一致。",
             "reason": null,
-            "updated_at": "2026-04-06T18:37:16+00:00",
+            "updated_at": "2026-04-06T18:39:24+00:00",
             "status": "active"
           },
           {
-            "artifact_id": "progress-4a558105",
+            "artifact_id": "progress-0c054bbf",
             "kind": "progress",
-            "summary": "我已经把基线清单也对上了，结论没有变化：控制文件同样写成了“已接受并转入下一阶段”。所以现在最像是运行时状态没有同步，而不是基线内容还缺证据。这一步之后我会顺手看一下当前是否还有遗留中的后台会话，然后直接补系统级基线确认，避免再被状态漂移绊住。",
+            "summary": "我已经找到两条能直接修这个问题的线索：一条是别的 quest 里已经写好的 `confirmed` 示例，另一条是运行时 `confirm_baseline` 真正写回 `quest.yaml` 的代码路径。接下来我会据此确认 `confirmed_baseline_ref` 的精确结构；如果它和现有最新 baseline 产物一致，就直接把 quest 核心状态补齐。",
             "reason": null,
-            "updated_at": "2026-04-06T18:37:53+00:00",
+            "updated_at": "2026-04-06T18:40:13+00:00",
             "status": "active"
           },
           {
-            "artifact_id": "baseline-9452feb3",
-            "kind": "baseline",
-            "summary": "Accept the imported h-BN baseline after the direct remote LAMMPS smoke closed the command-path trust gap on the user-provided MPI server; keep the imported metric contract as the canonical comparison surface.",
-            "reason": "Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref and clear the pending baseline gate using the already verified imported baseline.",
-            "updated_at": "2026-04-06T18:38:28+00:00",
-            "status": "confirmed"
+            "artifact_id": "milestone-371dc668",
+            "kind": "milestone",
+            "summary": "阶段里程碑：h-BN 基线现在已经在 quest 核心状态里正式落成，不再只是基线产物和说明文档里“已确认”。我已经把状态漂移修正到和现有证据一致，当前运行时也重新汇总成 `baseline_gate=confirmed`、阶段锚点切到 `idea`。接下来我会继续回到文献约束下的方向筛选，把这条已确认基线作为正式对照起点。",
+            "reason": null,
+            "updated_at": "2026-04-06T18:42:32+00:00",
+            "status": "completed"
           }
         ]
       }

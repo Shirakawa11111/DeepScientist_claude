@@ -1,0 +1,42 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-c2f5a5ba ts=2026-04-06T18:40:52+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason="none"
+{
+  "kind": "baseline",
+  "schema_version": 1,
+  "artifact_id": "baseline-9452feb3",
+  "id": "baseline-9452feb3",
+  "quest_id": "002",
+  "created_at": "2026-04-06T18:38:28+00:00",
+  "updated_at": "2026-04-06T18:38:28+00:00",
+  "source": {
+    "kind": "system",
+    "role": "artifact"
+  },
+  "status": "confirmed",
+  "branch": "main",
+  "head_commit": "2c8b9d7d836140d6ebe8a20b69a281b608c5ec68",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "summary": "Accept the imported h-BN baseline after the direct remote LAMMPS smoke closed the command-path trust gap on the user-provided MPI server; keep the imported metric contract as the canonical comparison surface.",
+  "reason": "Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref and clear the pending baseline gate using the already verified imported baseline.",
+  "baseline_id": "hbn-local-poc-20260406",
+  "baseline_variant_id": "sw_bn_like_single",
+  "baseline_kind": "imported",
+  "default_variant_id": "sw_bn_like_single",
+  "baseline_variants": [
+    {
+      "variant_id": "sw_bn_like_single",
+      "label": "sw_bn_like_single",
+      "metrics_summary": {
+        "youngs_modulus_gpa": 728.8887494071296,
+        "fracture_strength_gpa": 16.276708,
+        "toughness_gj_m3": 0.165273999945,
+        "formation_energy_proxy_ev": 8.09387403619985,
+        "formation_energy_per_event_ev": 8.09387403619985,
+        "event_actual_total": 1.0,
+        "input_atoms": 3598.0,
+        "input_b": 1799.0,
+        "input_n": 1799.0,
+        "minimized_atoms": 3598.0,
+        "minimized_b": 1799.0,
+        "minimized_n": 1799.0,
+__DS_BASH_STATUS__ status=completed bash_id=bash-c2f5a5ba ts=2026-04-06T18:40:53+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason="none"

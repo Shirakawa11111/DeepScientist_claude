@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-0c054bbf",
+  "id": "progress-0c054bbf",
+  "quest_id": "002",
+  "created_at": "2026-04-06T18:40:13+00:00",
+  "updated_at": "2026-04-06T18:40:13+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "main",
+  "head_commit": "04793705db9568bb2d5aee6d02c76204090e812f",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+  "workspace_rel_path": ".",
+  "message": "我已经找到两条能直接修这个问题的线索：一条是别的 quest 里已经写好的 `confirmed` 示例，另一条是运行时 `confirm_baseline` 真正写回 `quest.yaml` 的代码路径。接下来我会据此确认 `confirmed_baseline_ref` 的精确结构；如果它和现有最新 baseline 产物一致，就直接把 quest 核心状态补齐。",
+  "summary": "我已经找到两条能直接修这个问题的线索：一条是别的 quest 里已经写好的 `confirmed` 示例，另一条是运行时 `confirm_baseline` 真正写回 `quest.yaml` 的代码路径。接下来我会据此确认 `confirmed_baseline_ref` 的精确结构；如果它和现有最新 baseline 产物一致，就直接把 quest 核心状态补齐。",
+  "summary_preview": "我已经找到两条能直接修这个问题的线索：一条是别的 quest 里已经写好的 `confirmed` 示例，另一条是运行时 `confirm_baseline` 真正写回 `quest.yaml` 的代码路径。接下来我会据此确认 `confirmed_baseline_ref` 的精确结构；如果它和现有最新 baseline 产物一致，就直接把 quest 核心状态补齐。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-0c054bbf",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-0c054bbf",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
