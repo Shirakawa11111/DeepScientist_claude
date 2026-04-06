@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "projection_id": "git_canvas.v1",
-  "generated_at": "2026-04-06T18:17:44+00:00",
-  "source_signature": "e718cd3db91b943e388caef81ce0d942a6b2ad5463602572d30c138a21ca7425",
+  "generated_at": "2026-04-06T18:17:53+00:00",
+  "source_signature": "4d9a3926097f2c24be70cf5217e5f32d47bad10339ed1d40e7cc384b60d66aa7",
   "payload": {
     "quest_id": "002",
     "workspace_mode": "copilot",
