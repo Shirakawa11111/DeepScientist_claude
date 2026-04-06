@@ -1,0 +1,97 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-d7f8cf8c",
+  "id": "decision-d7f8cf8c",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:13:37+00:00",
+  "updated_at": "2026-04-06T21:13:37+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-43e425e1"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "f56d6be2ada2f61b5720f94cc848a31657b24abe",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "stage": "idea",
+  "title": "Hand off idea-5448dd5d into experiment preparation while the literature gate remains open",
+  "summary": "The selected child idea is already durable and specific enough to stop further route churn. The dominant next move is to translate that line into experiment-prep documents and an executable repaired-pilot contract, while continuing the paper sweep toward the user-required ~30-paper neighborhood.",
+  "decision_type": "stage_handoff",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The current frontier is no longer bottlenecked by mechanism-family ambiguity. The winning child line already captures the strongest evidence-grounded repair package, so additional ideation would mostly repeat work; the real remaining uncertainty is whether the literature-backed defect-taxonomy, vacancy-state, and kinetics package can be encoded cleanly and then validated in a repaired pilot on the unchanged baseline surface.",
+  "winner": "next_step_experiment_prep_on_idea_5448dd5d",
+  "novelty_label": "incremental_but_valuable",
+  "quality_gate": {
+    "novelty": 1,
+    "falsifiability": 2,
+    "feasibility": 2,
+    "evidence_quality": 2,
+    "constraint_fit": 2,
+    "total": 9
+  },
+  "candidates": [
+    {
+      "id": "next_step_experiment_prep_on_idea_5448dd5d",
+      "status": "selected",
+      "why_now": "The child line is already submitted durably, the baseline and first remote pilot are trusted, and the next evidence bottleneck is executable contract-writing rather than more route generation."
+    },
+    {
+      "id": "next_step_continue_idea_broadening_before_any_prep",
+      "status": "deferred",
+      "why_not_now": "The literature neighborhood is still incomplete, but the route itself is already specific enough. Staying in idea-only mode would delay the more informative step: writing the repaired-pilot contract and checking whether it can survive smoke validation."
+    },
+    {
+      "id": "next_step_branch_to_xpfc_primary_now",
+      "status": "rejected_for_now",
+      "why_not_now": "XPFC/PFC still remains scientifically alive as an auxiliary bridge, but it does not dominate the evidence-per-run of the selected ExTeP child line and would reopen the mechanism-family question before the repaired ExTeP line is honestly tested."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "The first remote ExTeP pilot is already recorded and trustworthy on the accepted baseline surface.",
+    "The selected child idea idea-5448dd5d narrows the repair package to h-BN defect taxonomy, vacancy-state realism, and grain-boundary kinetics.",
+    "Updated worktree control files now reflect that the real blocker is executable contract writing plus the unfinished ~30-paper neighborhood, not branch selection.",
+    "The literature sweep added enough evidence to justify this child line, even though it has not yet closed the broader paper-coverage requirement."
+  ],
+  "main_residual_risk": "Literature coverage still sits at only 6 relevant cached arXiv papers plus 2 journal anchors, so the repaired pilot can proceed as experiment preparation but the broader lock-in decision still needs more paper coverage and a traceable defect-prior contract.",
+  "next_recommended_stage": "experiment",
+  "next_recommended_action": "keep expanding the survey, encode the repaired-pilot defect-prior contract, update experiment control files, and run a bounded smoke before launching the repaired pilot.",
+  "comment": "This handoff decision closes the current idea loop and makes experiment preparation the next primary anchor without hiding the unfinished literature requirement.",
+  "anchor": "idea",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/memory/ideas/idea-5448dd5d/idea.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/PLAN.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/CHECKLIST.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/status.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json"
+  ],
+  "run_id": "run-43e425e1",
+  "semantic_key": "decision:idea:continue:continue:7fc14e577f252aa92a7d201b1869dc41d66296cb3263b6d81d35238f5a0b016d",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The current frontier is no longer bottlenecked by mechanism-family ambiguity. The winning child line already captures the strongest evidence-grounded repair package, so additional ideation would mostly repeat work; the real remaining uncertainty is whether the literature-backed defect-taxonomy, vacancy-state, and kinetics package can be encoded cleanly and then validated in a repaired pilot on the unchanged baseline surface.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-d7f8cf8c",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

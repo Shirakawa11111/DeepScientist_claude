@@ -2,58 +2,58 @@
 
 ## Identity
 
-- run id: `pilot-hbn-extep-defectspace-001`
-- idea id: `idea-9b37276b`
-- stage: `experiment`
+- idea id: `idea-5448dd5d`
+- stage: `experiment-prep`
+- next planned run id: `pending` (`repaired pilot` not launched yet)
 
 ## Planning
 
-- [x] selected idea summarized in `1-2` sentences
+- [x] selected child idea summarized in `1-2` sentences
 - [x] baseline and comparability contract confirmed
-- [x] code touchpoints listed
-- [x] smoke plan written
-- [x] full run plan written
-- [x] fallback options written
+- [x] route-selection evidence and rejection reasons recorded durably
+- [ ] literature neighborhood expanded enough for the next lock-in decision
+- [ ] defect-family / vacancy-state / kinetics contract written as experiment inputs
+- [ ] smoke plan written for the repaired pilot
+- [ ] full run plan written for the repaired pilot
+- [ ] fallback options written for the repaired pilot
 
-## Implementation
+## Implementation Prep
 
-- [x] intended files modified
-- [x] unrelated changes avoided or justified
-- [x] risky logic guarded or sanity-checked
-- [x] plan updated if the implementation route changed
+- [x] existing remote ExTeP execution path validated by the earlier pilot
+- [x] current child idea package created and recorded durably
+- [ ] repaired-pilot config touchpoints enumerated
+- [ ] semantics-repair code or config changes prepared in the active worktree
+- [ ] unrelated changes avoided or justified once edits begin
 
 ## Pilot / Smoke
 
-- [ ] smoke command executed
+- [ ] repaired-pilot smoke command executed
 - [ ] outputs look valid
 - [ ] metrics / logs are interpretable
 - [ ] comparability still holds
 
 ## Main Run
 
-- [ ] real run launched
+- [ ] repaired pilot launched
 - [ ] monitoring cadence started
 - [ ] health signals confirmed
-- [ ] major runtime deviations reflected in `PLAN.md`
+- [ ] major runtime deviations reflected in `PLAN.md` / `plan.md`
 
 ## Validation
 
-- [ ] outputs exist
-- [ ] metrics are complete
-- [ ] baseline delta is comparable
+- [ ] repaired-pilot outputs exist
+- [ ] metrics are complete on the accepted baseline surface
+- [ ] fracture-strength behavior is compared against both baseline and the prior mixed pilot
 - [ ] main claim is classified as supported / refuted / inconclusive
 - [ ] result recorded durably
 
 ## Closeout
 
-- [ ] main experiment summarized in `1-2` sentences
-- [ ] next action is explicit
+- [ ] repaired pilot summarized in `1-2` sentences
+- [ ] post-pilot route judgment recorded durably
 
 ## Immediate Blockers
 
-- [x] current idea worktree inspected
-- [x] missing `src/` implementation tree detected
-- [x] external local source tree inspected for the minimum hydration set
-- [x] quest-local implementation mirror prepared
-- [x] quest-local remote wrapper added
-- [x] local import validation completed
+- current durable literature set is still far below the user-required ~`30` paper neighborhood
+- the h-BN defect-family / vacancy-state / kinetics contract is not executable yet
+- no repaired-pilot run id exists yet because the next run has not been launched

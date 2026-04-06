@@ -1,6 +1,6 @@
 # Status
 
-Current stage: `idea` (post-pilot route refinement).
+Current stage: `idea -> experiment-prep` handoff for `idea-5448dd5d`.
 
 - Baseline:
   - accepted baseline remains `hbn-local-poc-20260406` (`sw_bn_like_single`)
@@ -10,12 +10,15 @@ Current stage: `idea` (post-pilot route refinement).
   - the run proved that the remote path and baseline comparability are trustworthy
   - the signal is mixed: modulus and toughness improved slightly, while fracture strength dropped versus baseline
 - Active idea:
-  - continue the ExTeP line, but make the next round explicitly semantics-first
+  - continue the ExTeP line, but make the next round explicitly kinetics-constrained and semantics-first
+  - the selected child line is `idea-5448dd5d`: h-BN defect taxonomy + vacancy-state realism + grain-boundary motion constraints
   - keep XPFC as an auxiliary bridge rather than the main line
 - Current blockers:
-  - h-BN defect semantics and priors still need literature-grounded repair
+  - the repaired-pilot contract is not executable yet: defect-family choices, vacancy-state realism, and kinetics constraints are still only partially encoded in literature notes
   - after cleaning the local cache, only `6` relevant arXiv entries remain cached locally, plus `2` journal-only anchors already noted in the survey, so the literature neighborhood is still far below the user-required ~`30` papers
+  - no repaired pilot has been launched yet on the new child line
 - Immediate next actions:
+  - align experiment-prep documents and config touchpoints with `idea-5448dd5d`
   - expand and clean the durable literature survey
   - formalize a literature-grounded h-BN defect-family / prior contract
-  - prepare one semantics-repaired remote pilot on the unchanged metric surface
+  - prepare one repaired remote pilot on the unchanged metric surface

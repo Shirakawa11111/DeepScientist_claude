@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-0d0f8e3f",
+  "id": "progress-0d0f8e3f",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:07:38+00:00",
+  "updated_at": "2026-04-06T21:07:38+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "f56d6be2ada2f61b5720f94cc848a31657b24abe",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "message": "我刚把运行态重新核对了一遍：新的 child line 其实已经正式进了研究图，不再只是聊天里的判断。现在主要还差两块，一是把这条线切进实验准备面，补齐计划与清单；二是继续把文献面从当前已用锚点补向您要求的约 30 篇。接下来我会先检查当前还在运行的任务和这条线的计划状态，确认没有状态漂移，再把下一步准备动作压实。",
+  "summary": "我刚把运行态重新核对了一遍：新的 child line 其实已经正式进了研究图，不再只是聊天里的判断。现在主要还差两块，一是把这条线切进实验准备面，补齐计划与清单；二是继续把文献面从当前已用锚点补向您要求的约 30 篇。接下来我会先检查当前还在运行的任务和这条线的计划状态，确认没有状态漂移，再把下一步准备动作压实。",
+  "summary_preview": "我刚把运行态重新核对了一遍：新的 child line 其实已经正式进了研究图，不再只是聊天里的判断。现在主要还差两块，一是把这条线切进实验准备面，补齐计划与清单；二是继续把文献面从当前已用锚点补向您要求的约 30 篇。接下来我会先检查当前还在运行的任务和这条线的计划状态，确认没有状态漂移，再把下一步准备动作压实。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-0d0f8e3f",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-0d0f8e3f",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
