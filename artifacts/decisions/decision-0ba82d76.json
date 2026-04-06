@@ -1,0 +1,85 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-0ba82d76",
+  "id": "decision-0ba82d76",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:37:06+00:00",
+  "updated_at": "2026-04-06T21:37:06+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-b5dd38a2"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-5448dd5d",
+  "head_commit": "1b0b540d99ff8f1c46da26c698e105080cfc7e1b",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-5448dd5d",
+  "stage": "idea",
+  "decision_type": "route_selection",
+  "title": "Promote an experiment-facing child line from idea-5448dd5d before repaired-pilot execution",
+  "verdict": "continue",
+  "action": "continue",
+  "summary": "The strongest route remains the ExTeP mainline, but the current child line is still a literature-grounded mechanism package rather than an experiment-facing contract. The next durable step is to create one more continue-line child that locks the repaired-pilot defect-family, active-vacancy, and kinetics design into an explicit research direction before experiment execution.",
+  "reason": "Route ambiguity is now low: XPFC-primary and robustness-only alternatives remain weaker than the current ExTeP line on claim defensibility, code readiness, and evidence-per-run. What changed is not the winning mechanism family but the need to separate a broad kinetics-constrained idea from an executable repaired-pilot contract. Creating one more child line preserves clean lineage, prevents experiment-prep drift on the broader parent idea, and satisfies the current continuation contract more honestly than treating the existing idea package as already final.",
+  "selected_option": "create a continue-line child from idea-5448dd5d that locks the repaired-pilot defect contract before experiment stage",
+  "selection_criteria": [
+    "claim defensibility against the recovered ~30-paper neighborhood",
+    "compatibility with the accepted baseline metric contract",
+    "code readiness in the current repo",
+    "expected evidence-per-run on the remote LAMMPS path",
+    "clean separation between literature-grounded direction selection and experiment-facing contract lock-in"
+  ],
+  "supporting_evidence": [
+    "the accepted baseline contract and first remote ExTeP pilot already make the ExTeP execution path trustworthy",
+    "the authoritative quest-level literature survey now satisfies the literature gate and sharpens the real bottleneck to defect-contract translation",
+    "current route-selection notes show XPFC remains auxiliary and robustness-only remains lower-value than semantics/kinetics repair",
+    "experiment-prep touchpoints and reusable runner templates already exist, so an experiment-facing child line can be concrete rather than speculative"
+  ],
+  "alternatives_not_chosen": [
+    {
+      "option": "stay on idea-5448dd5d without creating another child line",
+      "reason": "this would blur the boundary between route selection and executable contract lock-in, making the next experiment-prep step less inspectable"
+    },
+    {
+      "option": "branch to an XPFC bridge alternative now",
+      "reason": "the bridge remains scientifically useful but still carries higher model risk and weaker immediate claim defensibility"
+    },
+    {
+      "option": "branch to a robustness-only ExTeP line now",
+      "reason": "safer but weaker on research value until the semantics/kinetics repair path is tested"
+    }
+  ],
+  "residual_risk": "The refined defect-family, active-vacancy, and kinetics package is still partly proxy-based and may yet prove too heuristic unless the next repaired pilot shows clearer fracture-strength behavior without breaking comparability.",
+  "next_recommended_stage": "idea",
+  "next_recommended_action": "Submit the experiment-facing continue-line child, then hand off that new branch to experiment preparation for smoke and repaired-pilot planning.",
+  "comment": "Record explicit route decision for creating one more experiment-facing child idea from the current kinetics-constrained ExTeP line",
+  "run_id": "run-b5dd38a2",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:08cdb1e3acfacefb7983193f7e0c8f176cd12dbf56e3ad63e6a2bbbcc9ae6c52",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "Route ambiguity is now low: XPFC-primary and robustness-only alternatives remain weaker than the current ExTeP line on claim defensibility, code readiness, and evidence-per-run. What changed is not the winning mechanism family but the need to separate a broad kinetics-constrained idea from an executable repaired-pilot contract. Creating one more child line preserves clean lineage, prevents experiment-prep drift on the broader parent idea, and satisfies the current continuation contract more honestly than treating the existing idea package as already final.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-0ba82d76",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
