@@ -1,0 +1,103 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-fd0c2746",
+  "id": "decision-fd0c2746",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:24:22+00:00",
+  "updated_at": "2026-04-06T22:24:22+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-23355692"
+  },
+  "status": "completed",
+  "branch": "run/pilot-hbn-extep-repaired-001",
+  "head_commit": "531b766c7ad68e311b23e3ba95eeb17a6e6ac260",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-repaired-001",
+  "stage": "decision",
+  "decision_type": "post_smoke_route",
+  "verdict": "neutral",
+  "action": "iterate",
+  "reason": "The repaired-pilot smoke succeeded technically, but it also showed that the accepted one-event comparison surface collapses the nominal five-parameter mix into one realized defect event. The execution path is ready; the scientific contract still needs one more narrowing step before a full run.",
+  "summary": "Do not launch the full repaired-pilot run under the old five-parameter mix framing. Keep the newly working repaired-pilot scripts, preserve the accepted baseline surface for now, and narrow the next scientific contract around the one-event reality that the smoke exposed.",
+  "selection_criteria": [
+    "baseline comparability",
+    "claim honesty",
+    "execution readiness",
+    "evidence per run"
+  ],
+  "strongest_supporting_evidence": [
+    "the new dedicated repaired-pilot remote smoke completed successfully end-to-end",
+    "workflow-facing objectives now include fracture_strength",
+    "the validated smoke realized event_actual_total = 1 and a single V_B event, not a true mixed defect package"
+  ],
+  "alternatives": [
+    {
+      "name": "Launch the full run immediately under the old mix wording",
+      "reason_not_selected": "The smoke showed that wording would overstate what the one-event surface can realize."
+    },
+    {
+      "name": "Relax the comparison surface immediately to support a true multi-event mix",
+      "reason_not_selected": "That would reopen the accepted baseline comparison contract before the current one-event line is fully interpreted."
+    },
+    {
+      "name": "Drop the repaired-pilot path and pivot to XPFC",
+      "reason_not_selected": "The repaired-pilot execution path is now working and still has the best evidence-per-run value."
+    }
+  ],
+  "residual_risk": "The next route still needs an explicit scientific narrowing, likely around a categorical one-event defect choice and explicit site policy, before the main repaired-pilot run.",
+  "next_recommended_skill": "idea",
+  "next_action": "Promote a narrower post-smoke child idea that matches the one-event reality exposed by the smoke result.",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/artifacts/reports/report-88375ad7.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/PLAN.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/CHECKLIST.md"
+  ],
+  "comment": "Convert the repaired-pilot smoke report into an explicit next-route decision.",
+  "run_id": "run-23355692",
+  "anchor": "idea",
+  "semantic_key": "decision:decision:iterate:neutral:8f78c0712f03fdf4f255001a46966b6477952e2db137e35b4b0ecf816a934dae",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "idea",
+    "recommended_action": "iterate",
+    "summary": "Decision accepted: use the latest measured result to start the next optimization round.",
+    "why_now": "The repaired-pilot smoke succeeded technically, but it also showed that the accepted one-event comparison surface collapses the nominal five-parameter mix into one realized defect event. The execution path is ready; the scientific contract still needs one more narrowing step before a full run.",
+    "complete_when": [
+      "The latest main result is summarized durably against baseline.",
+      "A new idea branch is recorded with explicit reasons grounded in the measured result."
+    ],
+    "alternative_routes": [
+      {
+        "action": "branch",
+        "label": "Branch an alternative",
+        "when": "The current result is informative, but a sibling direction may now be stronger.",
+        "tradeoff": "Improves search breadth, but adds another durable branch."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The result is promising but still ambiguous.",
+        "tradeoff": "Improves understanding, but delays the next optimization round."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='report', ...)",
+        "purpose": "Summarize why this result should shape the next optimization round."
+      },
+      {
+        "name": "artifact.submit_idea(mode='create', lineage_intent='continue_line'|'branch_alternative', ...)",
+        "purpose": "Create the next durable idea branch from the measured result."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-fd0c2746",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
