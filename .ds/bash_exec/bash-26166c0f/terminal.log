@@ -1,0 +1,4 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-26166c0f ts=2026-04-06T18:20:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=none reason="none"
+artifacts/reports/intake-audit-hbn-local-poc-20260406.md
+artifacts/baselines/baseline-f210935f.json
+__DS_BASH_STATUS__ status=completed bash_id=bash-26166c0f ts=2026-04-06T18:20:01+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=0 reason="none"

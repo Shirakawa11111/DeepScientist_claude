@@ -1,0 +1,33 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-5616593b ts=2026-04-06T18:19:26+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=none reason="none"
+./CHECKLIST.md
+artifacts/reports/intake-audit-hbn-local-poc-20260406.md
+baselines/imported/hbn-local-poc-20260406/attachment.yaml
+./artifacts/reports/intake-audit-hbn-local-poc-20260406.md
+./baselines/imported/hbn-local-poc-20260406/verification.md
+./baselines/imported/hbn-local-poc-20260406/attachment.yaml
+./baselines/imported/hbn-local-poc-20260406/source_snapshot/baseline_vs_closed_loop_comparison.csv
+./baselines/imported/hbn-local-poc-20260406/source_snapshot/run_status.json
+./baselines/imported/hbn-local-poc-20260406/source_snapshot/smoke_result.json
+./baselines/local/hbn-local-poc-20260406-remote-smoke/run_remote_smoke.sh
+baselines/imported/hbn-local-poc-20260406/verification.md
+baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+baselines/imported/hbn-local-poc-20260406/source_snapshot/baseline_vs_closed_loop_comparison.csv
+baselines/imported/hbn-local-poc-20260406/source_snapshot/run_status.json
+baselines/imported/hbn-local-poc-20260406/source_snapshot/smoke_result.json
+./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_smoke.stdout.log
+./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_run_meta.txt
+./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log
+./baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_monolayer_minimized.data
+./baselines/local/hbn-local-poc-20260406-remote-smoke/input/hbn_with_defects_and_edges.data
+./baselines/local/hbn-local-poc-20260406-remote-smoke/input/minimize.in
+./baselines/local/hbn-local-poc-20260406-remote-smoke/input/BN.extep
+./baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+baselines/local/hbn-local-poc-20260406-remote-smoke/run_remote_smoke.sh
+baselines/local/hbn-local-poc-20260406-remote-smoke/input/hbn_with_defects_and_edges.data
+baselines/local/hbn-local-poc-20260406-remote-smoke/input/minimize.in
+baselines/local/hbn-local-poc-20260406-remote-smoke/input/BN.extep
+baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_smoke.stdout.log
+baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/remote_run_meta.txt
+baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_extep_minimize.log
+baselines/local/hbn-local-poc-20260406-remote-smoke/outputs/hbn_monolayer_minimized.data
+__DS_BASH_STATUS__ status=completed bash_id=bash-5616593b ts=2026-04-06T18:19:27+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-e5464851 exit_code=0 reason="none"

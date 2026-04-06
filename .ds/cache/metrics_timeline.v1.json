@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-04-06T17:57:47+00:00",
+  "generated_at": "2026-04-06T18:18:49+00:00",
   "state": [
     "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
     [
@@ -8,8 +8,8 @@
         ".",
         [
           100928091,
-          1775497008395335921,
-          7618
+          1775499523075511832,
+          16355
         ]
       ]
     ],
@@ -17,18 +17,282 @@
       [
         "baselines/imported/hbn-local-poc-20260406/attachment.yaml",
         [
-          100982310,
-          1775495751483049350,
-          1140
+          101189380,
+          1775499356611652244,
+          14997
         ]
       ]
     ]
   ],
   "payload": {
     "quest_id": "002",
-    "primary_metric_id": null,
-    "series": [],
+    "primary_metric_id": "youngs_modulus_gpa",
+    "series": [
+      {
+        "metric_id": "youngs_modulus_gpa",
+        "label": "youngs_modulus_gpa",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "youngs_modulus_gpa",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 728.8887494071296,
+            "raw_value": 728.8887494071296
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "fracture_strength_gpa",
+        "label": "fracture_strength_gpa",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "fracture_strength_gpa",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 16.276708,
+            "raw_value": 16.276708
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "toughness_gj_m3",
+        "label": "toughness_gj_m3",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "toughness_gj_m3",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 0.165273999945,
+            "raw_value": 0.165273999945
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "formation_energy_proxy_ev",
+        "label": "formation_energy_proxy_ev",
+        "direction": "minimize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "formation_energy_proxy_ev",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 8.09387403619985,
+            "raw_value": 8.09387403619985
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "formation_energy_per_event_ev",
+        "label": "formation_energy_per_event_ev",
+        "direction": "minimize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "formation_energy_per_event_ev",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 8.09387403619985,
+            "raw_value": 8.09387403619985
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "event_actual_total",
+        "label": "event_actual_total",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "event_actual_total",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1.0,
+            "raw_value": 1.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "input_atoms",
+        "label": "input_atoms",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "input_atoms",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 3598.0,
+            "raw_value": 3598.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "input_b",
+        "label": "input_b",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "input_b",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "input_n",
+        "label": "input_n",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "input_n",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "minimized_atoms",
+        "label": "minimized_atoms",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "minimized_atoms",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 3598.0,
+            "raw_value": 3598.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "minimized_b",
+        "label": "minimized_b",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "minimized_b",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "minimized_n",
+        "label": "minimized_n",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "minimized_n",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0
+          }
+        ],
+        "points": []
+      },
+      {
+        "metric_id": "is_valid",
+        "label": "is_valid",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "baselines": [
+          {
+            "metric_id": "is_valid",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1.0,
+            "raw_value": 1.0
+          }
+        ],
+        "points": []
+      }
+    ],
     "total_runs": 0,
-    "baseline_ref": null
+    "baseline_ref": {
+      "baseline_id": "hbn-local-poc-20260406",
+      "variant_id": "sw_bn_like_single"
+    }
   }
 }

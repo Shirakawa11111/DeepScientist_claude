@@ -251,10 +251,36 @@
       "reply_schema": {},
       "created_at": "2026-04-06T18:18:14+00:00",
       "updated_at": "2026-04-06T18:18:14+00:00"
+    },
+    {
+      "interaction_id": "progress-fa49c375",
+      "artifact_id": "progress-fa49c375",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我继续在做基线收口。上一轮已经把远程服务器上的 h-BN LAMMPS 最小化 smoke 跑通；这一步我会核对当前基线记录、比较指标契约和已有材料，确认还缺哪一个关键验证，随后直接把基线门槛关掉或补齐最后一处缺口。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:19:07+00:00",
+      "updated_at": "2026-04-06T18:19:07+00:00"
+    },
+    {
+      "interaction_id": "progress-716e4b90",
+      "artifact_id": "progress-716e4b90",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经把问题缩到很具体了：不是算例没过，而是“基线接受”只写进了说明文档和决策记录，还没有真正写进系统的 baseline gate 状态。接下来我会按基线合同里的正式字段补一次确认，让后续阶段不再依赖口头和文档推断。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:20:09+00:00",
+      "updated_at": "2026-04-06T18:20:09+00:00"
     }
   ],
-  "last_outbound_interaction_id": "milestone-e68f64cf",
-  "latest_thread_interaction_id": "milestone-e68f64cf",
-  "default_reply_interaction_id": "milestone-e68f64cf",
+  "last_outbound_interaction_id": "progress-716e4b90",
+  "latest_thread_interaction_id": "progress-716e4b90",
+  "default_reply_interaction_id": "progress-716e4b90",
   "last_reply_message_id": "msg-d85e576c"
 }

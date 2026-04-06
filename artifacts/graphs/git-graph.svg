@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="198" viewBox="0 0 1200 198">
 <rect width="100%" height="100%" fill="#f8fafc" />
-<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: b4ae856c4db53958c21204c8e591182001f17c05</text>
-<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* b4ae856 (HEAD -&gt; main) artifact: milestone milestone-e68f64cf</text>
-<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* 821ec05 artifact: decision decision-eea3b7a3</text>
-<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* 5ff519f artifact: baseline baseline-f210935f</text>
-<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
-<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
-<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
+<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: 3ab48e77d89c2bb221f47dfa630503f54ffa9c5c</text>
+<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 3ab48e7 (HEAD -&gt; main) run: baseline run-0f1abab4</text>
+<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* b4ae856 artifact: milestone milestone-e68f64cf</text>
+<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* 821ec05 artifact: decision decision-eea3b7a3</text>
+<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* 5ff519f artifact: baseline baseline-f210935f</text>
+<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
+<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
+<text x="24" y="162" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
 </svg>

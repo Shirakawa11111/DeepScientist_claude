@@ -7,8 +7,8 @@
         ".",
         [
           100928091,
-          1775497008395335921,
-          7618
+          1775499523075511832,
+          16355
         ]
       ]
     ],
@@ -16,24 +16,326 @@
       [
         "baselines/imported/hbn-local-poc-20260406/attachment.yaml",
         [
-          100982310,
-          1775495751483049350,
-          1140
+          101189380,
+          1775499356611652244,
+          14997
         ]
       ]
     ],
     [
-      101137047,
-      1775498401626321675,
+      101198452,
+      1775499525269305286,
       1168
     ]
   ],
   "payload": {
     "quest_id": "002",
-    "primary_metric_id": null,
-    "total_entries": 0,
-    "baseline_ref": null,
-    "entries": [],
-    "series": []
+    "primary_metric_id": "youngs_modulus_gpa",
+    "total_entries": 1,
+    "baseline_ref": {
+      "baseline_id": "hbn-local-poc-20260406",
+      "variant_id": "sw_bn_like_single"
+    },
+    "entries": [
+      {
+        "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+        "baseline_id": "hbn-local-poc-20260406",
+        "variant_id": "sw_bn_like_single",
+        "label": "sw_bn_like_single",
+        "baseline_kind": "imported",
+        "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+        "selected": true,
+        "updated_at": "2026-04-06T18:15:56+00:00",
+        "metric_count": 13
+      }
+    ],
+    "series": [
+      {
+        "metric_id": "youngs_modulus_gpa",
+        "label": "youngs_modulus_gpa",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 728.8887494071296,
+            "raw_value": 728.8887494071296,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "fracture_strength_gpa",
+        "label": "fracture_strength_gpa",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 16.276708,
+            "raw_value": 16.276708,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "toughness_gj_m3",
+        "label": "toughness_gj_m3",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 0.165273999945,
+            "raw_value": 0.165273999945,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "formation_energy_proxy_ev",
+        "label": "formation_energy_proxy_ev",
+        "direction": "minimize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 8.09387403619985,
+            "raw_value": 8.09387403619985,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "formation_energy_per_event_ev",
+        "label": "formation_energy_per_event_ev",
+        "direction": "minimize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 8.09387403619985,
+            "raw_value": 8.09387403619985,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "event_actual_total",
+        "label": "event_actual_total",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1.0,
+            "raw_value": 1.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "input_atoms",
+        "label": "input_atoms",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 3598.0,
+            "raw_value": 3598.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "input_b",
+        "label": "input_b",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "input_n",
+        "label": "input_n",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "minimized_atoms",
+        "label": "minimized_atoms",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 3598.0,
+            "raw_value": 3598.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "minimized_b",
+        "label": "minimized_b",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "minimized_n",
+        "label": "minimized_n",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1799.0,
+            "raw_value": 1799.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      },
+      {
+        "metric_id": "is_valid",
+        "label": "is_valid",
+        "direction": "maximize",
+        "unit": null,
+        "decimals": null,
+        "chart_group": "default",
+        "values": [
+          {
+            "entry_key": "hbn-local-poc-20260406::sw_bn_like_single",
+            "label": "hbn-local-poc-20260406:sw_bn_like_single",
+            "baseline_id": "hbn-local-poc-20260406",
+            "variant_id": "sw_bn_like_single",
+            "selected": true,
+            "value": 1.0,
+            "raw_value": 1.0,
+            "baseline_kind": "imported",
+            "summary": "Accepted the imported h-BN baseline after a direct remote LAMMPS smoke passed on nanolab2023 with 64 MPI ranks and 2 OpenMP threads, produced the minimized data file, and preserved the 3598-atom header. The baseline gate is now open for idea-stage route selection; the higher-level Python and tensile path remain reuse-with-audit evidence rather than freshly rerun evidence.",
+            "updated_at": "2026-04-06T18:15:56+00:00"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,14 +1,113 @@
 {
   "schema_version": 1,
   "projection_id": "git_canvas.v1",
-  "generated_at": "2026-04-06T18:18:15+00:00",
-  "source_signature": "a00c1f41dd6e4d0424369a819616143892ca8d6fb41134621b9e39b80c212adb",
+  "generated_at": "2026-04-06T18:20:10+00:00",
+  "source_signature": "cdb482bc1906c718b09851dffc1abd54136f041822a7b91809b91319f2d5b4da",
   "payload": {
     "quest_id": "002",
     "workspace_mode": "copilot",
-    "head": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+    "head": "3ab48e77d89c2bb221f47dfa630503f54ffa9c5c",
     "current_ref": "main",
     "nodes": [
+      {
+        "sha": "3ab48e77d89c2bb221f47dfa630503f54ffa9c5c",
+        "short_sha": "3ab48e7",
+        "parents": [
+          "b4ae856c4db53958c21204c8e591182001f17c05"
+        ],
+        "subject": "run: baseline run-0f1abab4",
+        "body_preview": null,
+        "authored_at": "2026-04-07T03:18:43+09:00",
+        "author_name": "BOJINGKAI",
+        "branch_refs": [
+          "main"
+        ],
+        "current": true,
+        "active_workspace": true,
+        "changed_paths": [
+          ".DS_Store",
+          ".ds/bash_exec/bash-1d1b3b9e/input.cursor.json",
+          ".ds/bash_exec/bash-1d1b3b9e/input.jsonl",
+          ".ds/bash_exec/bash-1d1b3b9e/log.jsonl",
+          ".ds/bash_exec/bash-1d1b3b9e/meta.json",
+          ".ds/bash_exec/bash-1d1b3b9e/monitor.log",
+          ".ds/bash_exec/bash-1d1b3b9e/terminal.log",
+          ".ds/bash_exec/index.jsonl",
+          ".ds/bash_exec/summary.json",
+          ".ds/cache/artifact_projection.v2.json",
+          ".ds/codex-home/models_cache.json",
+          ".ds/codex-home/sessions/2026/04/07/rollout-2026-04-07T03-00-02-019d63f3-9bca-7961-9dc0-d1bf461f32c5.jsonl",
+          ".ds/codex-home/shell_snapshots/019d63f3-9bca-7961-9dc0-d1bf461f32c5.sh",
+          ".ds/codex-home/shell_snapshots/019d63fd-2cb9-72e1-8fda-1f50957e05ae.sh",
+          ".ds/codex-home/state_5.sqlite-shm",
+          ".ds/codex-home/state_5.sqlite-wal",
+          ".ds/codex_history/run-0f1abab4/assistant.md",
+          ".ds/codex_history/run-0f1abab4/events.jsonl",
+          ".ds/codex_history/run-0f1abab4/meta.json",
+          ".ds/events.jsonl",
+          ".ds/interaction_journal.jsonl",
+          ".ds/interaction_state.json",
+          ".ds/projections/details.v1.json",
+          ".ds/projections/git_canvas.v1.json",
+          ".ds/projections/manifest.json",
+          ".ds/runs/run-0f1abab4/result.json",
+          ".ds/runs/run-0f1abab4/stderr.txt",
+          ".ds/runs/run-0f1abab4/stdout.jsonl",
+          ".ds/runtime_state.json",
+          "artifacts/_index.jsonl",
+          "artifacts/graphs/git-graph.json",
+          "artifacts/graphs/git-graph.png",
+          "artifacts/graphs/git-graph.svg",
+          "artifacts/runs/run-c8e82743.json",
+          "quest.yaml"
+        ],
+        "file_count": 35,
+        "added": 889,
+        "removed": 305,
+        "compare_base": "b4ae856c4db53958c21204c8e591182001f17c05",
+        "compare_head": "3ab48e77d89c2bb221f47dfa630503f54ffa9c5c",
+        "selection_type": "git_commit_node"
+      },
+      {
+        "sha": "b4ae856c4db53958c21204c8e591182001f17c05",
+        "short_sha": "b4ae856",
+        "parents": [
+          "821ec056eaaac9bfe88e42b15e62ff44888e831e"
+        ],
+        "subject": "artifact: milestone milestone-e68f64cf",
+        "body_preview": null,
+        "authored_at": "2026-04-07T03:18:15+09:00",
+        "author_name": "BOJINGKAI",
+        "branch_refs": [],
+        "current": false,
+        "active_workspace": false,
+        "changed_paths": [
+          ".DS_Store",
+          ".ds/cache/artifact_projection.v2.json",
+          ".ds/codex-home/models_cache.json",
+          ".ds/codex-home/sessions/2026/04/07/rollout-2026-04-07T03-00-02-019d63f3-9bca-7961-9dc0-d1bf461f32c5.jsonl",
+          ".ds/codex-home/state_5.sqlite-wal",
+          ".ds/codex_history/run-0f1abab4/events.jsonl",
+          ".ds/events.jsonl",
+          ".ds/projections/canvas.v1.json",
+          ".ds/projections/details.v1.json",
+          ".ds/projections/git_canvas.v1.json",
+          ".ds/projections/manifest.json",
+          ".ds/runs/run-0f1abab4/stdout.jsonl",
+          "artifacts/_index.jsonl",
+          "artifacts/graphs/git-graph.json",
+          "artifacts/graphs/git-graph.png",
+          "artifacts/graphs/git-graph.svg",
+          "artifacts/milestones/milestone-e68f64cf.json",
+          "quest.yaml"
+        ],
+        "file_count": 18,
+        "added": 207,
+        "removed": 59,
+        "compare_base": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+        "compare_head": "b4ae856c4db53958c21204c8e591182001f17c05",
+        "selection_type": "git_commit_node"
+      },
       {
         "sha": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
         "short_sha": "821ec05",
@@ -19,11 +118,9 @@
         "body_preview": null,
         "authored_at": "2026-04-07T03:17:52+09:00",
         "author_name": "BOJINGKAI",
-        "branch_refs": [
-          "main"
-        ],
-        "current": true,
-        "active_workspace": true,
+        "branch_refs": [],
+        "current": false,
+        "active_workspace": false,
         "changed_paths": [
           ".DS_Store",
           ".ds/bash_exec/bash-514da180/input.cursor.json",
@@ -1192,6 +1289,16 @@
       }
     ],
     "edges": [
+      {
+        "from": "b4ae856c4db53958c21204c8e591182001f17c05",
+        "to": "3ab48e77d89c2bb221f47dfa630503f54ffa9c5c",
+        "relation": "parent"
+      },
+      {
+        "from": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+        "to": "b4ae856c4db53958c21204c8e591182001f17c05",
+        "relation": "parent"
+      },
       {
         "from": "5ff519f90ede7562e542ee20be0fe86039eda8e0",
         "to": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
