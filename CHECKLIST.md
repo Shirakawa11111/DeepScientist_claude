@@ -21,7 +21,7 @@
 
 - [x] existing remote ExTeP execution path validated by the earlier pilot
 - [x] current child idea package created and recorded durably
-- [ ] repaired-pilot config touchpoints enumerated
+- [x] repaired-pilot config touchpoints enumerated
 - [ ] semantics-repair code or config changes prepared in the active worktree
 - [ ] unrelated changes avoided or justified once edits begin
 
