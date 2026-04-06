@@ -25,16 +25,16 @@
 - [x] existing remote ExTeP execution path validated by the earlier pilot
 - [x] current child idea package created and recorded durably
 - [x] repaired-pilot config touchpoints enumerated
-- [ ] runner template wired to `build_hbn_extended_config`
-- [ ] fracture-strength workflow exposure decision recorded
+- [x] dedicated repaired-pilot runner path wired to `build_hbn_extended_config`
+- [x] `fracture_strength` exposed in workflow objectives for the repaired-pilot path
 - [ ] unrelated changes avoided or justified once edits begin
 
 ## Pilot / Smoke
 
-- [ ] repaired-pilot smoke command executed
-- [ ] outputs look valid
-- [ ] metrics / logs are interpretable
-- [ ] comparability still holds
+- [x] repaired-pilot smoke command executed
+- [x] outputs look valid
+- [x] metrics / logs are interpretable
+- [x] comparability still holds
 
 ## Main Run
 
@@ -58,7 +58,6 @@
 
 ## Immediate Blockers
 
-- the current contract is selected, but its five-parameter values and site policy are not encoded into runnable inputs yet
-- the accepted one-event surface still turns a nominal five-parameter mix into a single realized event, so the scientific contract needs one more explicit narrowing step
-- the existing ExTeP runner templates still need one clean repaired-pilot config path mapped onto the new child line
-- smoke, fallback, and full-run plans still need to be written for the repaired pilot
+- the smoke-validation preset proved the new entrypoint works, but it also proved the single-event surface collapses the nominal mix into one realized event (`V_B` in the validated smoke)
+- the final scientific repaired-pilot contract and defect-site policy still need one explicit narrowing step before a full run
+- smoke, fallback, and full-run plans still need to be rewritten around that narrowed contract

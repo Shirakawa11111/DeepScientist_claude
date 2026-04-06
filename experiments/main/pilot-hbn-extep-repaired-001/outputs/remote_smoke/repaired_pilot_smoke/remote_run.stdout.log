@@ -1,0 +1,263 @@
+LAMMPS (2 Aug 2023 - Update 1)
+  using 2 OpenMP thread(s) per MPI task
+using multi-threaded neighbor list subroutines
+Reading data file ...
+  orthogonal box = (-5 -5 -20) to (133.694 78.884091 20)
+  8 by 4 by 2 MPI processor grid
+  reading atoms ...
+  3597 atoms
+  reading velocities ...
+  3597 velocities
+  read_data CPU = 0.020 seconds
+Reading ExTeP potential file BN.extep with DATE: 2017-11-28
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+No /omp style for force computation currently active
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 2.5
+  ghost atom cutoff = 2.5
+  binsize = 1.25, bins = 111 68 32
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair extep, perpetual
+      attributes: full, newton on, ghost, omp
+      pair build: full/bin/ghost/omp
+      stencil: full/ghost/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.001
+Per MPI rank memory allocation (min/avg/max) = 3.858 | 3.925 | 3.994 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -23646.714      0             -23646.714      0.96156514   
+Loop time of 2.02554e-05 on 128 procs for 0 steps with 3597 atoms
+
+15.7% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.026e-05  |            |       |100.00
+
+Nlocal:        56.2031 ave         136 max           0 min
+Histogram: 32 0 0 0 0 4 0 16 0 12
+Nghost:        110.203 ave         210 max          27 min
+Histogram: 8 12 12 0 4 0 16 0 0 12
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:       181.75 ave         441 max           0 min
+Histogram: 32 0 0 0 0 0 6 11 2 13
+
+Total # of neighbors = 11632
+Ave neighs/atom = 3.2338059
+Neighbor list builds = 0
+Dangerous builds = 0
+Changing box ...
+  orthogonal box = (-16.287916 -5 -20) to (144.98192 78.884091 20)
+149 atoms in group left
+149 atoms in group right
+298 atoms in group grips
+3299 atoms in group mobile
+No /omp style for force computation currently active
+Setting up cg style minimization ...
+  Unit style    : metal
+  Current step  : 0
+Per MPI rank memory allocation (min/avg/max) = 4.989 | 5.057 | 5.124 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -23646.714      0             -23646.714      0.82695762   
+         1   0             -23646.714      0             -23646.714      0.82846385   
+Loop time of 0.011198 on 128 procs for 1 steps with 3597 atoms
+
+190.6% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -23646.7141700221  -23646.7141700221  -23646.7141711012
+  Force two-norm initial, final = 0.0118954 0.0092749157
+  Force max component initial, final = 0.0013765472 0.0013575062
+  Final line search alpha, max atom move = 1 0.0013575062
+  Iterations, force evaluations = 1 2
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 4.45e-06   | 0.00021795 | 0.00062935 |   0.0 |  1.95
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 9.6009e-05 | 0.0018172  | 0.0067178  |   5.3 | 16.23
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 3.37e-06   | 0.0003714  | 0.0058252  |   0.0 |  3.32
+Other   |            | 0.008791   |            |       | 78.51
+
+Nlocal:        56.2031 ave         162 max           0 min
+Histogram: 32 4 4 0 0 0 0 12 0 12
+Nghost:        114.703 ave         252 max          19 min
+Histogram: 8 20 6 6 0 0 12 0 0 12
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:       181.75 ave         527 max           0 min
+Histogram: 32 6 2 0 0 0 0 9 6 9
+
+Total # of neighbors = 11632
+Ave neighs/atom = 3.2338059
+Neighbor list builds = 0
+Dangerous builds = 0
+No /omp style for force computation currently active
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 1
+  Time step     : 0.001
+Per MPI rank memory allocation (min/avg/max) = 4.614 | 4.682 | 4.749 Mbytes
+   Step          Temp          PotEng         Press     
+         1   4.5856507     -23646.714      5.0358431    
+      1000   4.5086287     -23644.731     -26.991988    
+      1001   4.5179902     -23644.73      -27.272968    
+Loop time of 0.315494 on 128 procs for 1000 steps with 3597 atoms
+
+Performance: 273.856 ns/day, 0.088 hours/ns, 3169.631 timesteps/s, 11.401 Matom-step/s
+191.3% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0010622  | 0.071661   | 0.15208    |  14.8 | 22.71
+Neigh   | 0.00014387 | 0.00061712 | 0.0009121  |   0.0 |  0.20
+Comm    | 0.046109   | 0.1107     | 0.17214    |   9.5 | 35.09
+Output  | 9.882e-05  | 0.0001038  | 0.00012993 |   0.0 |  0.03
+Modify  | 0.054151   | 0.10898    | 0.24299    |  14.8 | 34.54
+Other   |            | 0.02343    |            |       |  7.43
+
+Nlocal:        56.2031 ave         127 max           0 min
+Histogram: 8 2 11 6 13 7 5 6 1 5
+Nghost:        114.703 ave         217 max          19 min
+Histogram: 8 4 4 5 10 11 8 5 5 4
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:      210.656 ave         460 max           0 min
+Histogram: 8 0 15 3 8 11 4 7 5 3
+
+Total # of neighbors = 13482
+Ave neighs/atom = 3.7481234
+Neighbor list builds = 6
+Dangerous builds = 0
+No /omp style for force computation currently active
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 1001
+  Time step     : 0.001
+Per MPI rank memory allocation (min/avg/max) = 3.864 | 3.979 | 4.003 Mbytes
+   Step          Temp          PotEng         Press     
+      1001   4.5179902     -23644.73      -27.272968    
+Loop time of 9.88281e-06 on 128 procs for 0 steps with 3597 atoms
+
+134.1% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.883e-06  |            |       |100.00
+
+Nlocal:        56.2031 ave         129 max           0 min
+Histogram: 8 3 12 3 12 9 7 4 2 4
+Nghost:        114.703 ave         219 max          19 min
+Histogram: 8 4 4 5 10 11 8 5 5 4
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:       211.25 ave         466 max           0 min
+Histogram: 8 1 13 4 6 13 5 8 3 3
+
+Total # of neighbors = 13520
+Ave neighs/atom = 3.7586878
+Neighbor list builds = 0
+Dangerous builds = 0
+WARNING: New thermo_style command, previous thermo_modify settings will be lost (src/output.cpp:903)
+No /omp style for force computation currently active
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.001
+Per MPI rank memory allocation (min/avg/max) = 4.63 | 4.745 | 4.769 Mbytes
+   Step          Temp         v_strain     v_stress_xx    v_stress2d_x   c_force_left  c_force_right        Lx             Ly           PotEng    
+         0   4.5179902      0              0.16182115     0.0033633274  -0.25988894     0.24265326     161.26983      83.884091     -23644.73     
+       500   4.6067505      0.0005         0.65070187     0.013524334    0.9942211     -1.0265601      161.26983      83.884091     -23644.781    
+      1000   4.5025723      0.001          1.0879502      0.022612202    0.99913485    -2.379539       161.26983      83.884091     -23644.694    
+      1500   4.6631292      0.0015         2.0594524      0.042804123    2.7132977     -3.6824158      161.26983      83.884091     -23644.59     
+      2000   4.6587451      0.002          2.1299562      0.044269489    2.7485779     -3.866088       161.26983      83.884091     -23644.464    
+      2500   4.6655332      0.0025         2.5368033      0.052725492    4.1839707     -3.6941757      161.26983      83.884091     -23644.291    
+      3000   4.5614702      0.003          3.0063323      0.062484288    4.7839628     -4.5523249      161.26983      83.884091     -23644.082    
+      3500   4.6507066      0.0035         2.757898       0.057320774    4.5805055     -3.9842595      161.26983      83.884091     -23643.851    
+      4000   4.6158888      0.004          3.0458705      0.063306059    4.4569604     -5.0021148      161.26983      83.884091     -23643.55     
+      4500   4.5979516      0.0045         4.2492471      0.08831731     6.6064106     -6.5897999      161.26983      83.884091     -23643.181    
+      5000   4.6093789      0.005          4.3636892      0.0906959      6.8387509     -6.7128641      161.26983      83.884091     -23642.863    
+      5500   4.6182738      0.0055         5.0250366      0.10444149     7.8095981     -7.7958584      161.26983      83.884091     -23642.429    
+      6000   4.6573697      0.006          4.7970516      0.099703001    7.751559      -7.1458807      161.26983      83.884091     -23642.085    
+      6500   4.5615785      0.0065         5.9055441      0.12274216     8.8242799     -9.5156287      161.26983      83.884091     -23641.551    
+      7000   4.664829       0.007          6.2327129      0.12954211     9.4043885     -9.9515559      161.26983      83.884091     -23641.065    
+      7500   4.4936853      0.0075         6.1901655      0.1286578      8.8795642     -10.344248      161.26983      83.884091     -23640.491    
+      8000   4.5840646      0.008          6.7774127      0.14086327     11.160572     -9.88696        161.26983      83.884091     -23639.866    
+      8500   4.5837976      0.0085         7.0394896      0.14631034     10.530824     -11.330598      161.26983      83.884091     -23639.322    
+      9000   4.7573176      0.009          7.49982        0.15587795     12.396685     -10.894312      161.26983      83.884091     -23638.654    
+      9500   4.5708497      0.0095         7.5741833      0.15742353     12.197913     -11.324023      161.26983      83.884091     -23637.951    
+     10000   4.5565336      0.01           8.710383       0.18103856     13.471362     -13.579088      161.26983      83.884091     -23637.244    
+     10500   4.613116       0.0105         8.3247009      0.17302246     12.869758     -12.98294       161.26983      83.884091     -23636.517    
+     11000   4.731981       0.011          8.9508358      0.18603619     13.853744     -13.943442      161.26983      83.884091     -23635.78     
+     11500   4.5835869      0.0115         8.6065214      0.17887988     13.595079     -13.132825      161.26983      83.884091     -23634.956    
+     12000   4.6580435      0.012          9.6471963      0.2005095      14.757522     -15.20224       161.26983      83.884091     -23634.084    
+     12500   4.6466138      0.0125         9.5449882      0.19838519     14.950402     -14.691949      161.26983      83.884091     -23633.208    
+     13000   4.6204414      0.013          10.037841      0.20862875     16.228358     -14.944567      161.26983      83.884091     -23632.312    
+     13500   4.5746995      0.0135         11.132157      0.23137326     17.684488     -16.886881      161.26983      83.884091     -23631.373    
+     14000   4.637202       0.014          10.921274      0.22699023     16.99763      -16.918834      161.26983      83.884091     -23630.363    
+     14500   4.5361429      0.0145         10.975026      0.22810742     17.417669     -16.665723      161.26983      83.884091     -23629.363    
+     15000   4.5608283      0.015          11.994355      0.24929339     18.287459     -18.961501      161.26983      83.884091     -23628.268    
+     15500   4.460378       0.0155         11.933434      0.24802718     18.690591     -18.369176      161.26983      83.884091     -23627.231    
+     16000   4.5624869      0.016          12.74444       0.26488331     20.766027     -18.812352      161.26983      83.884091     -23626.119    
+     16500   4.6580509      0.0165         12.874414      0.26758472     20.495943     -19.486075      161.26983      83.884091     -23624.989    
+     17000   4.5911682      0.017          13.038846      0.27100231     19.928032     -20.564636      161.26983      83.884091     -23623.758    
+     17500   4.6136802      0.0175         13.653168      0.28377052     21.657357     -20.743114      161.26983      83.884091     -23622.543    
+     18000   4.3146729      0.018          14.246973      0.29611231     21.689595     -22.554963      161.26983      83.884091     -23621.261    
+     18500   4.5476125      0.0185         14.585048      0.30313893     22.089102     -23.205361      161.26983      83.884091     -23619.991    
+     19000   4.67058        0.019          14.787913      0.30735532     22.101755     -23.822714      161.26983      83.884091     -23618.643    
+     19500   4.5937178      0.0195         14.521535      0.30181885     22.928896     -22.168324      161.26983      83.884091     -23617.276    
+     20000   4.502545       0.02           15.338884      0.31880683     23.293156     -24.342376      161.26983      83.884091     -23615.915    
+Loop time of 5.82378 on 128 procs for 20000 steps with 3597 atoms
+
+Performance: 296.715 ns/day, 0.081 hours/ns, 3434.196 timesteps/s, 12.353 Matom-step/s
+192.5% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.027672   | 1.4375     | 3.3798     |  74.7 | 24.68
+Neigh   | 0.0030814  | 0.0099543  | 0.014857   |   3.5 |  0.17
+Comm    | 1.3139     | 2.5725     | 3.9786     |  46.2 | 44.17
+Output  | 0.03291    | 0.038138   | 0.046161   |   1.6 |  0.65
+Modify  | 0.68812    | 1.4638     | 4.0527     |  78.2 | 25.14
+Other   |            | 0.3019     |            |       |  5.18
+
+Nlocal:        56.2031 ave         136 max           0 min
+Histogram: 12 5 10 10 1 7 3 7 7 2
+Nghost:        113.609 ave         214 max          25 min
+Histogram: 8 8 8 4 4 8 8 6 5 5
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:      232.906 ave         641 max           0 min
+Histogram: 12 9 14 3 4 6 6 5 2 3
+
+Total # of neighbors = 14906
+Ave neighs/atom = 4.1440089
+Neighbor list builds = 95
+Dangerous builds = 0
+System init for write_data ...
+No /omp style for force computation currently active
+Total wall time: 0:00:06

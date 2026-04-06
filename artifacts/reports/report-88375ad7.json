@@ -1,0 +1,79 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-88375ad7",
+  "id": "report-88375ad7",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:21:51+00:00",
+  "updated_at": "2026-04-06T22:21:51+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-23355692"
+  },
+  "status": "completed",
+  "branch": "run/pilot-hbn-extep-repaired-001",
+  "head_commit": "f0f1452edc96e51b3d13d286457b879a3985572c",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-repaired-001",
+  "stage": "experiment",
+  "report_type": "smoke_validation",
+  "summary": "The dedicated repaired-pilot remote smoke succeeded end-to-end on the new extended-builder path, and fracture_strength now appears in workflow-facing objectives. The same smoke also confirmed that the accepted one-event comparison surface collapses the nominal five-parameter mix into a single realized defect event.",
+  "headline_result": {
+    "workflow_success": true,
+    "youngs_modulus": 740.5175091125705,
+    "fracture_strength": 15.338884,
+    "toughness": 0.16095535977250003
+  },
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 1,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 0,
+    "atoms_removed": 1
+  },
+  "interpretation": [
+    "The repaired-pilot scripts and remote wrapper are now working on the dedicated run branch.",
+    "The workflow-facing objective surface now includes fracture_strength, so that blocker is resolved.",
+    "Because the accepted comparison surface still realizes only one event, the validated smoke collapsed the nominal five-parameter mix into a single V_B event rather than a true mixed defect package."
+  ],
+  "next_recommended_skill": "decision",
+  "next_action": "Decide how to narrow the final scientific repaired-pilot contract before any full run.",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/driver_summary.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/backend_summary.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/workflow_status.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/workflow_objectives.json"
+  ],
+  "comment": "Record the repaired-pilot remote smoke validation result before the next route decision.",
+  "run_id": "run-23355692",
+  "anchor": "idea",
+  "semantic_key": "report:experiment:smoke_validation:none:f2c2cbaa3591b5a96b1cc3c84b691d4bfc60dc6edd773876fbd4e8e7a6326281",
+  "guidance_vm": {
+    "current_anchor": "experiment",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-88375ad7",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

@@ -1,0 +1,82 @@
+# h-BN ExTeP tensile (dynamic symmetric grip-pull protocol)
+log             hbn_extep_tensile_main.log
+units           metal
+dimension       3
+boundary        f f f
+atom_style      atomic
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        0.001000
+
+read_data       hbn_monolayer_minimized.data
+
+pair_style      extep
+pair_coeff      * * BN.extep B N
+
+run             0
+variable        xlo0 equal xlo
+variable        xhi0 equal xhi
+variable        lx0 equal bound(all,xmax)-bound(all,xmin)
+variable        pull_margin equal v_lx0*0.02000000+20.0
+variable        xlo1 equal v_xlo0-0.5*v_pull_margin
+variable        xhi1 equal v_xhi0+0.5*v_pull_margin
+change_box      all x final ${xlo1} ${xhi1} boundary f f f
+
+variable        edge_width equal 5.000000
+variable        left_end equal bound(all,xmin)+v_edge_width
+variable        right_start equal bound(all,xmax)-v_edge_width
+
+region          left block INF ${left_end} INF INF INF INF units box
+region          right block ${right_start} INF INF INF INF INF units box
+group           left region left
+group           right region right
+group           grips union left right
+group           mobile subtract all grips
+
+min_style       cg
+minimize        1e-10 1e-10 10000 100000
+
+velocity        mobile create 5.00 17071 dist gaussian units box
+velocity        left set 0.0 0.0 0.0 units box
+velocity        right set 0.0 0.0 0.0 units box
+
+fix             hold_left left move linear 0.0 0.0 0.0 units box
+fix             hold_right right move linear 0.0 0.0 0.0 units box
+fix             integrate mobile nve
+fix             thermostat mobile langevin 5.00 5.00 0.1 17071 zero yes
+
+thermo_style    custom step temp pe press
+thermo          1000
+thermo_modify   flush yes lost warn
+run             1000
+
+unfix           hold_left
+unfix           hold_right
+run             0
+reset_timestep  0
+variable        left_inner0 equal bound(left,xmax)
+variable        right_inner0 equal bound(right,xmin)
+variable        gauge_length0 equal v_right_inner0-v_left_inner0
+variable        gauge_width0 equal bound(all,ymax)-bound(all,ymin)
+variable        thickness equal 3.330000
+variable        pull_velocity_side equal (v_gauge_length0*0.02000000)/(2*20000*0.001000)
+fix             pull_left left move linear -${pull_velocity_side} 0.0 0.0 units box
+fix             pull_right right move linear ${pull_velocity_side} 0.0 0.0 units box
+
+compute         force_left left reduce sum fx
+compute         force_right right reduce sum fx
+variable        reaction_force_x equal 0.5*(abs(c_force_left)+abs(c_force_right))
+variable        stress2d_x equal v_reaction_force_x/v_gauge_width0
+variable        stress_xx equal (v_stress2d_x/v_thickness)*160.21766208
+variable        strain equal (2*step*dt*v_pull_velocity_side)/v_gauge_length0
+
+thermo_style    custom step temp v_strain v_stress_xx v_stress2d_x c_force_left c_force_right lx ly pe
+thermo          500
+thermo_modify   flush yes lost warn
+log             hbn_extep_tensile_stress_strain.log
+dump            trajectory all custom 1000 hbn_extep_tensile.lammpstrj id type x y z
+dump_modify     trajectory sort id
+
+run             20000
+
+write_data      hbn_extep_stretched.data

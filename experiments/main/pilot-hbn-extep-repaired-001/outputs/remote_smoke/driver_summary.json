@@ -1,5 +1,5 @@
 {
-  "mode": "prepare",
+  "mode": "smoke",
   "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001",
   "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001",
   "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
@@ -78,52 +78,29 @@
     "smoke_intent": "Validate the repaired-pilot runner path through the five-parameter extended defect builder while preserving the accepted one-event surface.",
     "single_event_caveat": "With event_target_total ~= 1, the five-parameter defect mix reduces to a categorical single-event realization. Full repaired-pilot claim selection still needs an explicit scientific contract beyond this smoke preset."
   },
-  "config_preview": {
-    "material": "h-BN",
-    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
-    "cell_numbers": [
-      30,
-      30
-    ],
-    "defect_event_density_range": [
-      0.0005558643690939411,
-      0.0005558643690939411
-    ],
-    "defect_family_parameters": {
-      "vacancy_boron_fraction": 0.5,
-      "bn_divacancy_fraction": 0.2,
-      "antisite_pair_fraction": 0.1,
-      "sw_like_fraction": 0.3
-    },
-    "derived_defect_fractions": {
-      "single_vacancy_fraction": 0.7000000000000001,
-      "b_vacancy_fraction": 0.35000000000000003,
-      "n_vacancy_fraction": 0.35000000000000003,
-      "bn_divacancy_fraction": 0.2,
-      "antisite_pair_fraction": 0.1,
-      "sw_like_fraction": 0.3
-    },
-    "derived_defect_metrics": {
-      "rho_evt": 0.0005558643690939411,
-      "rho_loss": 0.0003057254030016676,
-      "delta_stoich": 0.0,
-      "rho_vb_evt": 0.0001945525291828794,
-      "rho_vn_evt": 0.0001945525291828794,
-      "rho_vbn_evt": 0.00011117287381878821,
-      "rho_as_evt": 5.558643690939411e-05,
-      "rho_sw_like_evt": 0.0001667593107281823
-    },
-    "edge_types": {},
-    "defect_site_policy": {
-      "pair_event_mode": "paired_center_gauge",
-      "x_fraction_range": [
-        0.35,
-        0.65
-      ],
-      "y_fraction_range": [
-        0.25,
-        0.75
-      ]
-    }
+  "workflow_success": true,
+  "status_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke/workflow_status.json",
+  "workflow_objectives": {
+    "youngs_modulus": 740.5175091125705,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16095535977250003,
+    "fracture_strength": 15.338884
+  },
+  "backend_summary_exists": true,
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 1,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 0,
+    "atoms_removed": 1
+  },
+  "backend_objectives": {
+    "youngs_modulus": 740.5175091125705,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16095535977250003,
+    "fracture_strength": 15.338884
   }
 }

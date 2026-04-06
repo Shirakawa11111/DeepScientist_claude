@@ -38,11 +38,10 @@
 
 ## 4. Current Blockers
 
-- the runner templates still do not call the extended defect-space builder for the repaired pilot
-- defect-site policy still needs one explicit decision and wiring path if center-gauged placement is kept
-- fracture-strength exposure may need a small workflow-facing patch if it must be consumed directly outside backend summaries
-- the accepted one-event comparison surface collapses the five-parameter defect mix into a categorical single-event realization, so the smoke-validation contract and the final scientific contract must be distinguished explicitly
-- smoke, fallback, and full-run plans are still incomplete for the repaired pilot
+- the dedicated repaired-pilot scripts now call the extended defect-space builder and the smoke path is working end-to-end, but the final scientific contract is still unresolved
+- the accepted one-event comparison surface collapses the five-parameter defect mix into a categorical single-event realization; the validated smoke preset realized a single `V_B` event rather than a true mixed defect package
+- defect-site policy still needs one explicit scientific decision for the final repaired pilot rather than only the smoke-validation preset
+- smoke, fallback, and full-run plans still need to be finalized around the narrowed scientific contract
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -65,13 +64,11 @@
 
 ## 6. Next Actions
 
-1. freeze explicit values or ranges for the five-parameter defect-mix contract and site policy for `idea-da29eba2`
-2. separate the smoke-validation preset from the final scientific repaired-pilot contract because `event_target_total ~= 1` degenerates a nominal mix into a one-event choice
-3. adapt the prior pilot runner templates so they build configs through the extended defect-space path
-4. decide whether `fracture_strength` needs workflow-facing exposure before the main run
-5. write smoke, fallback, and full-run plans for the repaired pilot
-6. run a bounded smoke for the repaired pilot
-7. launch the full repaired pilot and re-run route judgment
+1. freeze the final scientific repaired-pilot contract and site policy for `idea-da29eba2`, now that the smoke-validation preset proved the one-event degeneracy is real
+2. decide whether the final repaired pilot should stay on the one-event comparison surface as a categorical defect-choice study or branch to a different contract
+3. write smoke, fallback, and full-run plans around that narrowed contract
+4. launch the next repaired-pilot smoke or full-run on the dedicated scripts
+5. re-run route judgment from the first scientific repaired-pilot result
 
 ## 7. Success Criteria
 
