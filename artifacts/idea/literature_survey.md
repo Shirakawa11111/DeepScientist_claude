@@ -8,8 +8,8 @@
   - `hbn-local-poc-20260406`
   - variant `sw_bn_like_single`
 - purpose:
-  - test whether the current child line `idea-836a4bbe` is already the right experiment-facing contract
-  - decide whether one more narrower child line is justified before experiment prep
+  - confirm whether one more contract-locking child line was justified after the repaired-pilot smoke
+  - lock the current route to the narrowest honest experiment object before handing off to `experiment`
 
 ## Active Comparison Contract
 
@@ -33,7 +33,7 @@
 
 ## Reused Prior Survey Coverage
 
-This pass reuses three durable evidence pools instead of reopening a broad search from scratch:
+This pass reuses the authoritative quest-level survey instead of reopening broad discovery:
 
 1. quest-level completed survey under `../../../artifacts/idea/literature_survey.md`
    - already covers the user-requested neighborhood of about `30` directly usable papers
@@ -56,89 +56,85 @@ Representative reused papers from the completed quest-level survey include:
 
 ### Narrow overlap recheck
 
-- A targeted external sweep did not surface a near-identical h-BN route that already packages defect-family repair, active-vacancy caution, and the current ExTeP baseline-comparable pilot surface as one same-structure mainline.
-- The closest papers remain ingredient-level anchors:
-  - defect engineering and vacancy generation realism
-  - experimentally active vacancy-state evidence
-  - tensile or fracture sensitivity to vacancy defects
-  - grain-boundary or bridge-side supporting evidence
-- This means the current route still has room as a transfer-and-repair line, but the honest contribution stays incremental rather than novel in mechanism family.
+- A targeted overlap recheck still did not surface a near-identical h-BN route that already packages this exact center-gauged categorical one-event `V_B` repaired-pilot object on the current ExTeP comparison surface.
+- The closest papers remain ingredient-level anchors around defect engineering realism, experimentally active vacancy behavior, fracture sensitivity to vacancy defects, and bridge-side structural evidence.
+- The resulting novelty/value verdict remains `incremental but valuable`, not mechanism-novel.
 
-### Code-realism recheck
+### Scientific-smoke validation
 
-- The current repo can already express one stable five-parameter extended defect mix:
-  - total event density `rho_evt`
-  - B/N split for single vacancies `beta_b`
-  - pair fractions `p_vbn` and `p_as`
-  - optional `p_sw_like`
-- The backend also already supports site-policy and protocol controls that can stay fixed during the repaired pilot.
-- However, the current code does not yet expose:
-  - charge-state-aware vacancy activation
-  - explicit migration-barrier or defect-kinetics fields
-- Therefore the current `idea-836a4bbe` wording is still slightly too broad if it keeps implying stronger kinetics-aware defect motion than the repo can actually run today.
+- The local scientific smoke now validates the narrowed contract directly rather than only in prepare mode.
+- Durable smoke evidence shows:
+  - `workflow_success = true`
+  - `contract_kind = scientific_repaired_pilot`
+  - `single_vacancy_mode = paired_center_gauge`
+  - `event_actual_total = 1`
+  - realized defect counts collapse to one categorical `V_B` event on the accepted one-event surface
+- This means the earlier five-parameter wording is now no longer the best handoff surface for the main claim, even though it remains useful as an entry-path fallback preset.
 
 ## Current Frontier
 
 ### Incumbent
 
-- `route_a_extep_five_parameter_extended_defect_mix_continue_line`
+- `route_a_contract_locked_center_gauged_single_event_vb_continue_line`
 - summary:
-  - continue the ExTeP h-BN line on one more child branch
-  - freeze the next repaired pilot around the already representable five-parameter extended defect mix
-  - keep vacancy-state realism as a caution and interpretation layer, not as a falsely implemented charge-state model
-  - keep kinetics as a paper-facing limitation and future branch candidate rather than overclaiming it in the executable contract
+  - continue the ExTeP repaired-pilot line on the active child branch `idea-675c4b98`
+  - keep the repaired-pilot scripts and unchanged baseline surface
+  - freeze the next main run around an explicit center-gauged categorical one-event `V_B` object
+  - demote five-parameter mix framing, site-policy sweep, and stronger kinetics claims to fallback, analysis, or future-branch material
 
 ### Serious alternatives
 
-- `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-  - skip another child line and treat the current `idea-836a4bbe` wording as already precise enough
-- `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
-  - widen the code surface first so the next pilot can claim stronger vacancy activation or kinetics realism
+- `route_b_direct_handoff_from_idea_32fa3d35_without_one_more_child`
+  - skip the final contract-locking child and move straight to experiment
+- `route_c_keep_five_parameter_wording_as_the_main_claim`
+  - keep the broader defect-mix wording even though the accepted one-event surface and smoke evidence both collapse the realization to one event
+- `route_d_true_kinetics_or_charge_state_branch_before_next_full_pilot`
+  - widen the code surface first so the next pilot can claim stronger vacancy activation realism
 
 ## Final Ranking
 
-1. `route_a_extep_five_parameter_extended_defect_mix_continue_line`
-2. `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-3. `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
+1. `route_a_contract_locked_center_gauged_single_event_vb_continue_line`
+2. `route_b_direct_handoff_from_idea_32fa3d35_without_one_more_child`
+3. `route_c_keep_five_parameter_wording_as_the_main_claim`
+4. `route_d_true_kinetics_or_charge_state_branch_before_next_full_pilot`
 
 ## Why The Winner Now Dominates
 
 - The completed `~30` paper neighborhood still supports the ExTeP repaired-pilot line as the best evidence-per-run choice.
-- The codebase can already run the five-parameter defect-mix contract with small wiring work, so this route is concrete rather than aspirational.
-- Freezing one more child line avoids overclaiming kinetics or charge-state realism that the repo cannot yet execute honestly.
-- This is a better scientific handoff than pushing the current broader wording straight into experiment prep.
+- The latest scientific smoke confirms that the narrower center-gauged categorical `V_B` object is both executable and more honest than the older broader wording.
+- This route preserves the accepted baseline contract while making the next full repaired pilot easier to interpret.
 
 ## Why The Alternatives Lost
 
-- `route_b_keep_current_broad_repaired_pilot_line_and_move_directly_to_experiment`
-  - loses because it leaves the experiment package carrying stronger semantics than the code currently supports
-- `route_c_branch_to_charge_state_or_true_kinetics_extension_before_next_pilot`
-  - loses because it would require a wider refactor before another comparable pilot, raising cost and delaying the next evidence checkpoint
+- `route_b_direct_handoff_from_idea_32fa3d35_without_one_more_child`
+  - loses because the scientific object would still remain partly implicit even though the repo already supported a cleaner child-line lock.
+- `route_c_keep_five_parameter_wording_as_the_main_claim`
+  - loses because the accepted one-event surface and the validated smoke both realize a single `V_B` event, so the broader wording would over-describe the actual main experiment object.
+- `route_d_true_kinetics_or_charge_state_branch_before_next_full_pilot`
+  - loses because it still requires a wider refactor before another comparable pilot and would overstate current code realism.
 
 ## Main Residual Risks
 
-- Vacancy activation is still only indirectly represented through species-resolved fractions rather than true charge-state modeling.
-- Fracture strength and formation-energy proxies still need cleaner experiment-facing exposure if they must participate directly in automated workflow outputs.
-- The current runner templates still hard-code the old single-case configuration and do not yet call the extended defect-mix builder.
+- The line is still incremental rather than mechanism-novel.
+- The full repaired pilot may still return an ambiguous signal even though the contract is now cleaner.
+- True charge-state activation and explicit migration-barrier kinetics remain future-branch material.
 
 ## Still-Open Translation Gaps
 
-- wire the existing extended defect-space builder into smoke and remote runner templates
-- decide whether center-gauged site policy belongs in the main repaired pilot or only in a fallback
-- expose `fracture_strength` cleanly enough if it must be a workflow-facing metric instead of a backend-side summary only
-- collect any targeted fracture or migration-barrier papers that help interpretation, but treat them as focused follow-up rather than a blocking literature gate
+- refresh experiment control files so they describe launch, fallback, and monitoring rather than contract definition
+- launch the first full repaired pilot on the validated center-gauged categorical contract
+- compare fracture strength and the rest of the required metrics against both baseline and the prior mixed-valid pilot
 
 ## Recommended Next Anchor
 
-- primary next stage: `idea`
+- primary next stage: `experiment`
 - immediate route:
-  1. submit one more continue-line child that freezes the five-parameter extended defect-mix contract
-  2. update the paper seed so the main claim no longer overstates kinetics realism
-  3. hand that new child line into `experiment` for smoke, fallback, and full-run planning
+  1. keep the validated center-gauged categorical `V_B` contract fixed
+  2. sync the active worktree handoff files to the current smoke evidence
+  3. launch the first full repaired pilot on the unchanged baseline surface
 
 ## Promotion Rule
 
 - the user-requested `~30` paper neighborhood remains satisfied through the authoritative quest-level survey plus this narrow overlap recheck
-- `idea-836a4bbe` should not be the final experiment-facing wording because it still overstates code-supported kinetics
-- open one more child line now to lock the narrower executable contract
-- after that child line is submitted, do not open another idea branch unless smoke validation or the next repaired pilot produces new disconfirming evidence
+- `idea-675c4b98` is the final idea-stage child for this round
+- do not open another idea branch unless the full repaired pilot breaks comparability, invalidates the center-gauged categorical contract, or produces new evidence that clearly weakens the line

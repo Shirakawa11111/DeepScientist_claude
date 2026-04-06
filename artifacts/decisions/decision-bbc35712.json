@@ -1,0 +1,82 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-bbc35712",
+  "id": "decision-bbc35712",
+  "quest_id": "002",
+  "created_at": "2026-04-06T23:11:56+00:00",
+  "updated_at": "2026-04-06T23:11:56+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-c7187ab2"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "865273444884d23468cad36a04574b9ae6948f33",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "decision_type": "stage_handoff",
+  "stage": "idea",
+  "title": "Validated center-gauged categorical V_B contract is ready for experiment handoff",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The local scientific repaired-pilot smoke validated the active `idea-675c4b98` contract directly: `workflow_success = true`, explicit `single_vacancy_mode=paired_center_gauge`, and a realized categorical `V_B` event on the accepted one-event surface. The remaining work is now launch-facing experiment preparation and the first full repaired pilot, not further idea narrowing.",
+  "summary": "The local scientific repaired-pilot smoke validated the active `idea-675c4b98` contract directly: `workflow_success = true`, explicit `single_vacancy_mode=paired_center_gauge`, and a realized categorical `V_B` event on the accepted one-event surface. The remaining work is now launch-facing experiment preparation and the first full repaired pilot, not further idea narrowing.",
+  "selected_option": "continue the active `idea-675c4b98` line into `experiment`",
+  "alternatives_considered": [
+    "reopen idea narrowing",
+    "reuse the older five-parameter wording as the main claim",
+    "branch immediately into true-kinetics or XPFC-primary work"
+  ],
+  "strongest_supporting_evidence": [
+    "local scientific smoke result on the active narrowed contract",
+    "accepted baseline comparability remains unchanged",
+    "the broader ~30-paper neighborhood already remains satisfied"
+  ],
+  "strongest_reason_not_to_choose_alternatives": [
+    "the narrowed contract is already validated locally",
+    "the one-event surface does not honestly support the older broad mix wording as the main claim",
+    "true-kinetics and XPFC-primary routes still lose on readiness and evidence-per-run"
+  ],
+  "winner": "`idea-675c4b98` -> `experiment`",
+  "main_residual_risk": "The first full repaired pilot may still produce an ambiguous signal even though the contract is now cleaner.",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/smoke_result.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/repaired_pilot_smoke/workflow_status.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/artifacts/idea/selected_idea.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/PLAN.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/CHECKLIST.md"
+  ],
+  "recommended_next_skill_reads": [
+    "experiment"
+  ],
+  "comment": "Record the idea-stage handoff after the local scientific smoke validated the narrowed repaired-pilot contract.",
+  "run_id": "run-c7187ab2",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:b6fb023d13338d0a03065c97b4d3a93c87f798a3fb085040790fa524c6ef6c15",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The local scientific repaired-pilot smoke validated the active `idea-675c4b98` contract directly: `workflow_success = true`, explicit `single_vacancy_mode=paired_center_gauge`, and a realized categorical `V_B` event on the accepted one-event surface. The remaining work is now launch-facing experiment preparation and the first full repaired pilot, not further idea narrowing.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-bbc35712",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

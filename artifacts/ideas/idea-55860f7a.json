@@ -1,0 +1,119 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-55860f7a",
+  "id": "idea-55860f7a",
+  "quest_id": "002",
+  "created_at": "2026-04-06T23:10:59+00:00",
+  "updated_at": "2026-04-06T23:10:59+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "865273444884d23468cad36a04574b9ae6948f33",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "summary": "Idea `idea-675c4b98` revised on the active research branch.",
+  "reason": "The local scientific smoke validated `workflow_success = true`, explicit `single_vacancy_mode=paired_center_gauge`, and a realized categorical `V_B` event on the accepted one-event surface. The remaining work is now experiment launch and monitoring rather than any further idea narrowing.",
+  "idea_id": "idea-675c4b98",
+  "parent_branch": "idea/002-idea-32fa3d35",
+  "foundation_ref": {
+    "kind": "idea",
+    "ref": "idea-32fa3d35",
+    "branch": "idea/002-idea-32fa3d35",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35",
+    "idea_id": "idea-32fa3d35",
+    "label": "Idea `idea-32fa3d35` on `idea/002-idea-32fa3d35`"
+  },
+  "foundation_reason": "Use the current active idea as the foundation because it already contains the correct confound diagnosis, preserves the accepted baseline contract, and narrows the main line to the right defect family. A continue-line child is cleaner than widening to a sibling alternative right before experiment prep.",
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "flow_type": "idea_submission",
+  "protocol_step": "revise",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/memory/ideas/idea-675c4b98/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/memory/ideas/idea-675c4b98/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98"
+  },
+  "details": {
+    "title": "",
+    "problem": "",
+    "hypothesis": "",
+    "mechanism": "",
+    "method_brief": "Continue the ExTeP repaired-pilot mainline with one last child round that freezes the executable and paper-facing contract around a center-gauged categorical one-event `V_B` study, preserves the unchanged baseline metrics, and demotes site-policy sweep, five-parameter mix, and true-kinetics extensions to later analysis or future branches.",
+    "selection_scores": {
+      "baseline_comparability": 5,
+      "code_honesty": 5,
+      "experiment_handoff_clarity": 5,
+      "claim_boundary_clarity": 5,
+      "novelty_scope": 2
+    },
+    "mechanism_family": "extep_hbn_contract_locked_center_gauged_single_event_vb_pilot",
+    "change_layer": "claim",
+    "source_lens": null,
+    "expected_gain": "",
+    "next_target": "experiment stage: keep the validated center-gauged categorical one-event `v_b` contract fixed, finalize launch/fallback/monitoring notes, and launch the first full scientific repaired pilot on the unchanged baseline surface.",
+    "parent_branch": "idea/002-idea-32fa3d35",
+    "foundation_ref": {
+      "kind": "idea",
+      "ref": "idea-32fa3d35",
+      "branch": "idea/002-idea-32fa3d35",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-32fa3d35",
+      "idea_id": "idea-32fa3d35",
+      "label": "Idea `idea-32fa3d35` on `idea/002-idea-32fa3d35`"
+    },
+    "foundation_reason": "Use the current active idea as the foundation because it already contains the correct confound diagnosis, preserves the accepted baseline contract, and narrows the main line to the right defect family. A continue-line child is cleaner than widening to a sibling alternative right before experiment prep.",
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/memory/ideas/idea-675c4b98/draft.md",
+    "evidence_paths": [
+      "experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/smoke_result.json",
+      "experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/repaired_pilot_smoke/workflow_status.json",
+      "artifacts/idea/selected_idea.md",
+      "PLAN.md",
+      "CHECKLIST.md"
+    ],
+    "risks": [],
+    "submission_mode": "line"
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-55860f7a",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/memory/ideas/idea-675c4b98/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/memory/ideas/idea-675c4b98/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98"
+    ],
+    "stage_status": "ready"
+  }
+}
