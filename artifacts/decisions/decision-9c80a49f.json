@@ -1,0 +1,105 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-9c80a49f",
+  "id": "decision-9c80a49f",
+  "quest_id": "002",
+  "created_at": "2026-04-06T23:54:31+00:00",
+  "updated_at": "2026-04-06T23:54:31+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-b68a35d0"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "16fb566e377f796b1d63db5cddf6fe98177bee43",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "decision_type": "route_transition",
+  "title": "Idea stage closed for non-vacancy ExTeP alternative; next blocker is experiment prep",
+  "summary": "The new branch-alternative idea `idea-0c4a58f8` is now the active line. Quest-level plan/status/summary have been synchronized to that line, and paper outline candidate `outline-006` has been seeded so later evidence has an explicit paper-facing map. The correct next anchor is experiment prep on the non-vacancy-biased one-event SW-like / antisite contract, not more ideation.",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The vacancy-dominant V_B line is now a clean negative result, while literature, prior mixed-valid upside, and current code readiness all favor a non-vacancy-biased SW-like / antisite branch on the unchanged one-event baseline surface.",
+  "selected_option": {
+    "name": "advance_to_experiment_prep",
+    "idea_id": "idea-0c4a58f8",
+    "branch": "idea/002-idea-0c4a58f8",
+    "next_skill": "experiment",
+    "lineage_intent": "branch_alternative"
+  },
+  "alternatives_considered": [
+    {
+      "name": "continue_vb_line",
+      "status": "rejected",
+      "reason": "The latest center-gauged categorical V_B main run is a clean high-comparability negative result relative to the accepted baseline."
+    },
+    {
+      "name": "xpfc_primary_pivot",
+      "status": "rejected",
+      "reason": "The current h-BN XPFC PoC still lacks species-aware inverse mapping and is better kept as auxiliary bridge material."
+    },
+    {
+      "name": "broad_multi_event_reopen",
+      "status": "rejected",
+      "reason": "Relaxing the accepted one-event comparison surface now would weaken comparability and reopen route ambiguity unnecessarily."
+    }
+  ],
+  "evidence": [
+    "run/pilot-hbn-extep-repaired-main-001 negative result against baseline",
+    "~30-paper literature survey favors moving away from vacancy-heavy h-BN defects",
+    "current repo already exposes p_as and p_sw_like on the accepted one-event surface",
+    "quest-root plan/status/summary now aligned to the active non-vacancy branch",
+    "paper outline candidate outline-006 seeded for the active line"
+  ],
+  "residual_risk": "The one-event surface may still realize an unintended single defect, so the next step must be a bounded smoke that checks realized defect identity before the full remote repaired pilot.",
+  "next_anchor": "experiment",
+  "recommended_skill_reads": [
+    "experiment"
+  ],
+  "do_not_repeat": [
+    "Do not reopen broad ideation unless the non-vacancy contract fails smoke validation or the next main run weakens the line again.",
+    "Do not promote XPFC to the primary line before new executable chemistry-aware evidence exists.",
+    "Do not keep tuning the V_B child line under the same claim boundary."
+  ],
+  "handoff": {
+    "completed": "Selected and durably documented the non-vacancy branch alternative, synced quest-level status documents, and seeded a paper-outline candidate.",
+    "remaining": "Rewrite the repaired-pilot contract around SW-like / antisite emphasis, smoke-validate realized defect identity, then launch the next full remote pilot.",
+    "durable_outputs": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/plan.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/status.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/SUMMARY.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-006.json",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/memory/ideas/idea-0c4a58f8/idea.md"
+    ]
+  },
+  "comment": "Record the route decision that closes idea stage for the non-vacancy branch and hands off to experiment prep.",
+  "run_id": "run-b68a35d0",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:54902f71cb42a9228e046d93069a27936f342844b164009d310cf59faff6eeea",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The vacancy-dominant V_B line is now a clean negative result, while literature, prior mixed-valid upside, and current code readiness all favor a non-vacancy-biased SW-like / antisite branch on the unchanged one-event baseline surface.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-9c80a49f",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
