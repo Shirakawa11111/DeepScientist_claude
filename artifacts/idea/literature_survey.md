@@ -148,6 +148,15 @@ The hard literature floor for a first serious route comparison is now met at a m
 - The new structural / binary XPFC papers justify keeping `route_c_xpfc_bridge_auxiliary` alive, but they still support it as a bridge or reconstruction-enabler rather than as the main immediate claim.
 - `route_b_extep_mainline_plus_protocol_robustness` remains viable, but the new batch still does not show a stronger novelty case than the main ExTeP defect-space route.
 
+## Post-Pilot Evidence Update
+
+- A first quest-local remote pilot has now completed on the ExTeP h-BN line and is durable under `experiments/main/pilot-hbn-extep-defectspace-001/`.
+- That pilot changed the bottleneck:
+  - the remote execution path and baseline comparability are now trusted
+  - the dominant remaining risk is no longer execution readiness
+  - the dominant remaining risk is h-BN defect semantics and literature-calibrated prior design
+- The pilot is only `mixed_valid_pilot`, so the current literature batch should now be used to decide the next *repair-first* continue-line, not to justify immediate large-scale lock-in.
+
 ## Why Now
 
 - The baseline gate is now durably confirmed.
@@ -183,6 +192,6 @@ The minimum `5`-paper floor is now reached, but no idea should be promoted until
 
 ## Promotion Rule
 
-- no idea promoted yet
 - no paper outline seeded yet
-- promote only after the broader sweep is extended beyond this first minimal batch and the winner still dominates on defensibility, feasibility, and expected evidence-per-run
+- a post-pilot continue-line may be promoted now only as a *conditional* idea branch focused on semantics repair and literature closure
+- do not treat that follow-on idea as a final lock of the main implementation route until the broader sweep is extended toward the user-required ~`30` paper neighborhood and the winner still dominates on defensibility, feasibility, and expected evidence-per-run
