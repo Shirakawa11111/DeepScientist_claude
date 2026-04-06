@@ -1,0 +1,130 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-e4acc19e",
+  "id": "idea-e4acc19e",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:38:12+00:00",
+  "updated_at": "2026-04-06T21:38:12+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-836a4bbe",
+  "head_commit": "3678daaba03bb482da9eeed34d805611f837e9e4",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-836a4bbe",
+  "summary": "Idea `idea-836a4bbe` created and promoted to the active research head.",
+  "reason": "The winning mechanism family did not change: ExTeP remains stronger than XPFC-primary or robustness-only alternatives. What changed is the branch boundary. The current active idea is still a broad kinetics-constrained package, while the next step requires a concrete experiment-facing defect contract. This child line preserves clean lineage and makes the handoff to experiment preparation explicit and inspectable.",
+  "idea_id": "idea-836a4bbe",
+  "lineage_intent": "continue_line",
+  "parent_branch": "idea/002-idea-5448dd5d",
+  "foundation_ref": {
+    "kind": "idea",
+    "ref": "idea-5448dd5d",
+    "branch": "idea/002-idea-5448dd5d",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+    "idea_id": "idea-5448dd5d",
+    "label": "Idea `idea-5448dd5d` on `idea/002-idea-5448dd5d`"
+  },
+  "foundation_reason": "Use the current research head as the foundation because it is already the strongest literature-grounded ExTeP line after reconciling the quest-level survey. A continue-line child preserves that evidence while separating executable contract lock-in from the broader parent idea.",
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-836a4bbe",
+  "flow_type": "idea_submission",
+  "protocol_step": "create",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe/memory/ideas/idea-836a4bbe/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe/memory/ideas/idea-836a4bbe/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe"
+  },
+  "details": {
+    "title": "Executable repaired-pilot ExTeP child line with h-BN defect contract and active-vacancy kinetics",
+    "problem": "idea-5448dd5d already established the kinetics-constrained ExTeP family as the strongest route, but that branch is still a literature-grounded mechanism package rather than a clean experiment-facing contract. The immediate research problem is to lock one executable h-BN defect-family, active-vacancy, and kinetics design that stays baseline-comparable and is concrete enough to support smoke and full repaired-pilot execution without route drift.",
+    "hypothesis": "If the next child line freezes an explicit h-BN defect-family mixture, separates created vacancy populations from experimentally active subsets, and constrains defect/grain-boundary mobility with literature-backed kinetics, then the repaired pilot should produce a clearer fracture-strength response than the prior mixed-valid pilot while keeping modulus and toughness non-regressive on the accepted metric surface.",
+    "mechanism": "Use the existing typed ExTeP workflow and previous pilot runner templates, but lock the next round around an explicit repaired-pilot contract: defect-family priors for vacancy / antisite / SW-like events, active-vacancy fractioning instead of one-to-one vacancy assumptions, and kinetics-aware site or motion policy in the backend. Keep XPFC/PFC as a later bridge or supplementary analysis route rather than the immediate main claim.",
+    "method_brief": "Continue the ExTeP mainline with one experiment-facing child round: encode an explicit h-BN defect-family contract, distinguish created defects from active vacancy states, apply kinetics-aware motion constraints, preserve the accepted sw_bn_like_single metric contract, and prepare one repaired pilot from adapted local/remote templates. XPFC/PFC remains auxiliary.",
+    "selection_scores": {
+      "quality_gate": "{'novelty': 1, 'falsifiability': 2, 'feasibility': 2, 'evidence_quality': 2, 'constraint_fit': 2, 'total': 9}",
+      "novelty_label": "incremental_but_valuable",
+      "claim_defensibility": 5,
+      "code_readiness": 5,
+      "metric_contract_fit": 5,
+      "evidence_per_run": 5,
+      "experiment_contract_specificity": 5,
+      "xpfc_primary_readiness": 2
+    },
+    "mechanism_family": "extep_hbn_executable_repaired_pilot_contract_mainline",
+    "change_layer": "method",
+    "source_lens": "post_reconciliation_executable_contract_lockin",
+    "expected_gain": "This child line moves the quest from broad literature-grounded direction selection to a concrete research object that can be tested cleanly. It preserves the strongest measured evidence already in the quest, improves inspectability of the next run, and reduces experiment-prep drift without expanding the comparison surface.",
+    "next_target": "experiment stage: adapt the previous pilot templates into a repaired-pilot config, write smoke/fallback/full-run plans, and launch the first repaired pilot on the unchanged baseline surface.",
+    "branch_no": "004",
+    "lineage_intent": "continue_line",
+    "parent_branch": "idea/002-idea-5448dd5d",
+    "foundation_ref": {
+      "kind": "idea",
+      "ref": "idea-5448dd5d",
+      "branch": "idea/002-idea-5448dd5d",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d",
+      "idea_id": "idea-5448dd5d",
+      "label": "Idea `idea-5448dd5d` on `idea/002-idea-5448dd5d`"
+    },
+    "foundation_reason": "Use the current research head as the foundation because it is already the strongest literature-grounded ExTeP line after reconciling the quest-level survey. A continue-line child preserves that evidence while separating executable contract lock-in from the broader parent idea.",
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe/memory/ideas/idea-836a4bbe/draft.md",
+    "evidence_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/artifacts/idea/literature_survey.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/artifacts/idea/route_selection.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/PLAN.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/CHECKLIST.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/RESULT.json",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-5448dd5d/artifacts/decisions/decision-0ba82d76.json"
+    ],
+    "risks": [
+      "The repaired defect contract still relies on proxy energetics and literature translation rather than a fully first-principles chemistry pipeline.",
+      "Impurity-sensitive h-BN chemistry remains only partially represented, so the next pilot could still prove the contract too heuristic."
+    ],
+    "submission_mode": "line",
+    "source_candidate_id": null
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-e4acc19e",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe/memory/ideas/idea-836a4bbe/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe/memory/ideas/idea-836a4bbe/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe"
+    ],
+    "stage_status": "ready"
+  }
+}
