@@ -1,0 +1,81 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-5c76ff7d",
+  "id": "decision-5c76ff7d",
+  "quest_id": "002",
+  "created_at": "2026-04-06T23:33:21+00:00",
+  "updated_at": "2026-04-06T23:33:21+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-c7187ab2"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "2d92e10e23ed936c4e9a408b7dc7ee3c2299fb02",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "decision_type": "post_main_result_route",
+  "stage": "experiment",
+  "title": "Validated V_B repaired pilot is comparable but too weak to keep as the same mainline",
+  "verdict": "branch",
+  "action": "branch",
+  "reason": "The first full remote repaired pilot on the center-gauged categorical one-event V_B contract completed cleanly and comparably, but it underperformed the accepted SW_BN_like baseline on fracture strength, toughness, and formation-energy proxies while Young's modulus stayed essentially flat. That means the current line now supports execution trust and a clean negative result, but it no longer justifies continuing the same mainline premise without a new idea-level route change.",
+  "summary": "Do not continue scaling the same center-gauged categorical V_B line as the next mainline. Preserve this run as a trustworthy negative/weak result and return to idea selection for the next branch.",
+  "selected_option": "branch away from the current narrowed V_B line after preserving this result as valid but weak",
+  "alternatives_considered": [
+    "continue the same V_B line with another immediate large run",
+    "launch supplementary analysis before judging the route",
+    "write as if the current line already supports the main claim"
+  ],
+  "strongest_supporting_evidence": [
+    "full remote repaired pilot completed successfully and remained comparable",
+    "fracture_strength and toughness are both lower than baseline",
+    "formation-energy proxies are worse than baseline while Young's modulus is effectively flat"
+  ],
+  "strongest_reason_not_to_choose_alternatives": [
+    "another immediate same-line run would spend budget without a stronger new hypothesis",
+    "supplementary analysis is lower priority than route change when the primary comparison is already worse",
+    "writing a positive mainline story would overstate the evidence"
+  ],
+  "winner": "return to `idea` for the next alternative or refined branch",
+  "main_residual_risk": "The next route could still need one tightly targeted analysis slice if the user later wants a more detailed explanation of why the V_B line underperformed.",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/artifacts/reports/report-040bf210.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/driver_summary.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main/backend_summary.json"
+  ],
+  "recommended_next_skill_reads": [
+    "decision",
+    "idea"
+  ],
+  "comment": "Convert the completed repaired-pilot report into an explicit post-result route decision.",
+  "run_id": "run-c7187ab2",
+  "anchor": "idea",
+  "semantic_key": "decision:experiment:branch:branch:58b0204c2187cc13b7cfc94a147a58e2ed4e3185a1cad818ef570661dceaca0e",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The first full remote repaired pilot on the center-gauged categorical one-event V_B contract completed cleanly and comparably, but it underperformed the accepted SW_BN_like baseline on fracture strength, toughness, and formation-energy proxies while Young's modulus stayed essentially flat. That means the current line now supports execution trust and a clean negative result, but it no longer justifies continuing the same mainline premise without a new idea-level route change.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-5c76ff7d",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
