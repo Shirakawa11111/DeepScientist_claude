@@ -1,0 +1,14 @@
+{
+  "material": "h-BN",
+  "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/repaired_pilot_smoke",
+  "backend_connected": true,
+  "canonical_bn_extep": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/src/lammps_scripts/BN.extep",
+  "canonical_bn_extep_present": true,
+  "state": "backend_completed",
+  "objectives": {
+    "youngs_modulus": 717.2150500187618,
+    "bending_rigidity": 0.0,
+    "toughness": 0.1616477369475,
+    "fracture_strength": 15.548341
+  }
+}

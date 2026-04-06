@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-623a7d43",
+  "id": "progress-623a7d43",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:59:21+00:00",
+  "updated_at": "2026-04-06T22:59:21+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-675c4b98",
+  "head_commit": "c0c17b908ae97180f6cc1e10d934d62eb4c59621",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-675c4b98",
+  "message": "我已经找到真正的代码级卡点了：当前 repaired-pilot 合同脚本还停在 smoke 验证 preset，默认参数仍是五参数 defect mix，只是 site policy 里少了单空位中心约束。这说明下一步不是只补一个配置键，而是要把“smoke preset”和“正式科学 V_B 合同”拆开：前者继续保留入口验证，后者改成明确的单事件 V_B 加 center gauge。接下来我会把参数映射再核清楚，然后直接改合同和 runner。",
+  "summary": "我已经找到真正的代码级卡点了：当前 repaired-pilot 合同脚本还停在 smoke 验证 preset，默认参数仍是五参数 defect mix，只是 site policy 里少了单空位中心约束。这说明下一步不是只补一个配置键，而是要把“smoke preset”和“正式科学 V_B 合同”拆开：前者继续保留入口验证，后者改成明确的单事件 V_B 加 center gauge。接下来我会把参数映射再核清楚，然后直接改合同和…",
+  "summary_preview": "我已经找到真正的代码级卡点了：当前 repaired-pilot 合同脚本还停在 smoke 验证 preset，默认参数仍是五参数 defect mix，只是 site policy 里少了单空位中心约束。这说明下一步不是只补一个配置键，而是要把“smoke preset”和“正式科学 V_B 合同”拆开：前者继续保留入口验证，后者改成明确的单事件 V_B 加 center gauge。接下来我会把参数映射再核清楚，然后直接改合同和…",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-623a7d43",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-623a7d43",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "workflow_success": true,
+  "status_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke/repaired_pilot_smoke/workflow_status.json",
+  "workflow_objectives": {
+    "youngs_modulus": 717.2150500187618,
+    "bending_rigidity": 0.0,
+    "toughness": 0.1616477369475,
+    "fracture_strength": 15.548341
+  },
+  "backend_summary_exists": true,
+  "contract_summary": {
+    "contract_kind": "scientific_repaired_pilot",
+    "named_params": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.95,
+      "p_vbn": 0.0,
+      "p_as": 0.0,
+      "p_sw_like": 0.0
+    },
+    "decoded": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.95,
+      "p_sv": 1.0,
+      "p_vb": 0.95,
+      "p_vn": 0.050000000000000044,
+      "p_vbn": 0.0,
+      "p_as": 0.0,
+      "rho_loss": 0.00027793218454697053,
+      "delta_stoich": 0.0005002779321845469,
+      "rho_vb_evt": 0.000528071150639244,
+      "rho_vn_evt": 2.7793218454697077e-05,
+      "rho_vbn_evt": 0.0,
+      "rho_as_evt": 0.0,
+      "p_sw_like": 0.0,
+      "rho_sw_like_evt": 0.0
+    },
+    "site_policy": {
+      "single_vacancy_mode": "paired_center_gauge",
+      "pair_event_mode": "paired_center_gauge",
+      "x_fraction_range": [
+        0.35,
+        0.65
+      ],
+      "y_fraction_range": [
+        0.25,
+        0.75
+      ]
+    },
+    "scientific_intent": "Run the first scientific repaired pilot on the accepted one-event surface with an explicit center-gauged categorical V_B contract.",
+    "smoke_validation_fallback": {
+      "named_params": {
+        "rho_evt": 0.0005558643690939411,
+        "beta_b": 0.5,
+        "p_vbn": 0.2,
+        "p_as": 0.1,
+        "p_sw_like": 0.3
+      },
+      "intent": "Retain the previous five-parameter preset only as an entry-path validation fallback, not as the main scientific contract."
+    },
+    "single_event_note": "With event_target_total ~= 1 and the current parameter bounds, beta_b=0.95 realizes a single V_B event via largest-remainder counting while keeping the contract inside the validated search box."
+  },
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 1,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 0,
+    "atoms_removed": 1
+  },
+  "backend_objectives": {
+    "youngs_modulus": 717.2150500187618,
+    "bending_rigidity": 0.0,
+    "toughness": 0.1616477369475,
+    "fracture_strength": 15.548341
+  }
+}
