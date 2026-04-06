@@ -2,14 +2,14 @@
 
 ## 1. Objective
 
-- move the selected child idea `idea-5448dd5d` into experiment preparation while reusing the authoritative quest-level `~30` paper survey
-- preserve the accepted h-BN baseline contract while translating the new defect-prior repair hypothesis into an executable repaired-pilot package
+- move the selected child idea `idea-836a4bbe` into experiment preparation while reusing the authoritative quest-level `~30` paper survey
+- preserve the accepted h-BN baseline contract while translating the executable repaired-pilot defect contract into runnable inputs and plans
 
 ## 2. Current Best-Supported Route
 
 - incumbent:
-  - continue the ExTeP h-BN line on the new child branch `idea-5448dd5d`
-  - make the next round kinetics-constrained and semantics-first: h-BN defect taxonomy, vacancy-state realism, and grain-boundary motion constraints on the unchanged comparison surface
+  - continue the ExTeP h-BN line on the active child branch `idea-836a4bbe`
+  - keep `idea-5448dd5d` as the literature-grounded parent, but freeze the current round as an experiment-facing repaired-pilot contract: h-BN defect taxonomy, vacancy-state realism, and grain-boundary motion constraints on the unchanged comparison surface
 - kept alive but not primary:
   - XPFC bridge as an auxiliary route
 - rejected for now:
@@ -29,13 +29,13 @@
   - active-vacancy realism instead of one-to-one vacancy assumptions
   - kinetics-aware defect and grain-boundary motion constraints
 - the authoritative quest-level survey already covers the user-required `~30` directly usable papers; the smaller local worktree cache is only a partial mirror
-- the selected child idea `idea-5448dd5d` and paper-outline seed are already recorded durably
+- the selected child idea `idea-836a4bbe` and paper-outline seed `outline-002` are already recorded durably
 
 ## 4. Current Blockers
 
 - the repaired-pilot parameter contract is not written yet: defect-family choices, active-vacancy fractioning, and kinetics constraints are still literature notes rather than executable settings
 - smoke, fallback, and full-run plans are still incomplete for the repaired pilot
-- the worktree control files and route notes needed reconciliation with the authoritative quest-level survey before experiment execution
+- the experiment-facing config still needs one clean mapping from the repaired defect contract into the existing ExTeP runner templates
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -60,15 +60,15 @@
 
 ## 6. Next Actions
 
-1. align the active worktree control files with `idea-5448dd5d` and the repaired-pilot objective
-2. convert the recovered literature neighborhood into an explicit defect-family / vacancy-state / kinetics contract
-3. adapt the prior pilot runner templates to a repaired-pilot config that uses the extended defect-prior surface instead of the single `SW_BN_like` case
-4. write the smoke, fallback, and full-run plans for the repaired pilot
-5. run a bounded smoke for the repaired pilot, then launch the full repaired pilot and re-run route judgment
+1. convert the recovered literature neighborhood into an explicit defect-family / vacancy-state / kinetics contract for `idea-836a4bbe`
+2. adapt the prior pilot runner templates to a repaired-pilot config that uses the extended defect-prior surface instead of the single `SW_BN_like` case
+3. write the smoke, fallback, and full-run plans for the repaired pilot
+4. run a bounded smoke for the repaired pilot
+5. launch the full repaired pilot and re-run route judgment
 
 ## 7. Success Criteria
 
-- the selected child line has current `PLAN.md` and `CHECKLIST.md` that match the real next run instead of the prior pilot
+- the selected child line `idea-836a4bbe` has current `PLAN.md` and `CHECKLIST.md` that match the real next run instead of the parent line
 - the current child line explicitly reuses the recovered `~30` paper neighborhood rather than the smaller local cache mirror
 - the defect-family / vacancy-state / kinetics redesign is explicit and traceable to literature
 - the repaired-pilot touchpoints are explicit enough that the run can be launched from adapted quest-local templates instead of ad hoc commands

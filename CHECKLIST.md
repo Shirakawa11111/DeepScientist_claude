@@ -2,9 +2,9 @@
 
 ## Identity
 
-- idea id: `idea-5448dd5d`
+- idea id: `idea-836a4bbe`
 - stage: `experiment-prep`
-- next planned run id: `pending` (`repaired pilot` not launched yet)
+- next planned run id: `pending` (`repaired pilot` on the executable defect-contract line is not launched yet)
 
 ## Planning
 
@@ -12,6 +12,7 @@
 - [x] baseline and comparability contract confirmed
 - [x] route-selection evidence and rejection reasons recorded durably
 - [x] literature neighborhood recovered enough for the next lock-in decision
+- [x] current child line and paper-outline seed aligned around the repaired-pilot question
 - [ ] defect-family / vacancy-state / kinetics contract written as experiment inputs
 - [ ] smoke plan written for the repaired pilot
 - [ ] full run plan written for the repaired pilot
@@ -56,4 +57,4 @@
 
 - the authoritative literature survey is available, but the h-BN defect-family / vacancy-state / kinetics contract is not executable yet
 - smoke, fallback, and full-run plans still need to be written for the repaired pilot
-- no repaired-pilot run id exists yet because the next run has not been launched
+- the existing ExTeP runner templates still need one clean repaired-pilot config mapped onto the current child line

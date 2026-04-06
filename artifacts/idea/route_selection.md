@@ -2,7 +2,7 @@
 
 ## Stage Objective
 
-Confirm whether the current child line `idea-5448dd5d` should remain the active durable route after literature reconciliation, or whether another idea branch is still justified before experiment preparation.
+Confirm whether the executable repaired-pilot child line `idea-836a4bbe` should become the active experiment-facing continuation after literature reconciliation, or whether another idea branch is still justified before experiment preparation.
 
 ## Strongest Evidence Used
 
@@ -28,8 +28,8 @@ Confirm whether the current child line `idea-5448dd5d` should remain the active 
 
 ## Candidate Routes
 
-1. `route_a_extep_kinetics_constrained_defect_prior_continue_line`
-   - Keep the current child line active and move straight into experiment preparation around h-BN defect taxonomy, vacancy-state realism, and kinetics-aware constraints.
+1. `route_a_executable_repaired_pilot_continue_line`
+   - Keep the active child line `idea-836a4bbe` and move straight into experiment preparation around an explicit h-BN defect contract, active-vacancy realism, and kinetics-aware constraints.
 2. `route_b_xpfc_bridge_branch_alternative`
    - Branch into an XPFC-to-atomistic bridge line and treat reconstruction / auxiliary generation as the main research object.
 3. `route_c_extep_protocol_robustness_branch_alternative`
@@ -47,12 +47,12 @@ Confirm whether the current child line `idea-5448dd5d` should remain the active 
 
 ## Winner
 
-- selected route: `route_a_extep_kinetics_constrained_defect_prior_continue_line`
+- selected route: `route_a_executable_repaired_pilot_continue_line`
 
 ## Why It Won
 
 - The pilot already proved that the ExTeP execution path and baseline comparability are real on the current run line, so discarding that line now would throw away the strongest measured evidence.
-- The recovered `~30` paper neighborhood removes the old literature-floor objection to the current child line.
+- The recovered `~30` paper neighborhood removes the old literature-floor objection to the current line, and `idea-836a4bbe` cleanly separates experiment-facing contract lock-in from the broader parent idea.
 - The dominant remaining risk is no longer route ambiguity but contract translation: the literature-backed defect-prior package still has to become executable inputs.
 - The direct PFC / XPFC literature still supports XPFC as a bridge or supplementary generator, not yet as the strongest primary claim for the next round.
 
@@ -70,7 +70,7 @@ Confirm whether the current child line `idea-5448dd5d` should remain the active 
 
 ## Success Criteria For The Next Stage
 
-- implement the literature-grounded h-BN defect-family / vacancy-state / kinetics contract already supported by the recovered survey
+- implement the literature-grounded h-BN defect-family / vacancy-state / kinetics contract already supported by the recovered survey and encoded by `idea-836a4bbe`
 - enumerate config, smoke, fallback, and full-run touchpoints for the repaired pilot
 - preserve all required baseline metrics
 - produce a repaired pilot on the same remote-comparable route that clarifies whether the ExTeP mainline deserves deeper implementation
