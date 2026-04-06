@@ -2,9 +2,9 @@
 
 ## Identity
 
-- idea id: `idea-836a4bbe`
+- idea id: `idea-da29eba2`
 - stage: `experiment-prep`
-- next planned run id: `pending` (`repaired pilot` on the executable defect-contract line is not launched yet)
+- next planned run id: `pending` (`repaired pilot` on the five-parameter defect-mix line is not launched yet)
 
 ## Planning
 
@@ -12,8 +12,9 @@
 - [x] baseline and comparability contract confirmed
 - [x] route-selection evidence and rejection reasons recorded durably
 - [x] literature neighborhood recovered enough for the next lock-in decision
-- [x] current child line and paper-outline seed aligned around the repaired-pilot question
-- [ ] defect-family / vacancy-state / kinetics contract written as experiment inputs
+- [x] current child line and paper seed aligned around the repaired-pilot question
+- [ ] five-parameter defect-mix / vacancy-split / non-kinetic contract written as experiment inputs
+- [ ] defect-site policy decision recorded
 - [ ] smoke plan written for the repaired pilot
 - [ ] full run plan written for the repaired pilot
 - [ ] fallback options written for the repaired pilot
@@ -23,7 +24,8 @@
 - [x] existing remote ExTeP execution path validated by the earlier pilot
 - [x] current child idea package created and recorded durably
 - [x] repaired-pilot config touchpoints enumerated
-- [ ] semantics-repair code or config changes prepared in the active worktree
+- [ ] runner template wired to `build_hbn_extended_config`
+- [ ] fracture-strength workflow exposure decision recorded
 - [ ] unrelated changes avoided or justified once edits begin
 
 ## Pilot / Smoke
@@ -55,6 +57,6 @@
 
 ## Immediate Blockers
 
-- the authoritative literature survey is available, but the h-BN defect-family / vacancy-state / kinetics contract is not executable yet
+- the current contract is selected, but its five-parameter values and site policy are not encoded into runnable inputs yet
+- the existing ExTeP runner templates still need one clean repaired-pilot config path mapped onto the new child line
 - smoke, fallback, and full-run plans still need to be written for the repaired pilot
-- the existing ExTeP runner templates still need one clean repaired-pilot config mapped onto the current child line

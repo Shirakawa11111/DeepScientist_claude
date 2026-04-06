@@ -1,0 +1,130 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-c562a08c",
+  "id": "idea-c562a08c",
+  "quest_id": "002",
+  "created_at": "2026-04-06T21:58:52+00:00",
+  "updated_at": "2026-04-06T21:58:52+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-da29eba2",
+  "head_commit": "27d0018956d5063a5395a95d202646e5da825c6b",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-da29eba2",
+  "summary": "Idea `idea-da29eba2` created and promoted to the active research head.",
+  "reason": "The winning mechanism family did not change: ExTeP remains stronger than XPFC-primary or refactor-first alternatives. What changed is the executable honesty boundary. The current repo can already support a five-parameter defect-mix repaired pilot with small wiring work, but it cannot honestly claim charge-state activation or explicit migration-barrier kinetics yet. This child line preserves clean lineage while aligning the next main experiment with what the code can really test.",
+  "idea_id": "idea-da29eba2",
+  "lineage_intent": "continue_line",
+  "parent_branch": "idea/002-idea-836a4bbe",
+  "foundation_ref": {
+    "kind": "idea",
+    "ref": "idea-836a4bbe",
+    "branch": "idea/002-idea-836a4bbe",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+    "idea_id": "idea-836a4bbe",
+    "label": "Idea `idea-836a4bbe` on `idea/002-idea-836a4bbe`"
+  },
+  "foundation_reason": "Use the current active idea as the foundation because it already gathered the relevant literature, preserved the accepted baseline contract, and narrowed the mainline to a repaired pilot. Creating one more continue-line child cleanly separates the code-realistic experiment contract from the broader parent wording.",
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-da29eba2",
+  "flow_type": "idea_submission",
+  "protocol_step": "create",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2/memory/ideas/idea-da29eba2/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2/memory/ideas/idea-da29eba2/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2"
+  },
+  "details": {
+    "title": "Executable five-parameter ExTeP repaired-pilot child line with vacancy-split realism and explicit non-kinetic caveat",
+    "problem": "The active child line already established that the next repaired pilot should stay on the ExTeP mainline, but its wording still overstates kinetics-aware realism relative to the current repo. The immediate research problem is to freeze one code-realistic repaired-pilot contract that the existing workflow can actually execute today without pretending to model charge states or explicit migration barriers.",
+    "hypothesis": "If the next child line freezes the already representable five-parameter extended defect mix `(rho_evt, beta_b, p_vbn, p_as, p_sw_like)` under the unchanged baseline-comparable geometry and tensile protocol, then the repaired pilot can test whether literature-grounded defect-mix repair clarifies fracture-strength behavior versus the baseline and prior mixed-valid pilot without overstating unsupported kinetics.",
+    "mechanism": "Use the existing extended h-BN defect-space builder, current backend event classes, and fixed protocol settings to run a repaired pilot around defect-family mix, species-resolved vacancy split, and explicit site-policy choices. Treat vacancy activation, charge-state effects, and true kinetics as interpretation limits or later branch targets rather than as implemented mechanisms in this line.",
+    "method_brief": "Continue the ExTeP mainline with one code-realistic child round: wire the existing five-parameter extended defect mix into smoke and remote runner templates, keep the accepted `sw_bn_like_single` comparison surface unchanged, optionally preserve center-gauged defect placement, and run one repaired pilot whose main executable claim is defect-mix repair rather than true kinetics modeling. XPFC/PFC remains auxiliary.",
+    "selection_scores": {
+      "novelty_label": "incremental_but_valuable",
+      "claim_defensibility": 5,
+      "code_readiness": 5,
+      "metric_contract_fit": 5,
+      "evidence_per_run": 5,
+      "honesty_alignment": 5,
+      "true_kinetics_readiness": 1
+    },
+    "mechanism_family": "extep_hbn_five_parameter_extended_defect_mix_mainline",
+    "change_layer": "method",
+    "source_lens": "code_realism_and_narrow_overlap_recheck",
+    "expected_gain": "This child line removes the remaining honesty gap between the literature-grounded repaired-pilot story and the code that exists today. It should make the next experiment contract narrower, more falsifiable, and easier to defend if the repaired pilot improves interpretation more than raw headline metrics.",
+    "next_target": "experiment stage: wire the five-parameter extended defect mix into smoke and remote runner templates, add defect-site policy if needed, expose fracture-strength cleanly if required, and launch the repaired pilot on the unchanged baseline surface.",
+    "branch_no": "005",
+    "lineage_intent": "continue_line",
+    "parent_branch": "idea/002-idea-836a4bbe",
+    "foundation_ref": {
+      "kind": "idea",
+      "ref": "idea-836a4bbe",
+      "branch": "idea/002-idea-836a4bbe",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-836a4bbe",
+      "idea_id": "idea-836a4bbe",
+      "label": "Idea `idea-836a4bbe` on `idea/002-idea-836a4bbe`"
+    },
+    "foundation_reason": "Use the current active idea as the foundation because it already gathered the relevant literature, preserved the accepted baseline contract, and narrowed the mainline to a repaired pilot. Creating one more continue-line child cleanly separates the code-realistic experiment contract from the broader parent wording.",
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2/memory/ideas/idea-da29eba2/draft.md",
+    "evidence_paths": [
+      "artifacts/idea/literature_survey.md",
+      "artifacts/decisions/decision-8fbee884.json",
+      "memory/ideas/idea-836a4bbe/idea.md",
+      "experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single/backend_summary.json",
+      "src/optimization/hbn_defect_space.py",
+      "src/multiscale_modules/workflow/hbn_extep_backend.py"
+    ],
+    "risks": [
+      "Vacancy activation remains proxy-level rather than charge-state aware.",
+      "Fracture-strength exposure may still need a small workflow patch.",
+      "Current runner templates still need to be wired to the extended defect-space builder before launch."
+    ],
+    "submission_mode": "line",
+    "source_candidate_id": null
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-c562a08c",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2/memory/ideas/idea-da29eba2/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2/memory/ideas/idea-da29eba2/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-da29eba2"
+    ],
+    "stage_status": "ready"
+  }
+}
