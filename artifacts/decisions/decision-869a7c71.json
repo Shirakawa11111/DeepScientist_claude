@@ -1,0 +1,94 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-869a7c71",
+  "id": "decision-869a7c71",
+  "quest_id": "002",
+  "created_at": "2026-04-06T22:12:22+00:00",
+  "updated_at": "2026-04-06T22:12:22+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-23355692"
+  },
+  "status": "completed",
+  "branch": "run/pilot-hbn-extep-repaired-001",
+  "head_commit": "2c5fe6cd695e31cb17fbc06600dc7d9e54cc7896",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001",
+  "workspace_rel_path": ".ds/worktrees/pilot-hbn-extep-repaired-001",
+  "stage": "idea",
+  "decision_type": "route_handoff",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The active child line is already selected and all current durable evidence says the remaining work is experiment preparation rather than another ideation pass.",
+  "summary": "Idea selection is complete for the active repaired-pilot line; the quest should stop generating new directions and hand off into experiment preparation on the existing child line.",
+  "selected_route": {
+    "idea_id": "idea-da29eba2",
+    "label": "Executable five-parameter ExTeP repaired-pilot child line with vacancy-split realism and explicit non-kinetic caveat",
+    "winning_reason": "It preserves the accepted baseline surface, fits the current code with small wiring work, and narrows the scientific claim to what the repo can honestly execute today."
+  },
+  "selection_criteria": [
+    "baseline comparability",
+    "code realism",
+    "evidence per run",
+    "claim defensibility",
+    "resource fit"
+  ],
+  "strongest_supporting_evidence": [
+    "accepted baseline hbn-local-poc-20260406 / sw_bn_like_single is already confirmed",
+    "the prior remote pilot proved the ExTeP execution path is trustworthy but yielded mixed fracture-strength signal",
+    "the repo already exposes the five-parameter extended defect surface and backend event realization path",
+    "quest-level documents and the active idea draft all agree that the remaining blockers are implementation-prep blockers rather than unresolved route choice"
+  ],
+  "alternatives": [
+    {
+      "name": "XPFC-primary pivot",
+      "reason_not_selected": "It would reopen feasibility work and lacks the current evidence-per-run advantage held by the trusted ExTeP pilot path."
+    },
+    {
+      "name": "True-kinetics or charge-state branch",
+      "reason_not_selected": "The current repo cannot yet execute explicit migration-barrier or charge-state activation modeling honestly."
+    },
+    {
+      "name": "Broader repaired-pilot parent without narrowing",
+      "reason_not_selected": "Its wording carries more realism than the current code can support, so it weakens claim honesty."
+    }
+  ],
+  "residual_risk": "The experiment-prep layer still needs runner wiring, a fixed defect-site policy, and a fracture-strength exposure decision before launch.",
+  "next_recommended_skill": "experiment",
+  "next_action": "Translate the selected five-parameter contract into runnable smoke and full-run inputs on the current run branch.",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/artifacts/idea/selected_idea.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/PLAN.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/CHECKLIST.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-001/memory/ideas/idea-da29eba2/idea.md"
+  ],
+  "comment": "Record the idea-stage handoff explicitly now that the selected-idea handoff note exists in the run workspace.",
+  "run_id": "run-23355692",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:continue:continue:f2c2cbaa3591b5a96b1cc3c84b691d4bfc60dc6edd773876fbd4e8e7a6326281",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The active child line is already selected and all current durable evidence says the remaining work is experiment preparation rather than another ideation pass.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-869a7c71",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
