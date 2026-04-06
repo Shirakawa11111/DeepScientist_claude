@@ -2,45 +2,6 @@
   "open_requests": [],
   "recent_threads": [
     {
-      "interaction_id": "progress-91912c40",
-      "artifact_id": "progress-91912c40",
-      "kind": "progress",
-      "reply_mode": "threaded",
-      "status": "active",
-      "message": "我把定位范围从当前项目根目录扩大到整个研究工作区后，结果还是一样：用户点名的 h-BN 脚本和 `revision_support` 目录都没有在当前工作区内出现。这个结论很重要，因为它说明现在还不能直接做“本地已有基线复用”，下一步必须先确认这些材料是在工作区外的相邻目录，还是需要从给定仓库受控恢复。接下来我会在更大的用户工作区里再做一次定向搜索，并同步整理一版基线接入方案。",
-      "options": [],
-      "allow_free_text": true,
-      "reply_schema": {},
-      "created_at": "2026-04-06T17:08:44+00:00",
-      "updated_at": "2026-04-06T17:08:44+00:00"
-    },
-    {
-      "interaction_id": "progress-e745126e",
-      "artifact_id": "progress-e745126e",
-      "kind": "progress",
-      "reply_mode": "threaded",
-      "status": "active",
-      "message": "我已经找到本地材料的真实位置了。它们不在当前 quest 目录里，而是在桌面的另一个项目目录中，并且确实包含用户提到的 `revision_support` 目录和 2026-04-06 的两组 h-BN case run。这个发现把路线缩小了：接下来不需要盲目从零重建，而是先对那套现有代码和案例结果做受控接入、可信度核验和最小复现，再决定哪些部分可以作为正式基线。",
-      "options": [],
-      "allow_free_text": true,
-      "reply_schema": {},
-      "created_at": "2026-04-06T17:09:42+00:00",
-      "updated_at": "2026-04-06T17:09:42+00:00"
-    },
-    {
-      "interaction_id": "progress-6c79a369",
-      "artifact_id": "progress-6c79a369",
-      "kind": "progress",
-      "reply_mode": "threaded",
-      "status": "active",
-      "message": "我已经把外部本地项目的状态看清了一层。它不只是一个旧仓库副本，而是已经包含 h-BN 迁移审计、XPFC 最小重构方案，以及专门的 `HBNSimulation` / `HBNXPFCModel_POC` 代码，这说明现有候选基线更像是“原始多尺度框架 + h-BN PoC 扩展 + 多组本地 case run”的混合状态。现在最关键的问题已经从“有没有材料”变成“哪些结果是真正闭环完成且可比较，哪些只是 smoke 或预览级别”；我接下来会据此做可信度分级，并确定最小复现实验。",
-      "options": [],
-      "allow_free_text": true,
-      "reply_schema": {},
-      "created_at": "2026-04-06T17:12:02+00:00",
-      "updated_at": "2026-04-06T17:12:02+00:00"
-    },
-    {
       "interaction_id": "progress-0caebebb",
       "artifact_id": "progress-0caebebb",
       "kind": "progress",
@@ -394,10 +355,49 @@
       "reply_schema": {},
       "created_at": "2026-04-06T18:40:13+00:00",
       "updated_at": "2026-04-06T18:40:13+00:00"
+    },
+    {
+      "interaction_id": "milestone-371dc668",
+      "artifact_id": "milestone-371dc668",
+      "kind": "milestone",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "阶段里程碑：h-BN 基线现在已经在 quest 核心状态里正式落成，不再只是基线产物和说明文档里“已确认”。我已经把状态漂移修正到和现有证据一致，当前运行时也重新汇总成 `baseline_gate=confirmed`、阶段锚点切到 `idea`。接下来我会继续回到文献约束下的方向筛选，把这条已确认基线作为正式对照起点。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:42:32+00:00",
+      "updated_at": "2026-04-06T18:42:32+00:00"
+    },
+    {
+      "interaction_id": "progress-5765d1f8",
+      "artifact_id": "progress-5765d1f8",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经切回 `idea` 阶段，并开始从现有 survey 种子继续，而不是重头再做一遍。当前基线已经正式固定，所以这一轮的目标会更明确：把现有 3 条候选路线和文献缺口对齐，判断哪条仍然最值得继续、哪条该降级。接下来我会先把技能要求和当前 survey 里的候选线压成一个可直接扩展的阅读/筛选清单。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:43:03+00:00",
+      "updated_at": "2026-04-06T18:43:03+00:00"
+    },
+    {
+      "interaction_id": "progress-850a710a",
+      "artifact_id": "progress-850a710a",
+      "kind": "progress",
+      "reply_mode": "threaded",
+      "status": "active",
+      "message": "我已经把 `scout` 拉进来做 companion 了。当前 quest memory 里没有现成可复用的论文卡片，所以这一步会做一轮真正新的外部检索，先围绕 3 个簇展开：h-BN 缺陷力学、binary PFC/XPFC、以及 continuum-to-atomistic / multiscale reconstruction。检索完我会把第一批可用论文压回现有 survey，而不是另外散落记笔记。",
+      "options": [],
+      "allow_free_text": true,
+      "reply_schema": {},
+      "created_at": "2026-04-06T18:43:31+00:00",
+      "updated_at": "2026-04-06T18:43:31+00:00"
     }
   ],
-  "last_outbound_interaction_id": "progress-0c054bbf",
-  "latest_thread_interaction_id": "progress-0c054bbf",
-  "default_reply_interaction_id": "progress-0c054bbf",
+  "last_outbound_interaction_id": "progress-850a710a",
+  "latest_thread_interaction_id": "progress-850a710a",
+  "default_reply_interaction_id": "progress-850a710a",
   "last_reply_message_id": "msg-d85e576c"
 }

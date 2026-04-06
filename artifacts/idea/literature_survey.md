@@ -48,9 +48,9 @@ This pass reuses quest-local and imported local-worktree evidence that already f
   - formation energy is still a symmetric pristine-reservoir proxy
   - defect placement logic is partly heuristic and may confound mechanism claims
 
-### Newly added external paper seeds
+### Newly added external paper batch
 
-The following papers have now been verified as seed literature items for the next scout pass:
+The following papers have now been verified as directly usable literature items for the current idea/scout pass:
 
 1. `0910.0714` - *Amplitude expansion of the binary phase field crystal model*
    - why it matters:
@@ -64,12 +64,34 @@ The following papers have now been verified as seed literature items for the nex
    - why it matters:
      - h-BN mechanics seed for modulus / bending-side comparison surfaces
      - useful as a non-defect mechanical baseline when later interpreting ExTeP outputs
+4. `2204.11671` - *Universal polarization energies for defects in monolayer, surface and bulk hexagonal boron nitride : A finite-size fragments GW approach*
+   - why it matters:
+     - adds a defect-energetics / layer-screening anchor for h-BN
+     - directly warns that monolayer defect energetics do not transfer to few-layer or bulk h-BN without a screening correction
+5. `2404.07166` - *Defect-engineering hexagonal boron nitride using low-energy Ar+ irradiation*
+   - why it matters:
+     - provides empirical defect-type distributions for h-BN vacancy engineering
+     - useful for choosing realistic defect priors instead of purely heuristic mixture assumptions
+6. `1908.09404` - *Phase ordering, transformation, and grain growth of two-dimensional binary colloidal crystals: A phase field crystal modeling*
+   - why it matters:
+     - adds a binary sublattice-ordering PFC reference focused on two-dimensional ordered phases and topological defects
+     - supports the view that a binary-field route is principled, but still generic rather than h-BN-specific
+7. `PRB 93, 035447 (2016)` - *Structural phase field crystal approach for modeling graphene and other two-dimensional structures*
+   - why it matters:
+     - shows that structural PFC / XPFC can stabilize graphene-like two-dimensional lattices with defect-sensitive microstructures
+     - supports keeping the current XPFC bridge as an auxiliary route, but the paper is still graphene-oriented rather than chemistry-aware h-BN modeling
+8. `PRMaterials 1, 053407 (2017)` - *Generalization of the binary structural phase field crystal model*
+   - why it matters:
+     - extends binary XPFC with better binary correlation phenomenology and non-ideal mixing
+     - relevant to the long-term binary XPFC route, but still does not by itself solve h-BN-specific chemistry or reconstruction claims
 
-These three papers are not enough for promotion. They only establish a verified starting triad across:
+This first usable batch now covers:
 
-- binary PFC foundations
-- concentration-aware continuum modeling
-- h-BN mechanics baselines
+- binary PFC amplitude and DDFT foundations
+- binary / structural XPFC improvements for two-dimensional lattices
+- h-BN mechanics, defect distributions, and layer-dependent defect energetics
+
+The hard literature floor for a first serious route comparison is now met at a minimal level, but the user-required broader neighborhood of about `30` papers is still far from complete. The current batch is enough to keep ranking the frontier; it is not enough yet for a final promoted idea package.
 
 ## Current Bottleneck Classification
 
@@ -119,6 +141,13 @@ These three papers are not enough for promotion. They only establish a verified 
 2. `route_b_extep_mainline_plus_protocol_robustness`
 3. `route_c_xpfc_bridge_auxiliary`
 
+## Literature Implication From The New Batch
+
+- The incumbent remains `route_a_extep_defect_space_mainline`.
+- The new h-BN papers strengthen the need for realistic defect statistics and layer-aware energetics, which fits the current ExTeP line better than the present XPFC PoC.
+- The new structural / binary XPFC papers justify keeping `route_c_xpfc_bridge_auxiliary` alive, but they still support it as a bridge or reconstruction-enabler rather than as the main immediate claim.
+- `route_b_extep_mainline_plus_protocol_robustness` remains viable, but the new batch still does not show a stronger novelty case than the main ExTeP defect-space route.
+
 ## Why Now
 
 - The baseline gate is now durably confirmed.
@@ -127,7 +156,7 @@ These three papers are not enough for promotion. They only establish a verified 
 
 ## Main Residual Risks
 
-- The current frontier is still under-supported by external literature coverage.
+- The current frontier is now only minimally supported by external literature coverage; the broader neighborhood is still missing.
 - Existing h-BN energetics and bending-side outputs are not yet strong enough for broad claims.
 - Without a paper sweep, robustness/calibration and defect-search routes may look more novel than they really are.
 
@@ -141,7 +170,7 @@ The mandatory external literature sweep is still missing for:
 - papers that already optimize defect mixtures or stoichiometry-aware defect distributions in h-BN or adjacent materials
 - papers that separate structural density from species / occupancy fields in binary crystal field models
 
-No idea should be promoted until this pass records at least `5` and usually `5-10` directly usable papers, then expands toward the user-required ~`30` paper neighborhood for route selection.
+The minimum `5`-paper floor is now reached, but no idea should be promoted until this pass expands toward the user-required ~`30` paper neighborhood and checks the nearest overlaps for disconfirming evidence.
 
 ## Recommended Next Anchor
 
@@ -156,4 +185,4 @@ No idea should be promoted until this pass records at least `5` and usually `5-1
 
 - no idea promoted yet
 - no paper outline seeded yet
-- promote only after the literature floor is met and the winner still dominates on defensibility, feasibility, and expected evidence-per-run
+- promote only after the broader sweep is extended beyond this first minimal batch and the winner still dominates on defensibility, feasibility, and expected evidence-per-run

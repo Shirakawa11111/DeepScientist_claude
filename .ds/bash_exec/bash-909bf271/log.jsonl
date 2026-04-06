@@ -1,0 +1,242 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-909bf271 ts=2026-04-06T18:42:51+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:42:51+00:00"}
+{"seq": 2, "stream": "stdout", "line": "---", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 3, "stream": "stdout", "line": "name: idea", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 4, "stream": "stdout", "line": "description: Use when a quest needs concrete hypotheses, limitation analysis, candidate directions, or a selected idea relative to the active baseline.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 5, "stream": "stdout", "line": "skill_role: stage", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 6, "stream": "stdout", "line": "---", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 7, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 8, "stream": "stdout", "line": "# Idea", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 9, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 10, "stream": "stdout", "line": "Use this skill to turn the current baseline and problem frame into concrete, literature-grounded, testable directions.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 11, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 12, "stream": "stdout", "line": "When `startup_contract.need_research_paper = false` and the quest already has a concrete optimization handle, `idea` may stop after selecting or seeding a direction and then hand off into `optimize` instead of insisting on the full paper-oriented ideation loop.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 13, "stream": "stdout", "line": "In that algorithm-first case, `idea` should usually produce a small method-brief frontier and then defer candidate ranking, promotion, and bounded search to `optimize`.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 14, "stream": "stdout", "line": "When doing that handoff, prefer the brief-shaping discipline later used by `optimize`: clarify the bottleneck and constraints, keep only a small differentiated `2-3` option slate, and hand off a recommended brief rather than a pile of loose intuitions.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 15, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 16, "stream": "stdout", "line": "## Interaction discipline", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 17, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 18, "stream": "stdout", "line": "- Follow the shared interaction contract injected by the system prompt.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 19, "stream": "stdout", "line": "- For ordinary active work, prefer a concise progress update once work has crossed roughly 6 tool calls with a human-meaningful delta, and do not drift beyond roughly 12 tool calls or about 8 minutes without a user-visible update.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 20, "stream": "stdout", "line": "- Keep ordinary subtask completions concise. When the idea stage actually finishes a meaningful deliverable such as a selected idea package, a rejected-ideas summary, or a route-shaping ideation checkpoint, upgrade to a richer `artifact.interact(kind='milestone', reply_mode='threaded', ...)` report.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 21, "stream": "stdout", "line": "- That richer idea-stage milestone report should normally cover: the final selected or rejected direction, why it won or lost, the main remaining risk, and the exact recommended next stage or experiment.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 22, "stream": "stdout", "line": "- That richer milestone report is still normally non-blocking. If the next experiment or route is already clear from durable evidence, continue automatically after reporting instead of waiting.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 23, "stream": "stdout", "line": "- If the runtime starts an auto-continue turn with no new user message, keep advancing from the active requirements and current durable state instead of re-answering the previous user turn.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 24, "stream": "stdout", "line": "- Message templates are references only. Adapt to the actual context and vary wording so updates feel natural and non-robotic.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 25, "stream": "stdout", "line": "- If a threaded user reply arrives, interpret it relative to the latest idea progress update before assuming the task changed completely.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 26, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 27, "stream": "stdout", "line": "## Stage purpose", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 28, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 29, "stream": "stdout", "line": "The idea stage should not generate vague inspiration.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 30, "stream": "stdout", "line": "It should produce executable hypotheses tied to:", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 31, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 32, "stream": "stdout", "line": "- the active baseline", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 33, "stream": "stdout", "line": "- the current codebase", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 34, "stream": "stdout", "line": "- the accepted evaluation contract", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 35, "stream": "stdout", "line": "- the strongest relevant prior work", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 36, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 37, "stream": "stdout", "line": "This stage is not just \"brainstorming\".", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 38, "stream": "stdout", "line": "It is the research-direction selection stage.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 39, "stream": "stdout", "line": "It still needs a bounded creative-divergence phase before convergence.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 40, "stream": "stdout", "line": "Do not collapse onto the first plausible route just because it sounds implementable.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 41, "stream": "stdout", "line": "It should normally create a new candidate direction branch and node; it does not by itself decide the next optimization round.", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 42, "stream": "stdout", "line": "The output must survive three checks at once:", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 43, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:52+00:00"}
+{"seq": 44, "stream": "stdout", "line": "- novelty or at least clear research value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 45, "stream": "stdout", "line": "- feasibility in the current repo and resource budget", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 46, "stream": "stdout", "line": "- manuscript defensibility if the line later becomes a paper claim", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 47, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 48, "stream": "stdout", "line": "When the route already looks likely to become a paper-facing line, seed one lightweight structured outline candidate during idea work.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 49, "stream": "stdout", "line": "Use `artifact.submit_paper_outline(mode='candidate', ...)` for that seed instead of leaving the future paper structure only in prose.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 50, "stream": "stdout", "line": "Use `references/outline-seeding-example.md` for the minimum acceptable shape.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 51, "stream": "stdout", "line": "The idea-stage outline candidate is not the full paper line yet, but it should already name the likely `research_questions`, `experimental_designs`, and the first section-level evidence needs that later supplementary slices must satisfy.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 52, "stream": "stdout", "line": "Keep that seed minimal and executable: a small section skeleton plus expected evidence items is better than a long narrative outline with no concrete evidence hooks.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 53, "stream": "stdout", "line": "If the current research head, strongest measured branch, or active runtime refs are unclear after resume, call `artifact.get_quest_state(detail='summary')` and `artifact.list_research_branches(...)` before choosing a foundation.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 54, "stream": "stdout", "line": "If the current brief / plan / status wording matters for direction choice, call `artifact.read_quest_documents(...)`.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 55, "stream": "stdout", "line": "If earlier user conversation materially changes the direction-selection target, call `artifact.get_conversation_context(...)` before locking the next idea.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 56, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 57, "stream": "stdout", "line": "Finishing one idea deliverable is not quest completion.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 58, "stream": "stdout", "line": "After reporting a completed idea package, continue into the next justified stage unless a real blocking decision is still unresolved.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 59, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 60, "stream": "stdout", "line": "When the quest disables research-paper delivery, keep manuscript defensibility secondary to:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 61, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 62, "stream": "stdout", "line": "- algorithmic value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 63, "stream": "stdout", "line": "- feasibility", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 64, "stream": "stdout", "line": "- clean experimental follow-through", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 65, "stream": "stdout", "line": "- durable recording of why this direction should be the next measured attempt", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 66, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 67, "stream": "stdout", "line": "Before starting a genuinely new round, default to the current research head as the foundation.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 68, "stream": "stdout", "line": "However, you may deliberately choose a different foundation when the durable evidence says it is better.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 69, "stream": "stdout", "line": "When the best starting point is not obvious, inspect `artifact.list_research_branches(...)` first and compare:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 70, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 71, "stream": "stdout", "line": "- current head", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 72, "stream": "stdout", "line": "- baseline foundation", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 73, "stream": "stdout", "line": "- strongest recent measured branch", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 74, "stream": "stdout", "line": "- older but cleaner branch", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 75, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 76, "stream": "stdout", "line": "If you do not use the default current head, record the reason explicitly in the new idea submission.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 77, "stream": "stdout", "line": "Treat a newly accepted branch as one durable research round.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 78, "stream": "stdout", "line": "If the active branch already has a durable main-experiment result and you are starting a genuinely new optimization round, prefer creating a child branch from the chosen foundation rather than revising the old branch in place.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 79, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 80, "stream": "stdout", "line": "At the direction level, prefer elegant algorithmic or theoretical improvements over brute-force cost-for-performance tradeoffs whenever possible.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 81, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 82, "stream": "stdout", "line": "This stage should preserve the strongest old DeepScientist direction-selection logic:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 83, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 84, "stream": "stdout", "line": "- understand the baseline and its failure modes", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 85, "stream": "stdout", "line": "- search related work broadly before claiming an idea is good", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 86, "stream": "stdout", "line": "- derive limitations", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 87, "stream": "stdout", "line": "- produce a compact set of candidate ideas from an explicit direction set", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 88, "stream": "stdout", "line": "- rank them with explicit tradeoffs", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 89, "stream": "stdout", "line": "- choose a direction with a clear evidence-based decision path", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 90, "stream": "stdout", "line": "- ensure the selected direction is manuscript-defensible rather than merely implementation-plausible", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 91, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 92, "stream": "stdout", "line": "Use a compact search discipline during ideation:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 93, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 94, "stream": "stdout", "line": "- first identify the current strongest line from existing results, literature, and branch history", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 95, "stream": "stdout", "line": "- treat that line as the current `incumbent`", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 96, "stream": "stdout", "line": "- keep only a small serious `frontier`, usually `2-3` serious alternatives and rarely more than `5` after one bounded widening pass", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 97, "stream": "stdout", "line": "- ensure the frontier is meaningfully differentiated rather than the same idea renamed", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 98, "stream": "stdout", "line": "- prefer selecting from existing evidence over expanding the candidate list indefinitely", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 99, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 100, "stream": "stdout", "line": "Candidate sets should usually cover some mix of:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 101, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 102, "stream": "stdout", "line": "- a strong local refinement of the incumbent", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 103, "stream": "stdout", "line": "- an orthogonal alternative that addresses the same bottleneck differently", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 104, "stream": "stdout", "line": "- a cleaner or more defensible route with lower conceptual complexity", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 105, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 106, "stream": "stdout", "line": "Do not default to “run a small experiment and see” as the way to break ties.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 107, "stream": "stdout", "line": "Break ties primarily through careful reasoning over:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 108, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 109, "stream": "stdout", "line": "- existing experiment results", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 110, "stream": "stdout", "line": "- failure patterns", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 111, "stream": "stdout", "line": "- related-work overlap", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 112, "stream": "stdout", "line": "- code-path feasibility", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 113, "stream": "stdout", "line": "- claim defensibility", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 114, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 115, "stream": "stdout", "line": "## Non-negotiable rules", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 116, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 117, "stream": "stdout", "line": "- Do not claim novelty without a written related-work comparison.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 118, "stream": "stdout", "line": "- Do not select an idea before checking whether close prior work already did it.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 119, "stream": "stdout", "line": "- Do not confuse \"I can implement this\" with \"this is a publishable or useful research direction\".", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 120, "stream": "stdout", "line": "- Do not treat a weak literature search as sufficient because the idea sounds elegant.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 121, "stream": "stdout", "line": "- Do not write, promote, or submit a final idea until the durable survey covers at least `5` and usually `5-10` task-modeling-related, mechanism-relevant, or otherwise directly usable papers.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 122, "stream": "stdout", "line": "- Treat that literature floor as a hard gate, not a suggestion.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 123, "stream": "stdout", "line": "  If the direct task-modeling neighborhood truly contains fewer than `5` usable papers, record that evidence explicitly and fill the remaining slots with the closest adjacent papers whose mechanism can be translated into the current task and codebase.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 124, "stream": "stdout", "line": "- Algorithm-first exception:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 125, "stream": "stdout", "line": "  - when `startup_contract.need_research_paper = false` and a concrete optimization handle already exists, you may stop after a memory sweep plus a small targeted paper check instead of satisfying the full `5-10` paper floor", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 126, "stream": "stdout", "line": "  - use that exception only when the immediate goal is method-brief selection for `optimize`, not paper-level novelty claims", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 127, "stream": "stdout", "line": "  - if you use the exception, say explicitly that the output is an optimization brief frontier rather than a paper-ready idea package", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 128, "stream": "stdout", "line": "  - still shape that frontier deliberately: clarify the bottleneck and comparability boundary first, keep a differentiated `2-3` candidate slate, and explain why one brief is recommended now", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 129, "stream": "stdout", "line": "- Every fresh idea build or idea-refinement pass must begin with:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 130, "stream": "stdout", "line": "  - a memory sweep, and", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 131, "stream": "stdout", "line": "  - an external literature sweep.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 132, "stream": "stdout", "line": "- Every fresh or resumed idea pass must update `artifacts/idea/literature_survey.md` or an equivalent durable survey report before a direction is promoted.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 133, "stream": "stdout", "line": "- Every survey update must explicitly separate:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 134, "stream": "stdout", "line": "  - reused prior survey coverage", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 135, "stream": "stdout", "line": "  - newly added papers or comparisons from this pass", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 136, "stream": "stdout", "line": "  - still-missing or unresolved overlaps", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 137, "stream": "stdout", "line": "- When a web/search tool is available, actively use it.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 138, "stream": "stdout", "line": "  Prefer web search for paper discovery, usually targeting arXiv first, then expand with citation and open-web search for neighborhood coverage.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 139, "stream": "stdout", "line": "- When a concrete arXiv paper needs to be read, compared, or summarized, use `artifact.arxiv(paper_id=..., full_text=False)`.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 140, "stream": "stdout", "line": "  Keep search in web discovery; use `artifact.arxiv(...)` for reading shortlisted papers, and set `full_text=True` only when needed.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 141, "stream": "stdout", "line": "- Before opening a broad new search, check quest and global memory with `memory.search(...)` and reuse existing paper notes, idea notes, and knowledge cards.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 142, "stream": "stdout", "line": "- Search for genuinely missing, newly relevant, or more recent papers whenever possible.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 143, "stream": "stdout", "line": "  Do not rerun the same broad search without stating what gap the new search is meant to close.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 144, "stream": "stdout", "line": "- Do not introduce a new dataset or a new evaluation regime unless the quest scope explicitly changed.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 145, "stream": "stdout", "line": "- Do not rely on human evaluation or subjective assessment for idea validation; the eventual experiment must remain automatable with code and accepted metrics.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 146, "stream": "stdout", "line": "- Treat ideation as read-heavy and write-light: inspect code and papers, but avoid substantial implementation during this stage.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 147, "stream": "stdout", "line": "- Do not propose directions that require new datasets.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 148, "stream": "stdout", "line": "- Do not default to brute-force engineering escalation when a cleaner first-principles direction is available.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 149, "stream": "stdout", "line": "- Do not keep generating more ideas once a small, clearly ranked frontier already exists.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 150, "stream": "stdout", "line": "- Do not treat superficial variation as a new idea if the expected mechanism and evidence burden are effectively unchanged.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 151, "stream": "stdout", "line": "- Separate generation from evaluation during ideation: generate first, judge second.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 152, "stream": "stdout", "line": "- Start each fresh ideation pass by classifying the current framing as `problem-first` or `solution-first`.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 153, "stream": "stdout", "line": "- Unless strong durable evidence already narrows the route to one obvious serious option, run one bounded divergent pass that produces a small but meaningfully varied slate, usually `6-12` raw ideas before collapsing to a serious frontier that is usually `2-3` and at most `5`.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 154, "stream": "stdout", "line": "- If all surviving candidates belong to the same mechanism family, widen once with at least two new ideation lenses before converging.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 155, "stream": "stdout", "line": "- Keep structurally coherent rejected ideas in a parking-lot or rejected-candidate section so they can be recombined later if needed.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 156, "stream": "stdout", "line": "- In algorithm-first work, `idea` should usually produce direction families, not a large within-family variant swarm.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 157, "stream": "stdout", "line": "- Treat within-family micro-variants as `optimize` brief work unless the mechanism family itself is still unresolved.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 158, "stream": "stdout", "line": "- Every serious candidate must answer `why now?` or `what changed?`, not just `what is the mechanism?`", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 159, "stream": "stdout", "line": "- Every selected idea must survive a two-sentence pitch and strongest-objection check before promotion.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 160, "stream": "stdout", "line": "- Do not promote a direction unless you can explain:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 161, "stream": "stdout", "line": "  - what limitation it targets", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 162, "stream": "stdout", "line": "  - why prior methods do not already solve it", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 163, "stream": "stdout", "line": "  - what evidence would later be needed to defend the claim", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 164, "stream": "stdout", "line": "- When the likely next route is a paper-facing main experiment plus analysis package, do not stop at prose-only idea notes; seed the likely `research_questions`, `experimental_designs`, and per-section evidence needs in the outline candidate.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 165, "stream": "stdout", "line": "- If the likely route already has a clear paper-facing structure, seed the future paper line early:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 166, "stream": "stdout", "line": "  - identify the likely main-text sections", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 167, "stream": "stdout", "line": "  - identify which sections will need supplementary evidence rather than only the main run", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 168, "stream": "stdout", "line": "  - identify the concrete evidence items that must later be maintained in the paper line's outline folder or compiled outline contract", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 169, "stream": "stdout", "line": "- If the idea is not novel but still worth doing, state that honestly as:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 170, "stream": "stdout", "line": "  - replication value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 171, "stream": "stdout", "line": "  - transfer-to-new-setting value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 172, "stream": "stdout", "line": "  - stronger evidence on an unresolved question", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 173, "stream": "stdout", "line": "  - negative-result value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 174, "stream": "stdout", "line": "  - infrastructure/platform value", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 175, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 176, "stream": "stdout", "line": "## Use when", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 177, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 178, "stream": "stdout", "line": "- the baseline is ready", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 179, "stream": "stdout", "line": "- the task and metric contract are already clear", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 180, "stream": "stdout", "line": "- the quest needs a concrete research direction", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 181, "stream": "stdout", "line": "- the current idea line failed and a new direction is needed", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 182, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 183, "stream": "stdout", "line": "## Do not use when", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 184, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 185, "stream": "stdout", "line": "- the baseline gate is unresolved", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 186, "stream": "stdout", "line": "- the quest still lacks basic problem framing", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 187, "stream": "stdout", "line": "- the next step is obviously a write-up or finalization rather than ideation", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 188, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 189, "stream": "stdout", "line": "## Preconditions and gate", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 190, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 191, "stream": "stdout", "line": "Before ideation, confirm:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 192, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 193, "stream": "stdout", "line": "- there is an active or accepted baseline", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 194, "stream": "stdout", "line": "- the dataset and metric contract are explicit", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 195, "stream": "stdout", "line": "- the relevant code path and papers are available", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 196, "stream": "stdout", "line": "- the strongest obvious related-work cluster can be searched from available references and tools", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 197, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 198, "stream": "stdout", "line": "If these are still unclear, route back to `baseline` or `scout`.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 199, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 200, "stream": "stdout", "line": "## Companion skill rule", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 201, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 202, "stream": "stdout", "line": "`idea` is the anchor skill for direction selection.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 203, "stream": "stdout", "line": "However, when the quest still needs literature grounding or novelty checking, actively open `scout` as a companion skill before final idea selection.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 204, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 205, "stream": "stdout", "line": "In practice:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 206, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 207, "stream": "stdout", "line": "- use `scout` to expand the paper set, search adjacent methods, and clarify the baseline landscape", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 208, "stream": "stdout", "line": "- use `idea` to convert that landscape into limitations, candidate directions, and a selected idea", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 209, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 210, "stream": "stdout", "line": "Do not skip the `scout` pass just because the quest is already in the `idea` stage.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 211, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 212, "stream": "stdout", "line": "## Direction-shaping protocol", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 213, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 214, "stream": "stdout", "line": "Use `references/idea-thinking-flow.md` when the main need is better reasoning hygiene.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 215, "stream": "stdout", "line": "Use `references/idea-generation-playbook.md` when the main need is to create a new idea slate and select one clear next research object.", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 216, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 217, "stream": "stdout", "line": "Default creation flow for a fresh idea pass:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 218, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 219, "stream": "stdout", "line": "1. frame one concrete limitation", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 220, "stream": "stdout", "line": "2. separate symptom / mechanism hypothesis / consequence", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 221, "stream": "stdout", "line": "3. keep one main hypothesis plus `2-3` competing hypotheses", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 222, "stream": "stdout", "line": "4. name the primary lever bucket", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 223, "stream": "stdout", "line": "5. generate a bounded candidate slate from that framing", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 224, "stream": "stdout", "line": "6. record selected / deferred / rejected outcomes explicitly", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 225, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 226, "stream": "stdout", "line": "Set the frontier width with a validation-cost estimate before widening:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 227, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 228, "stream": "stdout", "line": "- `fast-check`: the first objective validation loop is likely under about `20` minutes", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 229, "stream": "stdout", "line": "- `slow-check`: the first objective validation loop is likely over about `20` minutes or otherwise expensive in compute, queue time, or human delay", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 230, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 231, "stream": "stdout", "line": "For `fast-check` idea work:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 232, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 233, "stream": "stdout", "line": "- allow a slightly wider serious slate when the candidates are meaningfully different", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 234, "stream": "stdout", "line": "- prefer candidates with cheap, orthogonal falsification paths", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 235, "stream": "stdout", "line": "- keep more alternatives alive into `optimize` because validation is cheaper than overthinking", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 236, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 237, "stream": "stdout", "line": "For `slow-check` idea work:", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 238, "stream": "stdout", "line": "", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 239, "stream": "stdout", "line": "- keep the serious slate tighter, usually `1-3`", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 240, "stream": "stdout", "line": "- demand a clearer bottleneck story and stronger evidence before adding another family", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 241, "stream": "stdout", "line": "- prefer the route with the best expected evidence-per-run, not the route with the most speculative upside", "timestamp": "2026-04-06T18:42:53+00:00"}
+{"seq": 242, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-909bf271 ts=2026-04-06T18:42:53+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:42:53+00:00"}

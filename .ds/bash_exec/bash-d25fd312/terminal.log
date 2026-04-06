@@ -1,0 +1,42 @@
+__DS_BASH_STATUS__ status=running bash_id=bash-d25fd312 ts=2026-04-06T18:47:42+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason="none"
+     1	quest_id: '002'
+     2	title: Multiscale-simulation-of-h-BN-migration
+     3	quest_root: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002
+     4	status: running
+     5	active_anchor: idea
+     6	baseline_gate: confirmed
+     7	confirmed_baseline_ref:
+     8	  baseline_id: hbn-local-poc-20260406
+     9	  variant_id: sw_bn_like_single
+    10	  baseline_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406
+    11	  baseline_root_rel_path: baselines/imported/hbn-local-poc-20260406
+    12	  metric_contract_json_path: /Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+    13	  metric_contract_json_rel_path: baselines/imported/hbn-local-poc-20260406/json/metric_contract.json
+    14	  source_mode: imported
+    15	  confirmed_at: '2026-04-06T18:38:28+00:00'
+    16	  comment: Re-run formal baseline confirmation to restore the missing confirmed_baseline_ref
+    17	    and clear the pending baseline gate using the already verified imported baseline.
+    18	requested_baseline_ref: null
+    19	startup_contract:
+    20	  schema_version: 4
+    21	  workspace_mode: autonomous
+    22	  user_language: zh
+    23	  need_research_paper: true
+    24	  research_intensity: balanced
+    25	  decision_policy: autonomous
+    26	  launch_mode: standard
+    27	  standard_profile: canonical_research_graph
+    28	  custom_profile: freeform
+    29	  review_followup_policy: audit_only
+    30	  baseline_execution_policy: auto
+    31	  manuscript_edit_mode: none
+    32	  scope: baseline_plus_direction
+    33	  baseline_mode: restore_from_url
+    34	  resource_policy: balanced
+    35	  time_budget_hours: 24
+    36	  git_strategy: semantic_head_plus_controlled_integration
+    37	  runtime_constraints: ''
+    38	  objectives: []
+    39	  baseline_urls: []
+    40	  paper_urls: []
+__DS_BASH_STATUS__ status=completed bash_id=bash-d25fd312 ts=2026-04-06T18:47:43+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason="none"

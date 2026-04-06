@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-04-06T18:30:39+00:00",
+  "updated_at": "2026-04-06T18:46:20+00:00",
   "items": [
     {
       "arxiv_id": "1006.1332",
@@ -22,7 +22,7 @@
       "abs_url": "https://arxiv.org/abs/1006.1332",
       "pdf_url": "https://arxiv.org/pdf/1006.1332.pdf",
       "created_at": "2026-04-06T18:29:53+00:00",
-      "updated_at": "2026-04-06T18:30:10+00:00",
+      "updated_at": "2026-04-06T18:45:48+00:00",
       "authors": [
         "Huang, Zhi-Feng",
         "Elder, K. R.",
@@ -57,7 +57,7 @@
       "abs_url": "https://arxiv.org/abs/0910.0714",
       "pdf_url": "https://arxiv.org/pdf/0910.0714.pdf",
       "created_at": "2026-04-06T18:30:10+00:00",
-      "updated_at": "2026-04-06T18:30:27+00:00",
+      "updated_at": "2026-04-06T18:45:48+00:00",
       "authors": [
         "Elder, K. R.",
         "Huang, Zhi-Feng",
@@ -106,6 +106,156 @@
       "version": null,
       "path": "literature/arxiv/pdfs/1301.2104.pdf",
       "document_id": "questpath::literature/arxiv/pdfs/1301.2104.pdf"
+    },
+    {
+      "arxiv_id": "2204.11671",
+      "display_name": "Universal polarization energies for defects in monolayer, surface and bulk hexagonal boron nitride : A finite-size fragments GW approach",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/2204.11671.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Universal polarization energies for defects in monolayer, surface and bulk hexagonal boron nitride : A finite-size fragments GW approach",
+      "abstract": "We study defect energy levels in hexagonal boron-nitride with varying number of layers using a fragment many-body $GW$ formalism, taking as examples the paradigmatic carbon-dimer and $C_BV_N$ defects. We show that a single layer can be fragmented in polarizable finite-size areas reproducing faithfully the effect of the dielectric environment, dramatically facilitating the study at the many-body level of point defects in the dilute limit. The evolution of defect energy levels from the monolayer to a $n$-layer system due to increased screening, labeled polarization energies, follow a simple $({ΔP}/n + P_{\\infty})$ behavior. The coefficients $ΔP$ and $P_{\\infty}$ are found to be close-to-universal, with opposite signs for holes and electrons, characterizing mainly the host and the position of the defect (surface or bulk), but hardly the defect type. Our results rationalize the evolution of defect energy levels with layers number, allowing to safely extrapolate results obtained for the monolayer to few-layers, surface or bulk \\textit{h}-BN. The present many-body fragment approach further opens the door to studying disordered 2D layers.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_api",
+      "overview_source": "arxiv_api",
+      "metadata_source": "arxiv_api",
+      "published_at": "2022-04-25",
+      "primary_class": "cond-mat.mtrl-sci",
+      "bibtex": "@misc{amblard2022220411671,\n      title={Universal polarization energies for defects in monolayer, surface and bulk hexagonal boron nitride : A finite-size fragments GW approach},\n      author={David Amblard and Gabriele D'Avino and Ivan Duchemin and Xavier Blase},\n      year={2022},\n      eprint={2204.11671},\n      archivePrefix={arXiv},\n      primaryClass={cond-mat.mtrl-sci}\n}",
+      "abs_url": "https://arxiv.org/abs/2204.11671",
+      "pdf_url": "https://arxiv.org/pdf/2204.11671.pdf",
+      "created_at": "2026-04-06T18:45:48+00:00",
+      "updated_at": "2026-04-06T18:45:49+00:00",
+      "authors": [
+        "David Amblard",
+        "Gabriele D'Avino",
+        "Ivan Duchemin",
+        "Xavier Blase"
+      ],
+      "categories": [
+        "cond-mat.mtrl-sci"
+      ],
+      "tags": [],
+      "version": 2,
+      "path": "literature/arxiv/pdfs/2204.11671.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/2204.11671.pdf"
+    },
+    {
+      "arxiv_id": "2404.07166",
+      "display_name": "Defect-engineering hexagonal boron nitride using low-energy Ar+ irradiation",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/2404.07166.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Defect-engineering hexagonal boron nitride using low-energy Ar+ irradiation",
+      "abstract": "Monolayer hexagonal boron nitride (hBN) has recently become the focus of intense research as a material to host quantum emitters. Although it is well known that such emission is associated with point defects, so far no conclusive correlation between the spectra and specific defects has been demonstrated. Here, we prepare atomically clean suspended hBN samples and subject them to low-energy ion irradiation. The samples are characterized before and after irradiation via automated scanning transmission electron microscopy imaging to assess the defect concentrations and distributions. We find an intrinsic defect concentration of ca. 0.03/nm2 (with ca. 55% boron and 8% nitrogen single vacancies, 20% double vacancies and 16% more complex vacancy structures). To be able to differentiate between these and irradiation-induced defects, we create a significantly higher (but still moderate) concentration of defects with the ions (0.30/nm2), and now find ca. 55% boron and 12% nitrogen single vacancies, 14% double vacancies, and 18% more complex vacancy structures. The results demonstrate that already the simplest irradiation provides selectivity for the defect types, and open the way for future experiments to explore changing the selectivity by modifying the irradiation parameters.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_api",
+      "overview_source": "arxiv_api",
+      "metadata_source": "arxiv_api",
+      "published_at": "2024-04-10",
+      "primary_class": "cond-mat.mtrl-sci",
+      "bibtex": "@misc{lngle2024240407166,\n      title={Defect-engineering hexagonal boron nitride using low-energy Ar+ irradiation},\n      author={Manuel Längle and Barbara Maria Mayer and Jacob Madsen and Diana Propst and Arixin Bo and Clara Kofler and Vinzent Hana and Clemens Mangler and Toma Susi and Jani Kotakoski},\n      year={2024},\n      eprint={2404.07166},\n      archivePrefix={arXiv},\n      primaryClass={cond-mat.mtrl-sci}\n}",
+      "abs_url": "https://arxiv.org/abs/2404.07166",
+      "pdf_url": "https://arxiv.org/pdf/2404.07166.pdf",
+      "created_at": "2026-04-06T18:45:48+00:00",
+      "updated_at": "2026-04-06T18:45:50+00:00",
+      "authors": [
+        "Manuel Längle",
+        "Barbara Maria Mayer",
+        "Jacob Madsen",
+        "Diana Propst",
+        "Arixin Bo",
+        "Clara Kofler",
+        "Vinzent Hana",
+        "Clemens Mangler",
+        "Toma Susi",
+        "Jani Kotakoski"
+      ],
+      "categories": [
+        "cond-mat.mtrl-sci"
+      ],
+      "tags": [],
+      "version": 1,
+      "path": "literature/arxiv/pdfs/2404.07166.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/2404.07166.pdf"
+    },
+    {
+      "arxiv_id": "1908.09404",
+      "display_name": "Phase ordering, transformation, and grain growth of two-dimensional binary colloidal crystals: A phase field crystal modeling",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/1908.09404.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "Phase ordering, transformation, and grain growth of two-dimensional binary colloidal crystals: A phase field crystal modeling",
+      "abstract": "The formation and dynamics of a wide variety of binary two-dimensional ordered structures and superlattices are investigated through a phase field crystal model with sublattice ordering. Various types of binary ordered phases, the phase diagrams, and the grain growth dynamics and structural transformation processes, including the emergence of topological defects, are examined. The results are compared to the ordering and assembly of two-component colloidal systems. Two factors governing the binary phase ordering are identified, the coupling and competition between the length scales of two sublattices and the selection of average particle densities of two components. The control and variation of these two factors lead to the prediction of various complex binary ordered patterns, with different types of sublattice ordering for integer vs. noninteger ratios of sublattice length scales. These findings will enable further systematic studies of complex ordering and assembly processes of binary systems particularly binary colloidal crystals.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_api",
+      "overview_source": "arxiv_api",
+      "metadata_source": "arxiv_api",
+      "published_at": "2019-08-25",
+      "primary_class": "cond-mat.soft",
+      "bibtex": "@misc{taha2019190809404,\n      title={Phase ordering, transformation, and grain growth of two-dimensional binary colloidal crystals: A phase field crystal modeling},\n      author={Doaa Taha and S. R. Dlamini and S. K. Mkhonta and K. R. Elder and Zhi-Feng Huang},\n      year={2019},\n      eprint={1908.09404},\n      archivePrefix={arXiv},\n      primaryClass={cond-mat.soft}\n}",
+      "abs_url": "https://arxiv.org/abs/1908.09404",
+      "pdf_url": "https://arxiv.org/pdf/1908.09404.pdf",
+      "created_at": "2026-04-06T18:46:15+00:00",
+      "updated_at": "2026-04-06T18:46:20+00:00",
+      "authors": [
+        "Doaa Taha",
+        "S. R. Dlamini",
+        "S. K. Mkhonta",
+        "K. R. Elder",
+        "Zhi-Feng Huang"
+      ],
+      "categories": [
+        "cond-mat.soft",
+        "cond-mat.mtrl-sci"
+      ],
+      "tags": [],
+      "version": 1,
+      "path": "literature/arxiv/pdfs/1908.09404.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/1908.09404.pdf"
+    },
+    {
+      "arxiv_id": "2003.02778",
+      "display_name": "The Evolution of Primordial Black Holes and their Final Observable Spins",
+      "status": "ready",
+      "pdf_rel_path": "literature/arxiv/pdfs/2003.02778.pdf",
+      "error": null,
+      "metadata_status": "ready",
+      "title": "The Evolution of Primordial Black Holes and their Final Observable Spins",
+      "abstract": "Primordial black holes in the mass range of ground-based gravitational-wave detectors can comprise a significant fraction of the dark matter. Mass and spin measurements from coalescences can be used to distinguish between an astrophysical or a primordial origin of the binary black holes. In standard scenarios the spin of primordial black holes is very small at formation. However, the mass and spin can evolve through the cosmic history due to accretion. We show that the mass and spin of primordial black holes are correlated in a redshift-dependent fashion, in particular primordial black holes with masses below ${\\cal O}(30)M_\\odot$ are likely non-spinning at any redshift, whereas heavier black holes can be nearly extremal up to redshift $z\\sim10$. The dependence of the mass and spin distributions on the redshift can be probed with future detectors such as the Einstein Telescope. The mass and spin evolution affect the gravitational waveform parameters, in particular the distribution of the final mass and spin of the merger remnant, and that of the effective spin of the binary. We argue that, compared to the astrophysical-formation scenario, a primordial origin of black hole binaries might better explain the spin distribution of merger events detected by LIGO-Virgo, in which the effective spin parameter of the binary is compatible to zero except possibly for few high-mass events. Upcoming results from LIGO-Virgo third observation run might reinforce or weaken these predictions.",
+      "overview": "",
+      "overview_markdown": "",
+      "summary_source": "arxiv_api",
+      "overview_source": "arxiv_api",
+      "metadata_source": "arxiv_api",
+      "published_at": "2020-03-05",
+      "primary_class": "astro-ph.CO",
+      "bibtex": "@misc{luca2020200302778,\n      title={The Evolution of Primordial Black Holes and their Final Observable Spins},\n      author={V. De Luca and G. Franciolini and P. Pani and A. Riotto},\n      year={2020},\n      eprint={2003.02778},\n      archivePrefix={arXiv},\n      primaryClass={astro-ph.CO}\n}",
+      "abs_url": "https://arxiv.org/abs/2003.02778",
+      "pdf_url": "https://arxiv.org/pdf/2003.02778.pdf",
+      "created_at": "2026-04-06T18:46:16+00:00",
+      "updated_at": "2026-04-06T18:46:19+00:00",
+      "authors": [
+        "V. De Luca",
+        "G. Franciolini",
+        "P. Pani",
+        "A. Riotto"
+      ],
+      "categories": [
+        "astro-ph.CO",
+        "gr-qc",
+        "hep-ph"
+      ],
+      "tags": [],
+      "version": 2,
+      "path": "literature/arxiv/pdfs/2003.02778.pdf",
+      "document_id": "questpath::literature/arxiv/pdfs/2003.02778.pdf"
     }
   ]
 }

@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308">
 <rect width="100%" height="100%" fill="#f8fafc" />
-<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: 04793705db9568bb2d5aee6d02c76204090e812f</text>
-<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 0479370 (HEAD -&gt; main) artifact: baseline baseline-9452feb3</text>
-<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* 2c8b9d7 run: baseline run-e5464851</text>
-<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* a20d037 artifact: milestone milestone-56f5f5f8</text>
-<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* ce99aef artifact: baseline baseline-d7c4505e</text>
-<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">* 3ab48e7 run: baseline run-0f1abab4</text>
-<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">* b4ae856 artifact: milestone milestone-e68f64cf</text>
-<text x="24" y="162" font-family="monospace" font-size="14" fill="#334155">* 821ec05 artifact: decision decision-eea3b7a3</text>
-<text x="24" y="184" font-family="monospace" font-size="14" fill="#334155">* 5ff519f artifact: baseline baseline-f210935f</text>
-<text x="24" y="206" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
-<text x="24" y="228" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
-<text x="24" y="250" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
+<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: main  head: 50f354859542c8967366528a71698f76dd2d5f82</text>
+<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 50f3548 (HEAD -&gt; main) artifact: milestone milestone-371dc668</text>
+<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* 0479370 artifact: baseline baseline-9452feb3</text>
+<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* 2c8b9d7 run: baseline run-e5464851</text>
+<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* a20d037 artifact: milestone milestone-56f5f5f8</text>
+<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">* ce99aef artifact: baseline baseline-d7c4505e</text>
+<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">* 3ab48e7 run: baseline run-0f1abab4</text>
+<text x="24" y="162" font-family="monospace" font-size="14" fill="#334155">* b4ae856 artifact: milestone milestone-e68f64cf</text>
+<text x="24" y="184" font-family="monospace" font-size="14" fill="#334155">* 821ec05 artifact: decision decision-eea3b7a3</text>
+<text x="24" y="206" font-family="monospace" font-size="14" fill="#334155">* 5ff519f artifact: baseline baseline-f210935f</text>
+<text x="24" y="228" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
+<text x="24" y="250" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
+<text x="24" y="272" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
 </svg>

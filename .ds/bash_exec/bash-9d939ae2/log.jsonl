@@ -1,0 +1,161 @@
+{"seq": 1, "stream": "system", "line": "__DS_BASH_STATUS__ status=running bash_id=bash-9d939ae2 ts=2026-04-06T18:47:43+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=none reason=\"none\"", "timestamp": "2026-04-06T18:47:43+00:00"}
+{"seq": 2, "stream": "stdout", "line": "    30\t- The current single-field / graphene-like XPFC path is not strong enough to serve as the main h-BN defect-physics route.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 3, "stream": "stdout", "line": "    31\t- A minimal `n + eta` XPFC bridge is plausible as an auxiliary bridge or ablation, but not yet as the main scientific mechanism family.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 4, "stream": "stdout", "line": "    32\t- A full binary XPFC route remains possible later, but it is slower and less justified for the immediate next main experiment.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 5, "stream": "stdout", "line": "    33\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 6, "stream": "stdout", "line": "    34\t### Local code findings", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 7, "stream": "stdout", "line": "    35\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 8, "stream": "stdout", "line": "    36\t- The most mature executable path already in the repo is the ExTeP defect-mixture pipeline.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 9, "stream": "stdout", "line": "    37\t- The current backend can already:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 10, "stream": "stdout", "line": "    38\t  - generate typed h-BN specimens", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 11, "stream": "stdout", "line": "    39\t  - inject several defect families", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 12, "stream": "stdout", "line": "    40\t  - run minimization and tensile protocols", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 13, "stream": "stdout", "line": "    41\t  - expose optimization-facing metrics such as modulus, strength, toughness, `rho_loss`, and `delta_stoich`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 14, "stream": "stdout", "line": "    42\t- The XPFC path is present only as a proof-of-concept bridge:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 15, "stream": "stdout", "line": "    43\t  - structural evolution still follows a graphene-like model", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 16, "stream": "stdout", "line": "    44\t  - chemistry field handling is weak", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 17, "stream": "stdout", "line": "    45\t  - reconstruction and defect semantics are not yet claim-ready", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 18, "stream": "stdout", "line": "    46\t- Some outputs remain too weak for strong paper claims:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 19, "stream": "stdout", "line": "    47\t  - `bending_rigidity` is effectively unset", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 20, "stream": "stdout", "line": "    48\t  - formation energy is still a symmetric pristine-reservoir proxy", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 21, "stream": "stdout", "line": "    49\t  - defect placement logic is partly heuristic and may confound mechanism claims", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 22, "stream": "stdout", "line": "    50\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 23, "stream": "stdout", "line": "    51\t### Newly added external paper batch", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 24, "stream": "stdout", "line": "    52\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 25, "stream": "stdout", "line": "    53\tThe following papers have now been verified as directly usable literature items for the current idea/scout pass:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 26, "stream": "stdout", "line": "    54\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 27, "stream": "stdout", "line": "    55\t1. `0910.0714` - *Amplitude expansion of the binary phase field crystal model*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 28, "stream": "stdout", "line": "    56\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 29, "stream": "stdout", "line": "    57\t     - baseline theory seed for binary PFC amplitude formulations", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 30, "stream": "stdout", "line": "    58\t     - relevant to whether a binary-field route is principled enough to revisit later", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 31, "stream": "stdout", "line": "    59\t2. `1006.1332` - *Phase field crystal dynamics for binary systems: Derivation from dynamical density functional theory, amplitude equation formalism, and applications to alloy heterostructures*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 32, "stream": "stdout", "line": "    60\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 33, "stream": "stdout", "line": "    61\t     - stronger binary PFC / DDFT bridge for concentration-aware dynamics", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 34, "stream": "stdout", "line": "    62\t     - useful for judging whether the current XPFC bridge can become chemically meaningful", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 35, "stream": "stdout", "line": "    63\t3. `1301.2104` - *Mechanics and Tunable Bandgap by Straining in Single-Layer Hexagonal Boron-Nitride*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 36, "stream": "stdout", "line": "    64\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 37, "stream": "stdout", "line": "    65\t     - h-BN mechanics seed for modulus / bending-side comparison surfaces", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 38, "stream": "stdout", "line": "    66\t     - useful as a non-defect mechanical baseline when later interpreting ExTeP outputs", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 39, "stream": "stdout", "line": "    67\t4. `2204.11671` - *Universal polarization energies for defects in monolayer, surface and bulk hexagonal boron nitride : A finite-size fragments GW approach*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 40, "stream": "stdout", "line": "    68\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 41, "stream": "stdout", "line": "    69\t     - adds a defect-energetics / layer-screening anchor for h-BN", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 42, "stream": "stdout", "line": "    70\t     - directly warns that monolayer defect energetics do not transfer to few-layer or bulk h-BN without a screening correction", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 43, "stream": "stdout", "line": "    71\t5. `2404.07166` - *Defect-engineering hexagonal boron nitride using low-energy Ar+ irradiation*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 44, "stream": "stdout", "line": "    72\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 45, "stream": "stdout", "line": "    73\t     - provides empirical defect-type distributions for h-BN vacancy engineering", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 46, "stream": "stdout", "line": "    74\t     - useful for choosing realistic defect priors instead of purely heuristic mixture assumptions", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 47, "stream": "stdout", "line": "    75\t6. `1908.09404` - *Phase ordering, transformation, and grain growth of two-dimensional binary colloidal crystals: A phase field crystal modeling*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 48, "stream": "stdout", "line": "    76\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 49, "stream": "stdout", "line": "    77\t     - adds a binary sublattice-ordering PFC reference focused on two-dimensional ordered phases and topological defects", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 50, "stream": "stdout", "line": "    78\t     - supports the view that a binary-field route is principled, but still generic rather than h-BN-specific", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 51, "stream": "stdout", "line": "    79\t7. `PRB 93, 035447 (2016)` - *Structural phase field crystal approach for modeling graphene and other two-dimensional structures*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 52, "stream": "stdout", "line": "    80\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 53, "stream": "stdout", "line": "    81\t     - shows that structural PFC / XPFC can stabilize graphene-like two-dimensional lattices with defect-sensitive microstructures", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 54, "stream": "stdout", "line": "    82\t     - supports keeping the current XPFC bridge as an auxiliary route, but the paper is still graphene-oriented rather than chemistry-aware h-BN modeling", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 55, "stream": "stdout", "line": "    83\t8. `PRMaterials 1, 053407 (2017)` - *Generalization of the binary structural phase field crystal model*", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 56, "stream": "stdout", "line": "    84\t   - why it matters:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 57, "stream": "stdout", "line": "    85\t     - extends binary XPFC with better binary correlation phenomenology and non-ideal mixing", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 58, "stream": "stdout", "line": "    86\t     - relevant to the long-term binary XPFC route, but still does not by itself solve h-BN-specific chemistry or reconstruction claims", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 59, "stream": "stdout", "line": "    87\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 60, "stream": "stdout", "line": "    88\tThis first usable batch now covers:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 61, "stream": "stdout", "line": "    89\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 62, "stream": "stdout", "line": "    90\t- binary PFC amplitude and DDFT foundations", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 63, "stream": "stdout", "line": "    91\t- binary / structural XPFC improvements for two-dimensional lattices", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 64, "stream": "stdout", "line": "    92\t- h-BN mechanics, defect distributions, and layer-dependent defect energetics", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 65, "stream": "stdout", "line": "    93\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 66, "stream": "stdout", "line": "    94\tThe hard literature floor for a first serious route comparison is now met at a minimal level, but the user-required broader neighborhood of about `30` papers is still far from complete. The current batch is enough to keep ranking the frontier; it is not enough yet for a final promoted idea package.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 67, "stream": "stdout", "line": "    95\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 68, "stream": "stdout", "line": "    96\t## Current Bottleneck Classification", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 69, "stream": "stdout", "line": "    97\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 70, "stream": "stdout", "line": "    98\t- framing: `problem-first`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 71, "stream": "stdout", "line": "    99\t- bottleneck:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 72, "stream": "stdout", "line": "   100\t  - choose a research direction that is publishable and feasible without pretending the XPFC coupling is already chemically faithful", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 73, "stream": "stdout", "line": "   101\t- validation cost:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 74, "stream": "stdout", "line": "   102\t  - `slow-check`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 75, "stream": "stdout", "line": "   103\t  - reason: each serious route will eventually require non-trivial LAMMPS / ExTeP runs and literature-backed claim framing", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 76, "stream": "stdout", "line": "   104\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 77, "stream": "stdout", "line": "   105\t## Current Frontier", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 78, "stream": "stdout", "line": "   106\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 79, "stream": "stdout", "line": "   107\t### Incumbent", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 80, "stream": "stdout", "line": "   108\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 81, "stream": "stdout", "line": "   109\t- `route_a_extep_defect_space_mainline`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 82, "stream": "stdout", "line": "   110\t- summary:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 83, "stream": "stdout", "line": "   111\t  - treat the ExTeP h-BN defect-space search as the main experiment family", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 84, "stream": "stdout", "line": "   112\t  - focus on defect-mixture search and trustworthy mechanical / stoichiometric trends", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 85, "stream": "stdout", "line": "   113\t- why it is incumbent now:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 86, "stream": "stdout", "line": "   114\t  - strongest implemented path in the current repo", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 87, "stream": "stdout", "line": "   115\t  - already compatible with the accepted baseline", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 88, "stream": "stdout", "line": "   116\t  - does not depend on pretending the current XPFC PoC is chemically complete", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 89, "stream": "stdout", "line": "   117\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 90, "stream": "stdout", "line": "   118\t### Serious alternatives", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 91, "stream": "stdout", "line": "   119\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 92, "stream": "stdout", "line": "   120\t- `route_b_extep_mainline_plus_protocol_robustness`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 93, "stream": "stdout", "line": "   121\t  - keep ExTeP as the mainline, but make the near-term contribution center on protocol robustness and calibration", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 94, "stream": "stdout", "line": "   122\t  - attractive because it is highly feasible, but novelty may be weaker unless the literature shows a clear gap", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 95, "stream": "stdout", "line": "   123\t- `route_c_xpfc_bridge_auxiliary`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 96, "stream": "stdout", "line": "   124\t  - use XPFC as a bridge / preprocessing / reconstruction auxiliary line with ExTeP downstream validation", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 97, "stream": "stdout", "line": "   125\t  - promising as an ablation or infrastructure contribution, but currently too weak to carry the main claim alone", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 98, "stream": "stdout", "line": "   126\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 99, "stream": "stdout", "line": "   127\t### Deferred route", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 100, "stream": "stdout", "line": "   128\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 101, "stream": "stdout", "line": "   129\t- `route_d_full_binary_xpfc_primary`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 102, "stream": "stdout", "line": "   130\t  - serious long-term route", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 103, "stream": "stdout", "line": "   131\t  - not preferred for the next round because it expands model risk before the literature and validation chain are ready", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 104, "stream": "stdout", "line": "   132\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 105, "stream": "stdout", "line": "   133\t### Rejected-for-now route", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 106, "stream": "stdout", "line": "   134\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 107, "stream": "stdout", "line": "   135\t- `route_e_current_single_field_xpfc_primary`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 108, "stream": "stdout", "line": "   136\t  - rejected because the current path is chemistry-blind and cannot yet defend h-BN defect claims", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 109, "stream": "stdout", "line": "   137\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 110, "stream": "stdout", "line": "   138\t## Provisional Ranking", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 111, "stream": "stdout", "line": "   139\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 112, "stream": "stdout", "line": "   140\t1. `route_a_extep_defect_space_mainline`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 113, "stream": "stdout", "line": "   141\t2. `route_b_extep_mainline_plus_protocol_robustness`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 114, "stream": "stdout", "line": "   142\t3. `route_c_xpfc_bridge_auxiliary`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 115, "stream": "stdout", "line": "   143\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 116, "stream": "stdout", "line": "   144\t## Literature Implication From The New Batch", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 117, "stream": "stdout", "line": "   145\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 118, "stream": "stdout", "line": "   146\t- The incumbent remains `route_a_extep_defect_space_mainline`.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 119, "stream": "stdout", "line": "   147\t- The new h-BN papers strengthen the need for realistic defect statistics and layer-aware energetics, which fits the current ExTeP line better than the present XPFC PoC.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 120, "stream": "stdout", "line": "   148\t- The new structural / binary XPFC papers justify keeping `route_c_xpfc_bridge_auxiliary` alive, but they still support it as a bridge or reconstruction-enabler rather than as the main immediate claim.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 121, "stream": "stdout", "line": "   149\t- `route_b_extep_mainline_plus_protocol_robustness` remains viable, but the new batch still does not show a stronger novelty case than the main ExTeP defect-space route.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 122, "stream": "stdout", "line": "   150\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 123, "stream": "stdout", "line": "   151\t## Why Now", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 124, "stream": "stdout", "line": "   152\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 125, "stream": "stdout", "line": "   153\t- The baseline gate is now durably confirmed.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 126, "stream": "stdout", "line": "   154\t- The repo already contains a runnable ExTeP-centered h-BN path, so the next best action is to test whether literature supports turning that path into the first main experiment line.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 127, "stream": "stdout", "line": "   155\t- The current XPFC implementation is useful enough to keep in the frontier, but not strong enough to dominate it before a real paper sweep.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 128, "stream": "stdout", "line": "   156\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 129, "stream": "stdout", "line": "   157\t## Main Residual Risks", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 130, "stream": "stdout", "line": "   158\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 131, "stream": "stdout", "line": "   159\t- The current frontier is now only minimally supported by external literature coverage; the broader neighborhood is still missing.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 132, "stream": "stdout", "line": "   160\t- Existing h-BN energetics and bending-side outputs are not yet strong enough for broad claims.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 133, "stream": "stdout", "line": "   161\t- Without a paper sweep, robustness/calibration and defect-search routes may look more novel than they really are.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 134, "stream": "stdout", "line": "   162\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 135, "stream": "stdout", "line": "   163\t## Still-Missing Or Unresolved Overlaps", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 136, "stream": "stdout", "line": "   164\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 137, "stream": "stdout", "line": "   165\tThe mandatory external literature sweep is still missing for:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 138, "stream": "stdout", "line": "   166\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 139, "stream": "stdout", "line": "   167\t- h-BN defect engineering and mechanical-property optimization papers", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 140, "stream": "stdout", "line": "   168\t- h-BN PFC / XPFC / phase-field / coarse-grained defect modeling papers", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 141, "stream": "stdout", "line": "   169\t- multiscale reconstruction or continuum-to-atomistic mapping papers relevant to binary lattices", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 142, "stream": "stdout", "line": "   170\t- papers that already optimize defect mixtures or stoichiometry-aware defect distributions in h-BN or adjacent materials", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 143, "stream": "stdout", "line": "   171\t- papers that separate structural density from species / occupancy fields in binary crystal field models", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 144, "stream": "stdout", "line": "   172\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 145, "stream": "stdout", "line": "   173\tThe minimum `5`-paper floor is now reached, but no idea should be promoted until this pass expands toward the user-required ~`30` paper neighborhood and checks the nearest overlaps for disconfirming evidence.", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 146, "stream": "stdout", "line": "   174\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 147, "stream": "stdout", "line": "   175\t## Recommended Next Anchor", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 148, "stream": "stdout", "line": "   176\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 149, "stream": "stdout", "line": "   177\t- open companion `scout`", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 150, "stream": "stdout", "line": "   178\t- build the first external literature batch around:", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 151, "stream": "stdout", "line": "   179\t  - h-BN defect mechanics", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 152, "stream": "stdout", "line": "   180\t  - binary PFC / XPFC or phase-field crystal reconstruction", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 153, "stream": "stdout", "line": "   181\t  - multiscale h-BN defect-to-mechanics pipelines", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 154, "stream": "stdout", "line": "   182\t- after that sweep, return to `idea` and decide whether the incumbent remains the ExTeP mainline or whether an XPFC-bridge route gains enough support", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 155, "stream": "stdout", "line": "   183\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 156, "stream": "stdout", "line": "   184\t## Promotion Rule", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 157, "stream": "stdout", "line": "   185\t", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 158, "stream": "stdout", "line": "   186\t- no idea promoted yet", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 159, "stream": "stdout", "line": "   187\t- no paper outline seeded yet", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 160, "stream": "stdout", "line": "   188\t- promote only after the broader sweep is extended beyond this first minimal batch and the winner still dominates on defensibility, feasibility, and expected evidence-per-run", "timestamp": "2026-04-06T18:47:44+00:00"}
+{"seq": 161, "stream": "system", "line": "__DS_BASH_STATUS__ status=completed bash_id=bash-9d939ae2 ts=2026-04-06T18:47:44+00:00 user_id=agent:pi session_id=quest:002 agent_id=pi agent_instance_id=run-625bbf8c exit_code=0 reason=\"none\"", "timestamp": "2026-04-06T18:47:44+00:00"}
