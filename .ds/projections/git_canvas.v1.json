@@ -1,14 +1,80 @@
 {
   "schema_version": 1,
   "projection_id": "git_canvas.v1",
-  "generated_at": "2026-04-06T18:17:53+00:00",
-  "source_signature": "4d9a3926097f2c24be70cf5217e5f32d47bad10339ed1d40e7cc384b60d66aa7",
+  "generated_at": "2026-04-06T18:18:15+00:00",
+  "source_signature": "a00c1f41dd6e4d0424369a819616143892ca8d6fb41134621b9e39b80c212adb",
   "payload": {
     "quest_id": "002",
     "workspace_mode": "copilot",
-    "head": "5ff519f90ede7562e542ee20be0fe86039eda8e0",
+    "head": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
     "current_ref": "main",
     "nodes": [
+      {
+        "sha": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+        "short_sha": "821ec05",
+        "parents": [
+          "5ff519f90ede7562e542ee20be0fe86039eda8e0"
+        ],
+        "subject": "artifact: decision decision-eea3b7a3",
+        "body_preview": null,
+        "authored_at": "2026-04-07T03:17:52+09:00",
+        "author_name": "BOJINGKAI",
+        "branch_refs": [
+          "main"
+        ],
+        "current": true,
+        "active_workspace": true,
+        "changed_paths": [
+          ".DS_Store",
+          ".ds/bash_exec/bash-514da180/input.cursor.json",
+          ".ds/bash_exec/bash-514da180/input.jsonl",
+          ".ds/bash_exec/bash-514da180/log.jsonl",
+          ".ds/bash_exec/bash-514da180/meta.json",
+          ".ds/bash_exec/bash-514da180/monitor.log",
+          ".ds/bash_exec/bash-514da180/terminal.log",
+          ".ds/bash_exec/bash-72db7fe3/input.cursor.json",
+          ".ds/bash_exec/bash-72db7fe3/input.jsonl",
+          ".ds/bash_exec/bash-72db7fe3/log.jsonl",
+          ".ds/bash_exec/bash-72db7fe3/meta.json",
+          ".ds/bash_exec/bash-72db7fe3/monitor.log",
+          ".ds/bash_exec/bash-72db7fe3/terminal.log",
+          ".ds/bash_exec/index.jsonl",
+          ".ds/bash_exec/summary.json",
+          ".ds/cache/artifact_projection.v2.json",
+          ".ds/codex-home/models_cache.json",
+          ".ds/codex-home/sessions/2026/04/07/rollout-2026-04-07T03-00-02-019d63f3-9bca-7961-9dc0-d1bf461f32c5.jsonl",
+          ".ds/codex-home/state_5.sqlite",
+          ".ds/codex-home/state_5.sqlite-wal",
+          ".ds/codex_history/run-0f1abab4/events.jsonl",
+          ".ds/events.jsonl",
+          ".ds/interaction_journal.jsonl",
+          ".ds/interaction_state.json",
+          ".ds/projections/canvas.v1.json",
+          ".ds/projections/details.v1.json",
+          ".ds/projections/git_canvas.v1.json",
+          ".ds/projections/manifest.json",
+          ".ds/runs/run-0f1abab4/stdout.jsonl",
+          ".ds/runtime_state.json",
+          "SUMMARY.md",
+          "artifacts/_index.jsonl",
+          "artifacts/decisions/decision-eea3b7a3.json",
+          "artifacts/graphs/git-graph.json",
+          "artifacts/graphs/git-graph.png",
+          "artifacts/graphs/git-graph.svg",
+          "artifacts/progress/progress-12f34546.json",
+          "artifacts/progress/progress-7043554e.json",
+          "artifacts/status/method_scoreboard.json",
+          "artifacts/status/method_scoreboard.md",
+          "quest.yaml",
+          "status.md"
+        ],
+        "file_count": 42,
+        "added": 1520,
+        "removed": 125,
+        "compare_base": "5ff519f90ede7562e542ee20be0fe86039eda8e0",
+        "compare_head": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+        "selection_type": "git_commit_node"
+      },
       {
         "sha": "5ff519f90ede7562e542ee20be0fe86039eda8e0",
         "short_sha": "5ff519f",
@@ -19,11 +85,9 @@
         "body_preview": null,
         "authored_at": "2026-04-07T03:15:57+09:00",
         "author_name": "BOJINGKAI",
-        "branch_refs": [
-          "main"
-        ],
-        "current": true,
-        "active_workspace": true,
+        "branch_refs": [],
+        "current": false,
+        "active_workspace": false,
         "changed_paths": [
           ".codex/models_cache.json",
           ".codex/prompts/.deepscientist-prompt-sync.json",
@@ -1128,6 +1192,11 @@
       }
     ],
     "edges": [
+      {
+        "from": "5ff519f90ede7562e542ee20be0fe86039eda8e0",
+        "to": "821ec056eaaac9bfe88e42b15e62ff44888e831e",
+        "relation": "parent"
+      },
       {
         "from": "eb952a25d474d3f92291d1cfb9be2630f39bd989",
         "to": "5ff519f90ede7562e542ee20be0fe86039eda8e0",

@@ -1,0 +1,8 @@
+2026-04-06T18:00:03.626479Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/codex-home/shell_snapshots/019d63f3-9bca-7961-9dc0-d1bf461f32c5.tmp-1775498402778918000": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-04-06T18:10:30.611697Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/codex-home/shell_snapshots/019d63fd-2cb9-72e1-8fda-1f50957e05ae.tmp-1775499029691487000": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-04-06T18:18:42.893313Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 51560: Operation not permitted (os error 1)
+2026-04-06T18:18:42.893728Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 51559: Operation not permitted (os error 1)
+2026-04-06T18:18:42.894010Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 51561: Operation not permitted (os error 1)
+2026-04-06T18:18:42.894977Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 43061: Operation not permitted (os error 1)
+2026-04-06T18:18:42.895070Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 43062: Operation not permitted (os error 1)
+2026-04-06T18:18:42.895084Z  WARN codex_rmcp_client::rmcp_client: Failed to terminate MCP process group 43060: Operation not permitted (os error 1)
