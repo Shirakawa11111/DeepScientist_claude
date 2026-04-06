@@ -1,0 +1,124 @@
+{
+  "kind": "idea",
+  "schema_version": 1,
+  "artifact_id": "idea-4647fce9",
+  "id": "idea-4647fce9",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:04:44+00:00",
+  "updated_at": "2026-04-06T19:04:44+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-9b37276b",
+  "head_commit": "52c0d7027e27423af22ffe89a143b9e171f1c193",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "summary": "Idea `idea-9b37276b` created and promoted to the active research head.",
+  "reason": "After expanding the neighborhood to about 30 usable papers and re-reading the local migration audits, this route dominates the alternatives on claim defensibility, code readiness, metric-contract compatibility, and expected evidence-per-run. The direct h-BN / graphene-hBN PFC papers support XPFC as a bridge or sample generator, but not as the strongest first primary line for mechanical defect optimization.",
+  "idea_id": "idea-9b37276b",
+  "lineage_intent": "continue_line",
+  "parent_branch": "main",
+  "foundation_ref": {
+    "kind": "current_head",
+    "ref": "main",
+    "branch": "main",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+    "label": "Current head `main`"
+  },
+  "foundation_reason": "No durable idea branch exists yet, so the confirmed baseline and current main quest line are the cleanest foundation. This route reuses the strongest verified typed h-BN execution path already present in the repo.",
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "flow_type": "idea_submission",
+  "protocol_step": "create",
+  "paths": {
+    "idea_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b/memory/ideas/idea-9b37276b/idea.md",
+    "idea_draft_md": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b/memory/ideas/idea-9b37276b/draft.md",
+    "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b"
+  },
+  "details": {
+    "title": "Literature-grounded ExTeP h-BN defect-space mainline with XPFC auxiliary bridge",
+    "problem": "The quest now has a trusted typed h-BN LAMMPS baseline, but the next mainline is still unresolved. The current repo contains a runnable ExTeP-centered typed h-BN defect workflow and only a partial `n + eta` XPFC bridge. The main research problem is to choose the first paper-worthy experiment family without overstating the current chemistry fidelity of the XPFC path.",
+    "hypothesis": "If the first mainline keeps ExTeP as the primary typed h-BN defect-space engine and redesigns defect families and priors from the expanded h-BN literature while preserving the accepted baseline metric contract, then the project can produce a defensible baseline-comparable main experiment faster and with less scientific risk than promoting XPFC to the primary line immediately.",
+    "mechanism": "Use the typed h-BN ExTeP backend as the main experiment family, replace graphene-transferred defect heuristics with literature-grounded h-BN vacancy / grain-boundary / impurity-aware priors, preserve the accepted mechanical and formation-proxy metric surface, and keep the current `n + eta` XPFC path only as an auxiliary generator, reconstruction prior, or later ablation.",
+    "method_brief": "Mainline: literature-grounded ExTeP defect-space search under the accepted h-BN metric contract. Auxiliary only: XPFC `n + eta` bridge for structure generation or ablation after the mainline is stable. Rejected-for-now: current single-field or full binary XPFC as the first primary claim.",
+    "selection_scores": {
+      "claim_defensibility": 5,
+      "code_readiness": 5,
+      "metric_contract_fit": 5,
+      "evidence_per_run": 5,
+      "xpfc_primary_readiness": 2
+    },
+    "mechanism_family": "extep_defect_space_mainline",
+    "change_layer": "method",
+    "source_lens": null,
+    "expected_gain": "Highest evidence-per-run under the current repo and server constraints; keeps direct compatibility with the trusted baseline and its required metrics; gives the cleanest path to a first paper-facing main experiment while preserving room for later XPFC supplementary analysis.",
+    "next_target": "experiment stage: implement a literature-grounded h-bn defect-family / prior contract, preserve all required baseline metrics, and run the first baseline-comparable pilot or main run on the user-provided remote 64 mpi x 2 omp lammps route.",
+    "branch_no": "001",
+    "lineage_intent": "continue_line",
+    "parent_branch": "main",
+    "foundation_ref": {
+      "kind": "current_head",
+      "ref": "main",
+      "branch": "main",
+      "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002",
+      "label": "Current head `main`"
+    },
+    "foundation_reason": "No durable idea branch exists yet, so the confirmed baseline and current main quest line are the cleanest foundation. This route reuses the strongest verified typed h-BN execution path already present in the repo.",
+    "idea_draft_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b/memory/ideas/idea-9b37276b/draft.md",
+    "evidence_paths": [
+      "artifacts/idea/literature_survey.md",
+      "artifacts/idea/route_selection.md",
+      "baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
+    ],
+    "risks": [
+      "ExTeP defect semantics still need cleanup from graphene-transferred assumptions.",
+      "Formation energy remains a proxy surface.",
+      "Impurity-sensitive h-BN defect chemistry may require broader priors than clean native defects only.",
+      "The XPFC bridge remains too immature for primary-claim use."
+    ],
+    "submission_mode": "line",
+    "source_candidate_id": null
+  },
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "experiment",
+    "recommended_action": "launch_experiment",
+    "summary": "Idea branch is ready. Continue with the next active optimization stage on this durable research node.",
+    "why_now": "The accepted idea already has its durable branch/worktree, so the next leverage point is the configured next stage rather than another route-selection loop.",
+    "complete_when": [
+      "The next configured stage starts from this branch.",
+      "The resulting evidence or decision is written durably."
+    ],
+    "alternative_routes": [
+      {
+        "action": "continue",
+        "label": "Inspect the branch once",
+        "when": "A quick branch sanity check is still needed before running.",
+        "tradeoff": "Adds caution, but should stay short."
+      },
+      {
+        "action": "launch_analysis_campaign",
+        "label": "Analyze first",
+        "when": "The idea package still has unresolved setup ambiguity that needs clarification.",
+        "tradeoff": "Can reduce wasted runs, but is unusual before a first main result."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record_main_experiment(...)",
+        "purpose": "Record the first real main result on this branch when the next stage is experiment-oriented."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "idea",
+    "source_artifact_id": "idea-4647fce9",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b/memory/ideas/idea-9b37276b/idea.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b/memory/ideas/idea-9b37276b/draft.md",
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b"
+    ],
+    "stage_status": "ready"
+  }
+}

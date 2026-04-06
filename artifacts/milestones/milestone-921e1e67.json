@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-921e1e67",
+  "id": "milestone-921e1e67",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:06:42+00:00",
+  "updated_at": "2026-04-06T19:06:42+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-9b37276b",
+  "head_commit": "52c0d7027e27423af22ffe89a143b9e171f1c193",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "message": "阶段里程碑：h-BN 的下一条主线已经正式定下来了，而且系统里已经生成了新的 idea 分支。当前结论是，把 ExTeP 的 typed h-BN 缺陷空间搜索作为主实验线最稳妥，XPFC 先保留为辅助桥接或后续补充；我也已经把这条线对应的最小论文骨架种成了一个 outline 候选。接下来我会转入 experiment 准备，先把文献约束下的 h-BN 缺陷家族与先验合同压成可执行计划，再准备第一轮基线可比的远端主实验。",
+  "summary": "阶段里程碑：h-BN 的下一条主线已经正式定下来了，而且系统里已经生成了新的 idea 分支。当前结论是，把 ExTeP 的 typed h-BN 缺陷空间搜索作为主实验线最稳妥，XPFC 先保留为辅助桥接或后续补充；我也已经把这条线对应的最小论文骨架种成了一个 outline 候选。接下来我会转入 experiment 准备，先把文献约束下的 h-BN 缺陷家族与先验合同压成可执行计划，再准备第一轮基线可比的远端主实验。",
+  "summary_preview": "阶段里程碑：h-BN 的下一条主线已经正式定下来了，而且系统里已经生成了新的 idea 分支。当前结论是，把 ExTeP 的 typed h-BN 缺陷空间搜索作为主实验线最稳妥，XPFC 先保留为辅助桥接或后续补充；我也已经把这条线对应的最小论文骨架种成了一个 outline 候选。接下来我会转入 experiment 准备，先把文献约束下的 h-BN 缺陷家族与先验合同压成可执行计划，再准备第一轮基线可比的远端主实验。",
+  "interaction_phase": "ack",
+  "importance": "normal",
+  "attachments": [],
+  "interaction_id": "milestone-921e1e67",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-921e1e67",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

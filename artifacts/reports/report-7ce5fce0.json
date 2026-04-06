@@ -1,0 +1,57 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-7ce5fce0",
+  "id": "report-7ce5fce0",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:05:47+00:00",
+  "updated_at": "2026-04-06T19:05:47+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-9b37276b",
+  "head_commit": "52c0d7027e27423af22ffe89a143b9e171f1c193",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "report_type": "paper_outline_candidate",
+  "summary": "Paper outline candidate `outline-001` submitted.",
+  "reason": "Paper outline candidate recorded for later comparison and selection.",
+  "flow_type": "paper_outline",
+  "protocol_step": "candidate",
+  "paths": {
+    "outline_json": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-001.json"
+  },
+  "details": {
+    "outline_id": "outline-001",
+    "title": "h-BN defect-space mainline with XPFC auxiliary bridge",
+    "review_result": null
+  },
+  "semantic_key": "report:idea:paper_outline_candidate:candidate:0ea002ab97d51d9ca0bb468feef4d1c57a8af622e81a4952c5089b310339dbcf",
+  "guidance_vm": {
+    "current_anchor": "baseline",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-7ce5fce0",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-001.json"
+    ],
+    "stage_status": "ready"
+  }
+}
