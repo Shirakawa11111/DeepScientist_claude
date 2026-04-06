@@ -1,0 +1,81 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-a9e7ebf9",
+  "id": "report-a9e7ebf9",
+  "quest_id": "002",
+  "created_at": "2026-04-06T20:51:14+00:00",
+  "updated_at": "2026-04-06T20:51:14+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-93aedd13"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-ea0c4628",
+  "head_commit": "e3c8025ac2cebe5b42e38e7eabd9954f5a70ce33",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-ea0c4628",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-ea0c4628",
+  "stage": "idea",
+  "report_type": "literature_scout_delta",
+  "title": "Post-pilot literature delta sharpens the next ExTeP child line",
+  "summary": "The latest scout pass extends the usable h-BN neighborhood from a minimal route-ranking set to a sharper evidence package centered on defect taxonomy, vacancy-state realism, grain-boundary kinetics, and PFC-to-MD bridge evidence. The incumbent stays on the ExTeP side, but the route is now specific enough to promote as a more concrete child line rather than a generic semantics-repair note.",
+  "details": {
+    "usable_paper_count_estimate": 16,
+    "reused_coverage": [
+      "binary PFC/DDFT foundations",
+      "binary/structural XPFC for 2D lattices",
+      "h-BN mechanics and defect energetics anchors",
+      "first post-pilot route-ranking batch"
+    ],
+    "newly_added_clusters": [
+      "experimental h-BN defect-engineering pathways and edge/amorphization evidence",
+      "quantified lower-bound evidence that experimentally active charged boron vacancies are a small subset of created vacancies",
+      "h-BN tensile weakening under vacancy defects",
+      "single-layer h-BN defect/grain-boundary kinetics with first-step ~2.2 eV barrier and later ~0.42 eV motion",
+      "h-BN PFC-to-MD bridge evidence for bicrystalline/polycrystalline samples",
+      "heterostructure PFC evidence for graphene-hBN-like interfaces"
+    ],
+    "main_route_implications": [
+      "The next ExTeP line should explicitly encode a richer h-BN defect taxonomy instead of one generic vacancy bucket.",
+      "Vacancy-related priors should distinguish created defects from experimentally active charged subsets rather than assuming one-to-one relevance.",
+      "The next pilot should treat at least some grain-boundary or defect motions as kinetically constrained rather than freely mobile.",
+      "PFC/XPFC remains valuable as an auxiliary bridge or later branch because there is credible h-BN and heterostructure bridge evidence, but it still does not outrank the ExTeP mainline now."
+    ],
+    "remaining_gaps": [
+      "broader h-BN defect migration and transformation pathways beyond the first mobility anchors",
+      "wider fracture/toughness literature across more defect families",
+      "direct chemistry-aware h-BN PFC/XPFC or coarse-grained models",
+      "continuum-to-atomistic reconstruction papers for binary 2D lattices"
+    ],
+    "recommended_next_action": "Promote a refined continue-line centered on kinetics-constrained defect priors, then prepare the repaired pilot package while continuing the paper sweep toward the user-requested ~30-paper neighborhood."
+  },
+  "comment": "Record the latest literature-delta synthesis that sharpens the next ExTeP child line before promoting the refined idea.",
+  "run_id": "run-93aedd13",
+  "anchor": "idea",
+  "semantic_key": "report:idea:literature_scout_delta:none:02eff11a71fc2dad75d8a24c47c98915ebfad2140946722c0169e23927073125",
+  "guidance_vm": {
+    "current_anchor": "idea",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-a9e7ebf9",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
