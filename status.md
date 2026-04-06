@@ -1,12 +1,16 @@
 # Status
 
-Baseline verification completed.
+Idea selection completed.
 
-- Accepted baseline: `hbn-local-poc-20260406` (`sw_bn_like_single`)
-- Verification route: imported baseline candidate plus direct remote LAMMPS smoke on `nanolab2023`
-- Key evidence:
-  - remote `64` MPI x `2` OMP smoke passed
-  - mirrored minimized data file was produced
-  - input and output both reported `3598` atoms
-- Current recommendation:
-  - move to `idea` for literature-grounded route selection relative to the accepted baseline
+- Active idea:
+  - `idea-9b37276b`
+  - `Literature-grounded ExTeP h-BN defect-space mainline with XPFC auxiliary bridge`
+- Current experiment recommendation:
+  - prepare the first experiment from the ExTeP h-BN mainline
+  - keep XPFC as an auxiliary bridge only
+- Current blocker:
+  - the new idea worktree does not yet contain the expected implementation tree, so experiment preparation must first hydrate the required quest-local code path
+- Immediate next action:
+  - inspect the external local source tree named in the user requirements
+  - prepare a controlled quest-local implementation mirror
+  - then launch the first baseline-comparable smoke or pilot

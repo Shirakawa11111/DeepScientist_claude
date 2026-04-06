@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-89a5973c",
+  "id": "progress-89a5973c",
+  "quest_id": "002",
+  "created_at": "2026-04-06T19:15:35+00:00",
+  "updated_at": "2026-04-06T19:15:35+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-9b37276b",
+  "head_commit": "7252baea7be22db15660c8398c04fadd1a2c4cd5",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-9b37276b",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-9b37276b",
+  "message": "我刚把当前状态重新核对完。现在更明确了：方向选择已经 durably 完成，主线仍然是 ExTeP 的 typed h-BN 缺陷空间搜索；当前真正卡住的是实验准备面，还不能直接开跑，因为新工作树里的实现入口和旧的实验计划没有对齐。接下来我会转去核对 experiment 所需的控制文件、现有代码入口和远端可执行路径，把第一轮 pilot 的最小可运行切口定下来。",
+  "summary": "我刚把当前状态重新核对完。现在更明确了：方向选择已经 durably 完成，主线仍然是 ExTeP 的 typed h-BN 缺陷空间搜索；当前真正卡住的是实验准备面，还不能直接开跑，因为新工作树里的实现入口和旧的实验计划没有对齐。接下来我会转去核对 experiment 所需的控制文件、现有代码入口和远端可执行路径，把第一轮 pilot 的最小可运行切口定下来。",
+  "summary_preview": "我刚把当前状态重新核对完。现在更明确了：方向选择已经 durably 完成，主线仍然是 ExTeP 的 typed h-BN 缺陷空间搜索；当前真正卡住的是实验准备面，还不能直接开跑，因为新工作树里的实现入口和旧的实验计划没有对齐。接下来我会转去核对 experiment 所需的控制文件、现有代码入口和远端可执行路径，把第一轮 pilot 的最小可运行切口定下来。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-89a5973c",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": "progress-cfa2afbf",
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-89a5973c",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
