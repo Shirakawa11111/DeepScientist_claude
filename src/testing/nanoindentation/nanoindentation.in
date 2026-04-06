@@ -1,0 +1,165 @@
+# ===================================================================
+# 石墨烯纳米压痕模拟
+# 使用球形压头测试石墨烯的力学性质
+# ===================================================================
+
+# ---------------- 1. 基本参数设置 ----------------
+log             /home/rc/BO/20250612-2/src/results/output/nanoindentation.lammps
+units           metal
+dimension       3
+boundary        p p f        # z方向非周期性
+neighbor        0.3 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        0.001
+
+# OpenMP优化设置
+package         omp 0
+comm_modify     mode single cutoff 3.0
+
+# ---------------- 2. 导入数据文件 ----------------
+read_data       /home/rc/BO/20250612-2/src/results/output/orginal_reconstructed_from_xpfc.data
+
+# ---------------- 3. 势函数设置 ----------------
+pair_style      airebo 3.0
+pair_coeff      * * CH.airebo C
+
+# ---------------- 4. 系统参数 ----------------
+variable        Lx equal lx
+variable        Ly equal ly
+variable        Lz equal lz
+variable        natoms equal count(all)
+
+print "System dimensions: Lx=${Lx}, Ly=${Ly}, Lz=${Lz}"
+print "Number of atoms: ${natoms}"
+
+# ---------------- 5. 定义边界条件 ----------------
+# 固定边缘原子（距离边界10Å以内）
+variable        edge_width equal 10.0
+region          edge_region block 0 ${edge_width} INF INF INF INF units box
+variable        edge_xmax equal ${Lx}-${edge_width}
+variable        edge_ymax equal ${Ly}-${edge_width}
+region          edge_region2 block ${edge_xmax} ${Lx} INF INF INF INF units box
+region          edge_region3 block INF INF 0 ${edge_width} INF INF units box
+region          edge_region4 block INF INF ${edge_ymax} ${Ly} INF INF units box
+
+group           edge1 region edge_region
+group           edge2 region edge_region2
+group           edge3 region edge_region3
+group           edge4 region edge_region4
+group           edge union edge1 edge2 edge3 edge4
+group           mobile subtract all edge
+
+print "Fixed edge atoms: $(count(edge))"
+print "Mobile atoms: $(count(mobile))"
+
+# ---------------- 6. 初始优化 ----------------
+# 固定边缘原子
+fix             1 edge setforce 0.0 0.0 0.0
+
+thermo          100
+thermo_style    custom step pe lx ly lz press pxx pyy pzz
+min_style       cg
+minimize        1e-10 1e-10 10000 10000
+
+# 记录初始能量
+variable        E0 equal pe
+print "Initial energy: ${E0} eV"
+
+# 计算表面z坐标
+compute         zmax all reduce max z
+
+# 运行0步以初始化compute
+thermo          1
+thermo_style    custom step c_zmax
+run             0
+
+# 设置z表面坐标（石墨烯在z=0附近）
+variable        z_surface equal 1.0
+print "Using z_surface = ${z_surface} A"
+
+# ---------------- 7. 定义虚拟压头 ----------------
+# 压头参数
+variable        R_tip equal 20.0        # 压头半径 (Å)
+variable        k_tip equal 10.0        # 压头刚度 (eV/Å²)
+variable        x_tip equal ${Lx}/2.0   # 压头x位置（中心）
+variable        y_tip equal ${Ly}/2.0   # 压头y位置（中心）
+
+# ---------------- 8. 纳米压痕加载 ----------------
+# 定义计算
+compute         peratom all pe/atom
+compute         stress all stress/atom NULL
+compute         force all reduce sum fz
+
+# 输出文件头
+print "# Indentation_depth(A) Force(eV/A) Energy(eV) Contact_atoms Max_stress_zz(GPa)" file /home/rc/BO/20250612-2/src/results/output/nanoindentation_data.txt
+
+# 压痕深度循环
+variable        max_depth equal 10.0     # 最大压入深度 (Å)
+variable        nsteps equal 100         # 加载步数
+variable        ddepth equal ${max_depth}/${nsteps}
+
+# 恢复正常的thermo输出
+thermo          100
+thermo_style    custom step pe press
+
+# 运行0步以确保pe可用
+run             0
+
+# 记录初始状态
+print "0.0 0.0 ${E0} 0 0.0" append /home/rc/BO/20250612-2/src/results/output/nanoindentation_data.txt
+
+label           indent_loop
+variable        i loop ${nsteps}
+
+    # 计算当前压入深度
+    variable    depth equal ${i}*${ddepth}
+    variable    z_tip equal ${z_surface}+${R_tip}+5.0-${depth}  # 压头z位置（初始在表面上方）
+    
+    
+    # 应用压头力
+    # 使用indent fix代替addforce
+    if "${i} > 1" then &
+        "unfix indent_force"
+    
+    fix             indent_force mobile indent ${k_tip} sphere ${x_tip} ${y_tip} ${z_tip} ${R_tip}
+    
+    # 能量最小化
+    min_style       cg
+    minimize        1e-8 1e-8 5000 5000
+    
+    # 计算接触原子数（简化为压头内的原子）
+    region          tip_region sphere ${x_tip} ${y_tip} ${z_tip} ${R_tip} units box
+    group           tip_atoms dynamic mobile region tip_region
+    variable        n_contact equal count(tip_atoms)
+    
+    # 计算最大应力
+    compute         szz all reduce max c_stress[3]
+    
+    # 运行0步以初始化compute
+    run             0
+    
+    # 获取计算值
+    variable        total_fz equal f_indent_force
+    variable        max_szz equal -c_szz*0.0001  # 转换为GPa
+    variable        E equal pe
+    
+    # 记录数据
+    print "${depth} ${total_fz} ${E} ${n_contact} ${max_szz}" append /home/rc/BO/20250612-2/src/results/output/nanoindentation_data.txt
+    
+    # 清理计算
+    uncompute       szz
+    group           tip_atoms delete
+    region          tip_region delete
+    
+next i
+jump SELF indent_loop
+
+# ---------------- 9. 清理和输出 ----------------
+unfix           1
+# 检查是否定义了indent_force
+variable        check_indent equal 1
+if "${check_indent} == 1" then &
+    "unfix indent_force"
+
+print "Nanoindentation simulation completed."
+print "Results saved to: /home/rc/BO/20250612-2/src/results/output/nanoindentation_data.txt"

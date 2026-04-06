@@ -1,0 +1,60 @@
+{
+  "mode": "smoke",
+  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001",
+  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single",
+  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+  "wrapper_exists": true,
+  "source_root_exists": true,
+  "settings": {
+    "b_n_bond_length": 1.446,
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "box_buffer_xy": 5.0,
+    "z_half_span": 20.0,
+    "geometry_builder": "true_hbn_supercell_builder",
+    "match_graphene_reference_extent": false,
+    "graphene_reference_data": "src/pristine_graphene_reference/graphene_minimized.data",
+    "random_seed": 42,
+    "edge_width": 5.0,
+    "tensile_protocol": "dynamic_symmetric_grip_pull",
+    "tensile_temperature_k": 5.0,
+    "tensile_timestep_ps": 0.001,
+    "tensile_erate": 0.0002,
+    "tensile_pre_relax_steps": 2000,
+    "tensile_pre_pull_equil_steps": 1000,
+    "tensile_steps": 20000,
+    "tensile_total_strain": 0.02,
+    "tensile_quasistatic_increments": 400,
+    "thickness_angstrom": 3.33,
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "mpi_ranks": 64,
+    "omp_threads": 2,
+    "use_omp_package": false,
+    "require_bn_extep": true,
+    "use_xpfc_poc": false,
+    "xpfc_output_subdir": "xpfc_poc",
+    "xpfc_structure_filename": "hbn_reconstructed_from_xpfc.data",
+    "xpfc_simulation_overrides": null
+  },
+  "workflow_success": true,
+  "status_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single/workflow_status.json",
+  "backend_summary_exists": true,
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 0,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 1,
+    "atoms_removed": 0
+  },
+  "objectives": {
+    "youngs_modulus": 734.4140203001876,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
+  }
+}

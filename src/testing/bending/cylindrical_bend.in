@@ -1,0 +1,159 @@
+# ===================================================================
+# 石墨烯周期性圆柱形弯曲模拟
+# 
+# 该方法通过周期性边界条件实现纯弯曲，避免拉伸-弯曲耦合
+# ===================================================================
+
+# ---------------- 1. 基本参数设置 ----------------
+log             /home/rc/BO/20250612-2/src/results/output/cylindrical_bending.lammps
+units           metal
+dimension       3
+boundary        p p p
+neighbor        0.3 bin
+neigh_modify    delay 0
+timestep        0.001
+
+# ---------------- 2. 导入数据文件 ----------------
+read_data       /home/rc/BO/20250612-2/src/results/output/orginal_reconstructed_from_xpfc.data
+
+# ---------------- 3. 势函数设置 ----------------
+pair_style      airebo 3.0
+pair_coeff      * * CH.airebo C
+
+# ---------------- 4. 计算系统初始参数 ----------------
+variable        Lx0 equal lx
+variable        Ly0 equal ly
+variable        Lz0 equal lz
+variable        natoms equal count(all)
+
+print "Initial box dimensions: Lx0=${Lx0}, Ly0=${Ly0}, Lz0=${Lz0}"
+print "Number of atoms: ${natoms}"
+
+# ---------------- 5. 初始能量最小化 ----------------
+# 更严格的初始优化
+thermo          100
+thermo_style    custom step pe lx ly lz press pxx pyy pzz
+min_style       cg
+minimize        1e-12 1e-12 20000 20000
+
+# 保存初始结构
+write_data      /home/rc/BO/20250612-2/src/results/output/graphene_initial.data
+
+# ---------------- 6. 设置弯曲参数 ----------------
+# 定义目标曲率范围
+variable        kappa_max equal 0.003   # 最大曲率 (1/Å)，对应最小半径 333 Å
+variable        nsteps equal 30         # 曲率步数
+variable        dkappa equal ${kappa_max}/${nsteps}
+
+# ---------------- 7. 输出设置 ----------------
+# 定义能量和应力计算
+compute         peratom all pe/atom
+compute         pe all pe
+compute         stress all stress/atom NULL
+
+# 定义平均应力张量
+compute         avgstress all reduce ave c_stress[1] c_stress[2] c_stress[3] c_stress[4] c_stress[5] c_stress[6]
+variable        sxx equal -c_avgstress[1]*0.0001  # 转换为GPa
+variable        syy equal -c_avgstress[2]*0.0001
+variable        szz equal -c_avgstress[3]*0.0001
+variable        sxy equal -c_avgstress[4]*0.0001
+variable        sxz equal -c_avgstress[5]*0.0001
+variable        syz equal -c_avgstress[6]*0.0001
+
+# 设置输出格式
+thermo          1
+thermo_style    custom step pe lx ly lz v_sxx v_syy v_szz press
+
+# ---------------- 8. 验证初始优化 ----------------
+# 运行0步以检查初始应力
+run             0
+variable        init_pe equal pe
+variable        init_press equal press
+print "Initial PE after minimization: ${init_pe} eV"
+print "Initial pressure: ${init_press} bars"
+
+# ---------------- 9. 循环进行圆柱形弯曲 ----------------
+# 创建输出文件头
+print "# Curvature(1/A) Radius(A) Energy(eV) EnergyPerAtom(eV) Lx(A) Stress_xx(GPa) Stress_yy(GPa) Stress_zz(GPa)" file /home/rc/BO/20250612-2/src/results/output/cylindrical_bending_data.txt
+
+# 记录初始状态
+variable        E0 equal pe
+variable        E0_per_atom equal ${E0}/${natoms}
+print "0.0 INF ${E0} ${E0_per_atom} ${Lx0} 0.0 0.0 0.0" append /home/rc/BO/20250612-2/src/results/output/cylindrical_bending_data.txt
+
+label           bend_loop
+variable        i loop ${nsteps}
+
+    # 重新读取初始结构
+    clear
+    units           metal
+    dimension       3
+    boundary        p p p
+    neighbor        0.3 bin
+    neigh_modify    delay 0
+    
+    read_data       /home/rc/BO/20250612-2/src/results/output/graphene_initial.data
+    
+    pair_style      airebo 3.0
+    pair_coeff      * * CH.airebo C
+    
+    # 重新定义计算
+    compute         peratom all pe/atom
+    compute         stress all stress/atom NULL
+    compute         pe all pe
+    
+    # 计算平均应力（每个原子的应力已经包含了体积因子）
+    compute         avgstress all reduce ave c_stress[1] c_stress[2] c_stress[3] c_stress[4] c_stress[5] c_stress[6]
+    
+    # 转换单位：LAMMPS metal units中应力的单位是 bars，1 bar = 0.0001 GPa
+    variable        sxx equal -c_avgstress[1]*0.0001
+    variable        syy equal -c_avgstress[2]*0.0001
+    variable        szz equal -c_avgstress[3]*0.0001
+    
+    # 计算当前曲率
+    variable    kappa equal ${i}*${dkappa}
+    variable    R equal 1.0/v_kappa       # 曲率半径
+    
+    # 计算弯曲后的弧长（保持不变）
+    variable    arc_length equal ${Lx0}
+    
+    # 计算对应的圆心角
+    variable    theta equal v_arc_length/v_R
+    
+    # 计算新的x方向周期长度（弦长）
+    variable    Lx_new equal 2*v_R*sin(v_theta/2.0)
+    
+    # 使用displace_atoms命令进行弯曲变形
+    # 计算位移量而不是直接设置新坐标
+    variable    dx atom -x+v_R*sin(x/v_R)
+    variable    dy atom 0.0
+    variable    dz atom v_R*(1.0-cos(x/v_R))
+    
+    # 应用位移
+    displace_atoms all move v_dx v_dy v_dz units box
+    
+    # 调整盒子尺寸
+    change_box  all x final 0.0 ${Lx_new} units box
+    
+    # 能量最小化以松弛结构
+    thermo      100
+    min_style   cg
+    minimize    1e-11 1e-11 15000 15000
+    
+    # 计算并输出结果
+    variable    E equal pe
+    variable    E_per_atom equal v_E/${natoms}
+    variable    Lx_current equal lx
+    variable    sxx equal -c_avgstress[1]*0.0001
+    variable    syy equal -c_avgstress[2]*0.0001
+    variable    szz equal -c_avgstress[3]*0.0001
+    
+    # 输出数据（应力已经是GPa单位）
+    print "${kappa} ${R} ${E} ${E_per_atom} ${Lx_current} ${sxx} ${syy} ${szz}" append /home/rc/BO/20250612-2/src/results/output/cylindrical_bending_data.txt
+    
+next i
+jump SELF bend_loop
+
+# ---------------- 9. 最终输出 ----------------
+print "Cylindrical bending simulation completed."
+print "Results saved to: /home/rc/BO/20250612-2/src/results/output/cylindrical_bending_data.txt"

@@ -1,0 +1,80 @@
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+read_data       hbn_with_defects_and_edges.data
+Reading data file ...
+  orthogonal box = (-5 -5 -20) to (133.694 78.884091 20)
+  8 by 4 by 2 MPI processor grid
+  reading atoms ...
+  3598 atoms
+  read_data CPU = 0.013 seconds
+
+pair_style      extep
+pair_coeff      * * BN.extep B N
+Reading ExTeP potential file BN.extep with DATE: 2017-11-28
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+min_style       cg
+minimize        1e-10 1e-10 10000 100000
+No /omp style for force computation currently active
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.2
+  ghost atom cutoff = 4.2
+  binsize = 2.1, bins = 67 40 20
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair extep, perpetual
+      attributes: full, newton on, ghost, omp
+      pair build: full/bin/ghost/omp
+      stencil: full/ghost/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 4.955 | 5.026 | 5.094 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -23612.728      0             -23612.728      251.60914    
+       248   0             -23656.146      0             -23656.146      2.3548899    
+Loop time of 0.199121 on 128 procs for 248 steps with 3598 atoms
+
+191.0% CPU use with 64 MPI tasks x 2 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -23612.7282316647  -23656.1461267467  -23656.1461290783
+  Force two-norm initial, final = 75.790916 0.012985445
+  Force max component initial, final = 33.007483 0.0019630094
+  Final line search alpha, max atom move = 1 0.0019630094
+  Iterations, force evaluations = 248 495
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0037321  | 0.052276   | 0.12795    |  21.1 | 26.25
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0132     | 0.040938   | 0.086864   |   9.7 | 20.56
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0.00045573 | 0.001496   | 0.0057096  |   3.3 |  0.75
+Other   |            | 0.1044     |            |       | 52.44
+
+Nlocal:        56.2188 ave         137 max           0 min
+Histogram: 32 0 0 0 0 4 0 16 0 12
+Nghost:        163.719 ave         276 max          58 min
+Histogram: 4 16 0 16 0 4 12 0 0 12
+Neighs:              0 ave           0 max           0 min
+Histogram: 64 0 0 0 0 0 0 0 0 0
+FullNghs:      975.062 ave        2470 max           0 min
+Histogram: 32 0 0 0 2 2 4 12 0 12
+
+Total # of neighbors = 62404
+Ave neighs/atom = 17.34408
+Neighbor list builds = 0
+Dangerous builds = 0
+
+write_data      hbn_monolayer_minimized.data
+System init for write_data ...
+No /omp style for force computation currently active
+Total wall time: 0:00:00

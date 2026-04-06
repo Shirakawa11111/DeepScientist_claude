@@ -1,0 +1,13 @@
+LAMMPS (2 Aug 2023 - Update 1)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:98)
+  using 1 OpenMP thread(s) per MPI task
+package omp 2
+set 2 OpenMP thread(s) per MPI task
+using multi-threaded neighbor list subroutines
+# ===================================================================
+# 改进的石墨烯纳米压痕模拟
+# 基于问题分析的改进版本
+# ===================================================================
+
+# ---------------- 1. 基本参数设置 ----------------
+log             /home/rc/BO/20250612-2/src/results/output/improved_nanoindentation.lammps

@@ -1,0 +1,44 @@
+# Initialization
+log ./output/graphene.data.lammps
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# Read structure data
+read_data       ./output/graphene_with_defects_and_edges.data
+
+# Adjust simulation box
+change_box      all z final -20 20
+
+# Interatomic potential
+pair_style      airebo 3.0
+pair_coeff      * * CH.airebo C
+
+# Neighbor settings
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+# Fix and minimize
+group boundary_atoms id <= 10
+fix freeze_boundary boundary_atoms setforce 0.0 0.0 0.0
+
+min_style       sd
+minimize        1e-10 1e-10 1000 10000
+min_style       cg
+minimize        1e-10 1e-10 10000 100000
+
+unfix freeze_boundary
+
+# Equilibration
+fix 1 all nvt temp 5.0 5.0 0.01
+run 50000
+
+# Relaxation
+unfix 1
+reset_timestep 0
+fix 2 all nvt temp 5.0 5.0 0.01
+run 100000
+
+# Write output
+write_data      ./output/graphene_minimized.data

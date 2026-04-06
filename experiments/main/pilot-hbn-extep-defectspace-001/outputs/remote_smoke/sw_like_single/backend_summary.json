@@ -1,0 +1,127 @@
+{
+  "settings": {
+    "b_n_bond_length": 1.446,
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "box_buffer_xy": 5.0,
+    "z_half_span": 20.0,
+    "geometry_builder": "true_hbn_supercell_builder",
+    "match_graphene_reference_extent": false,
+    "graphene_reference_data": "src/pristine_graphene_reference/graphene_minimized.data",
+    "random_seed": 42,
+    "edge_width": 5.0,
+    "tensile_protocol": "dynamic_symmetric_grip_pull",
+    "tensile_temperature_k": 5.0,
+    "tensile_timestep_ps": 0.001,
+    "tensile_erate": 0.0002,
+    "tensile_pre_relax_steps": 2000,
+    "tensile_pre_pull_equil_steps": 1000,
+    "tensile_steps": 20000,
+    "tensile_total_strain": 0.02,
+    "tensile_quasistatic_increments": 400,
+    "thickness_angstrom": 3.33,
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "mpi_ranks": 64,
+    "omp_threads": 2,
+    "use_omp_package": false,
+    "require_bn_extep": true,
+    "use_xpfc_poc": false,
+    "xpfc_output_subdir": "xpfc_poc",
+    "xpfc_structure_filename": "hbn_reconstructed_from_xpfc.data",
+    "xpfc_simulation_overrides": null
+  },
+  "structure_meta": {
+    "geometry_source": "true_hbn_supercell_builder",
+    "base_b_n_bond_length": 1.446,
+    "effective_b_n_bond_length": 1.446,
+    "lattice_constant": 2.504545467744596,
+    "cell_numbers_x": 30,
+    "cell_numbers_y": 30,
+    "rotation_degrees": 90.0,
+    "scale_factor_to_graphene_extent": 1.0,
+    "initial_atom_count": 3600,
+    "trimmed_atom_count": 3598,
+    "trimmed_dangling_atoms": 2,
+    "dangling_trim_rounds": 1,
+    "raw_x_extent": 128.69400000000002,
+    "raw_y_extent": 73.8840912984656,
+    "target_x_extent": 130.14000000000001,
+    "target_y_extent": 75.13636403233788,
+    "low_coord_before_degree_lt_2": 2,
+    "low_coord_before_degree_1": 2,
+    "low_coord_after_degree_lt_2": 0,
+    "low_coord_after_degree_1": 0
+  },
+  "box_meta": {
+    "xlo": -5.0,
+    "xhi": 133.69400000000002,
+    "ylo": -5.0,
+    "yhi": 78.8840912984656,
+    "zlo": -20.0,
+    "zhi": 20.0,
+    "atom_count": 3598.0
+  },
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 0,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 1,
+    "atoms_removed": 0
+  },
+  "minimized_total_energy_ev": -23656.1461290783,
+  "formation_energy": {
+    "method": "symmetric_pristine_reservoir_proxy",
+    "cache_key": "4b4413f6758c58a1",
+    "reference_energy_ev": -23664.2400110787,
+    "reference_atom_count": 3598,
+    "reference_bn_pair_count": 1799,
+    "mu_b_ev": -6.577053921922929,
+    "mu_n_ev": -6.577053921922929,
+    "mu_bn_pair_ev": -13.154107843845859,
+    "removed_b_atoms": 0,
+    "removed_n_atoms": 0,
+    "formation_energy_proxy_ev": 8.09388200039757,
+    "formation_energy_per_event_ev": 8.09388200039757,
+    "reference_case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/tmp/hbn_pristine_reference_cache/4b4413f6758c58a1"
+  },
+  "defect_centers_file": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single/hbn_defect_centers.txt",
+  "xpfc": {
+    "xpfc_enabled": false,
+    "structure_used_for_lammps": "hbn_with_defects_and_edges.data"
+  },
+  "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+  "minimize_runtime": {
+    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "requested_mpi_ranks": 64,
+    "fallback_used": false,
+    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "actual_mpi_ranks": 64
+  },
+  "tensile_runtime": {
+    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "requested_mpi_ranks": 64,
+    "fallback_used": false,
+    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/scripts/remote_lammps_wrapper.sh",
+    "actual_mpi_ranks": 64
+  },
+  "minimize_returncode": 0,
+  "tensile_returncode": 0,
+  "objectives": {
+    "youngs_modulus": 734.4140203001876,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
+  },
+  "notes": [
+    "bending_rigidity is currently a placeholder value 0.0 in the ExTeP backend",
+    "geometry is now built from the selected h-BN specimen builder instead of inheriting graphene template geometry unless explicitly requested",
+    "if xpfc_enabled is true, ExTeP minimize/tensile runs use the typed structure reconstructed from the h-BN XPFC POC stage",
+    "formation_energy.method = symmetric_pristine_reservoir_proxy uses a pristine ExTeP monolayer reference and mu_B = mu_N = E_pristine / N_atoms",
+    "SW_BN_like currently applies a minimal bond-rotation-like geometric seed intended to generate local 5-7-7-5 wrong-bond motifs after ExTeP relaxation; it is a proof-of-concept implementation, not a calibrated h-BN defect model"
+  ]
+}

@@ -1,0 +1,76 @@
+# ----------- 1. 基本参数设置 -----------
+# 需要修改minized文件中的type1——3，添加mass信息 2 12.011 3 12.011
+log ./output/graphene_tensile.lammps
+units           metal
+dimension       3
+boundary        p p p
+neighbor        0.3 bin
+neigh_modify    delay 0
+timestep        0.001
+
+# ----------- 2. 导入数据文件 -----------
+read_data       ./orginal_reconstructed_from_xpfc.data  # 导入完美石墨烯数据
+
+# ----------- 3. 定义区域和分组 -----------
+region          left block INF 5 INF INF INF INF units box  # 定义左侧区域
+region          right block 122 INF INF INF INF INF units box # 定义右侧区域
+group           left region left                            # 定义左侧原子组
+group           right region right                          # 定义右侧原子组
+group           boundary union left right                   # 边界原子组（左右结合）
+group           mobile subtract all boundary                # 可移动的中间原子组
+
+# ----------- 4. 更改分组原子的类型 -----------
+# set             group left type 2                           # 将左侧原子设置为类型 2
+# set             group right type 3                          # 将右侧原子设置为类型 3
+
+# ----------- 5. 势函数设置 -----------
+pair_style      airebo 3.0 0 0
+pair_coeff      * * CH.airebo C                           # 使用 airebo 势
+
+# ----------- 6. 能量最小化 -----------
+min_style       cg
+minimize        1e-10 1e-10 5000 5000
+
+# ----------- 7. 热平衡 (NVT 系综) -----------
+velocity        mobile create 5 4928459 dist gaussian units box
+velocity        left set 0.0 0.0 0.0 units box
+velocity        right set 0.0 0.0 0.0 units box
+
+# ----------- 8. 计算设置 -----------
+compute     1 mobile stress/atom NULL
+compute     2 mobile reduce sum c_1[1] c_1[2]
+
+# 有效长度计算 (总长度减去固定的两端)
+variable    effective_lx equal 122-5  # 117 Å
+variable    CorVol equal ly*${effective_lx}*3.35
+variable    stress_xx equal c_2[1]/(v_CorVol*10000)
+variable    px equal -pxx/10000
+# 应变
+variable    l_x equal lx
+variable    lx0 equal ${l_x}
+variable    strain equal (lx-v_lx0)/v_lx0
+
+#----------- 9. 结构弛豫 -----------
+fix     1 boundary setforce 0 0 0
+fix     2 all nvt temp 5 5 0.01 
+thermo 1000
+thermo_modify lost ignore
+dump 1 all atom 1000 ./output/graphene_tensile_relax.lammpstrj
+run 10000
+unfix 2
+undump 1
+reset_timestep 0
+
+#----------- 10. 拉伸设置 -----------
+thermo_style custom step press v_strain v_px v_stress_xx temp lx ly lz vol 
+thermo 500
+thermo_modify flush yes
+log ./output/graphene_tensile_stress_strain.log
+fix     2 all nvt temp 5 5 0.01
+fix     3 all deform 500 x erate 0.0002 remap x
+dump    2 all custom 500 ./output/graphene_algp.lammpstrj id type x y z
+dump_modify 2 sort id
+run     500000
+
+# ----------- 11. 保存结果 -----------
+write_data      ./output/graphene_stretched.data                     # 保存拉伸后的数据

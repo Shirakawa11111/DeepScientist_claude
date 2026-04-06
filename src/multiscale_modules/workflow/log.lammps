@@ -1,0 +1,4 @@
+LAMMPS (29 Aug 2024 - Update 2)
+# ----------- 1. 基本参数设置 -----------
+# 需要修改minized文件中的type1——3，添加mass信息 2 12.011 3 12.011
+log /Users/bojingkai/Desktop/20250612-2/src/optimization/lutong_workflow_current_c014/graphene_tensile.lammps

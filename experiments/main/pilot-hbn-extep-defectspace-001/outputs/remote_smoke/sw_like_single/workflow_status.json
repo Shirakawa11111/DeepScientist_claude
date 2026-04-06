@@ -1,0 +1,13 @@
+{
+  "material": "h-BN",
+  "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/experiments/main/pilot-hbn-extep-defectspace-001/outputs/remote_smoke/sw_like_single",
+  "backend_connected": true,
+  "canonical_bn_extep": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-defectspace-001/src/lammps_scripts/BN.extep",
+  "canonical_bn_extep_present": true,
+  "state": "backend_completed",
+  "objectives": {
+    "youngs_modulus": 734.4140203001876,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16539694775
+  }
+}

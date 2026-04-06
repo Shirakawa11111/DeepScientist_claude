@@ -1,0 +1,122 @@
+# ===================================================================
+# 石墨烯三点弯曲模拟 - 最终修正版 (2025-06-16)
+#
+# 应用的核心修正:
+# 1. 分离了平衡和加载阶段的 thermo_style，避免数据来源混淆。
+# 2. 实现了动态、准确的应力计算，移除了所有错误因子。
+# ===================================================================
+
+# ---------------- 1. 基本参数设置 ----------------
+log             /home/rc/BO/20250612-2/src/results/output/graphene_bending.lammps
+units           metal
+dimension       3
+boundary        p p p
+neighbor        0.3 bin
+neigh_modify    delay 0
+timestep        0.001
+
+# ---------------- 2. 导入数据文件 ----------------
+read_data       ./orginal_reconstructed_from_xpfc.data
+
+# ---------------- 3. 定义区域和分组 ----------------
+# 定义左侧区域（固定端）：x小于5.0
+region          left block INF 5 INF INF INF INF units box
+# 定义右侧区域（固定端）：x大于122
+region          right block 122 INF INF INF INF INF units box
+# 定义中间区域（加载端）
+region          middle block 71.5 74 INF INF INF INF units box
+
+group           left region left
+group           right region right
+group           middle region middle
+
+group           boundary union left right
+group           mobile subtract all boundary
+# 'force' 组是真正发生变形并用于计算应力的主体部分
+group           force subtract all boundary middle
+
+# ---------------- 4. 势函数设置 ----------------
+pair_style      airebo 3.0
+pair_coeff      * * CH.airebo C
+
+# ---------------- 5. 初始能量最小化 ----------------
+min_style       cg
+minimize        1e-10 1e-10 5000 5000
+
+# ---------------- 6. 热平衡 (NVT 系综) ----------------
+velocity        mobile create 5 4928459 dist gaussian units box
+velocity        boundary set 0.0 0.0 0.0 units box
+
+fix             fix_bnd boundary setforce 0 0 0
+fix             fix_nvt all nvt temp 5 5 0.01
+
+# **修正点**: 将 thermo 设置为 0 来在平衡阶段完全关闭 thermo 输出
+# 这可以最干净地防止该阶段的数据被 Python 脚本读取
+thermo          0
+
+# 运行 NVT 平衡 (此阶段将不会有任何 thermo 数据输出到 log 文件)
+run             10000
+unfix           fix_nvt
+# -------------------- 平衡结束 --------------------
+
+
+# ---------------- 7. 为弯曲加载定义精确的计算和输出 ----------------
+# 在进入加载循环前，重新打开 thermo 并设置我们需要的格式
+
+# **最终修正**: 我们不再计算间接的sigma_zz，而是直接测量加载端的反作用力 Fz
+# fix hode (在循环中定义)会产生一个反作用力 f_hode
+# 我们定义一个变量来获取它的Z分量。去掉负号，直接使用反作用力。
+# 注意：这个变量必须在fix hode存在时才能计算，所以移到循环内部
+
+# 定义最终用于Python分析的输出格式
+# 注意：v_Fz 将在循环内定义
+thermo          1000
+thermo_modify   lost ignore
+
+# ---------------- 8. 弯曲加载设置 ----------------
+# 在加载过程中，继续保持边界原子受力为0 (即固定)
+fix             hold boundary setforce 0.0 0.0 0.0
+
+# 定义加载参数
+variable        delta    equal 0.05      # 每步加载位移，单位 Å
+variable        nsteps   equal 300       # 总步数
+
+# ---------------- 9. 循环加载（准静态弯曲） ----------------
+# 添加轨迹文件输出
+dump            bend_dump all custom 1 /home/rc/BO/20250612-2/src/results/output/graphene_bending.lammpstrj id type x y z
+dump_modify     bend_dump sort id
+
+label           bend_loop
+variable        i loop ${nsteps}
+
+    # 对加载端原子在 z 方向施加增量位移
+    displace_atoms middle move 0.0 0.0 ${delta} units box
+
+    # 在加载后，固定加载端原子，然后对体系进行能量最小化
+    # 我们在这里定义 fix hode，这样 f_hode 变量才能在每次循环中被正确计算
+    fix hode middle setforce 0 0 0
+    
+    # 定义变量来获取反作用力
+    variable Fz equal -f_hode[3]
+    
+    # 设置输出格式
+    thermo_style    custom step v_Fz temp lx ly lz
+    
+    min_style       cg
+    minimize        1e-10 1e-10 5000 5000
+
+    # LAMMPS的minimize命令会自动采用上面定义的custom thermo_style进行输出
+    # 因此 v_Fz 会在每次minimize后被正确计算并输出到log文件
+    
+    unfix hode # 在进入下一次循环前 unfix
+
+next i
+jump SELF bend_loop
+
+# 结束时关闭dump
+undump          bend_dump
+
+# ---------------- 10. 结束与保存 ----------------
+write_data /home/rc/BO/20250612-2/src/results/output/graphene_bending_final.data
+
+print "Bending simulation finished."
