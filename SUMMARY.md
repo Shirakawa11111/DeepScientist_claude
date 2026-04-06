@@ -1,24 +1,22 @@
 # Summary
 
-Current quest state: the accepted h-BN baseline is stable, the first remote ExTeP pilot has finished, the broader literature neighborhood is already recovered, and the active main line is now a center-gauged single-vacancy `V_B` ExTeP repaired-pilot continuation.
+Current quest state: the accepted h-BN baseline is stable, the broader literature neighborhood is recovered, the latest center-gauged categorical `V_B` run has been closed as a clean negative result, and the active main line is now a non-vacancy ExTeP alternative that keeps XPFC auxiliary.
 
 - What changed:
   - completed and recorded the first remote-comparable ExTeP pilot on the accepted `sw_bn_like_single` surface
   - confirmed that the remote LAMMPS path and baseline comparison contract are trustworthy
-  - completed the dedicated repaired-pilot smoke, which exposed workflow-facing `fracture_strength` and showed that the accepted one-event surface realizes a single `V_B` event rather than a true mixed defect package
-  - identified the last hidden confound in that repaired smoke: single-vacancy placement still fell back to random selection because only `pair_event_mode` was frozen
-  - promoted child idea `idea-675c4b98`, which converts `idea-32fa3d35` from the last confound-diagnosis line into a foundation and locks the next round as an honest center-gauged categorical `V_B` study with an explicit claim boundary
-  - downgraded the broader five-parameter mix from the main claim to smoke-validation or future-branch material
+  - completed and recorded the first full center-gauged categorical `V_B` repaired pilot, which proved comparability but came back weaker than baseline on all headline metrics except essentially flat modulus
+  - ruled out a vacancy-dominant child continuation as the best next mainline
+  - promoted child idea `idea-0c4a58f8`, which branches away from the failed `V_B` child line and locks the next round around a non-vacancy-biased `SW-like / antisite` ExTeP contract on the unchanged one-event surface
+  - kept XPFC/PFC alive only as auxiliary bridge material because the current h-BN XPFC PoC still lacks species-aware inverse mapping
 - Why it matters:
-  - the project is no longer blocked by remote execution, baseline trust, or literature count
-  - the next round now has an honest and falsifiable experiment contract instead of a broader repaired-pilot story that the accepted one-event surface cannot support
-  - the idea-to-experiment handoff is now explicit enough to carry one plan, one checklist, and one paper seed without mixing "confound diagnosis" and "launch target" into the same line
-  - the remaining site-policy ambiguity is no longer vague; it is isolated to one explicit missing single-vacancy placement setting
-  - experiment preparation can proceed with lower route-drift risk
+  - the project is no longer blocked by route ambiguity after the negative `V_B` result
+  - the next round now targets a more defensible defect family that fits both the literature and the current codebase better
+  - the next experiment can reuse the same accepted metric surface and remote execution path instead of reopening the whole workflow
 - Main blocker:
-  - the final scientific contract still needs to be frozen around the categorical `V_B` interpretation with explicit `single_vacancy_mode=paired_center_gauge`
-  - the smoke, fallback, and full-run plans still need to be written for that center-gauged repaired pilot
+  - the new non-vacancy contract still needs to be written into the repaired-pilot scripts and smoke-validated
+  - the one-event surface may still realize a different single defect than the nominal `SW-like / antisite` emphasis suggests, so realized defect identity must be checked before the full run
 - Next recommended action:
-  - freeze the final `V_B` single-event contract and explicit center-gauged single-vacancy site policy
-  - finalize the smoke and remote runners around that narrowed contract
-  - run one scientific repaired pilot on the unchanged baseline metric surface
+  - write the non-vacancy-biased repaired-pilot contract into the dedicated scripts
+  - run one bounded smoke to verify the realized defect identity on the unchanged baseline metric surface
+  - launch one full repaired pilot on that same metric surface

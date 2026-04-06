@@ -2,9 +2,9 @@
 
 ## Identity
 
-- idea id: `idea-675c4b98`
+- idea id: `idea-0c4a58f8`
 - stage: `experiment-prep`
-- next planned run id: `pending` (`repaired pilot` on the validated center-gauged categorical one-event `V_B` line is ready for launch but not launched yet)
+- next planned run id: `pending` (`repaired pilot` on the selected non-vacancy-biased one-event line is not launched yet)
 
 ## Planning
 
@@ -12,11 +12,8 @@
 - [x] baseline and comparability contract confirmed
 - [x] route-selection evidence and rejection reasons recorded durably
 - [x] literature neighborhood recovered enough for the next lock-in decision
-- [x] current child line and paper seed aligned around the repaired-pilot question
-- [x] categorical one-event `V_B` contract written as experiment inputs
-- [x] smoke-validation preset separated from the final scientific repaired-pilot contract
-- [x] single-vacancy site-policy confound identified and recorded durably
-- [x] final center-gauged single-vacancy site-policy written into the repaired-pilot config path
+- [x] current child line aligned around the non-vacancy repaired-pilot question
+- [ ] non-vacancy one-event contract written as experiment inputs
 - [ ] launch-facing smoke / fallback / monitoring notes refreshed for the repaired pilot
 - [ ] full run plan written for the repaired pilot
 
@@ -25,20 +22,21 @@
 - [x] existing remote ExTeP execution path validated by the earlier pilot
 - [x] current child idea package created and recorded durably
 - [x] repaired-pilot config touchpoints enumerated
-- [x] dedicated repaired-pilot runner path wired to `build_hbn_extended_config`
-- [x] `fracture_strength` exposed in workflow objectives for the repaired-pilot path
-- [x] explicit `single_vacancy_mode=paired_center_gauge` write-through added to the repaired-pilot contract path
-- [x] bounded local scientific smoke completed successfully
+- [x] dedicated repaired-pilot runner path is already wired to `build_hbn_extended_config`
+- [x] current code path already exposes `p_as` and `p_sw_like` from defect-space config into the workflow/backend
+- [x] `fracture_strength` is already exposed in workflow objectives for the repaired-pilot path
+- [ ] selected non-vacancy contract written into the repaired-pilot config path
+- [ ] bounded local smoke for the non-vacancy contract completed successfully
 - [ ] unrelated changes avoided or justified once any further edits begin
 
 ## Pilot / Smoke
 
-- [x] repaired-pilot smoke command executed
-- [x] durable outputs exist under `outputs/local_smoke/`
-- [x] metrics / logs are interpretable
-- [x] comparability still holds
-- [x] contract realized `event_actual_total = 1`
-- [x] realized defect counts collapsed to one `V_B` event on the accepted one-event surface
+- [ ] repaired-pilot smoke command for the new contract executed
+- [ ] durable outputs exist under `outputs/local_smoke/`
+- [ ] metrics / logs are interpretable
+- [ ] comparability still holds
+- [ ] contract realized `event_actual_total = 1`
+- [ ] realized defect identity is verified against the intended `SW-like / antisite` bias
 
 ## Main Run
 
@@ -51,7 +49,8 @@
 
 - [ ] repaired-pilot outputs exist
 - [ ] metrics are complete on the accepted baseline surface
-- [ ] fracture-strength behavior is compared against both baseline and the prior mixed pilot
+- [ ] fracture-strength behavior is compared against both baseline and the failed `V_B` child line
+- [ ] toughness and formation proxy are compared against both baseline and the failed `V_B` child line
 - [ ] main claim is classified as supported / refuted / inconclusive
 - [ ] result recorded durably
 
@@ -62,6 +61,6 @@
 
 ## Immediate Blockers
 
-- idea-stage handoff files still need to be synchronized to the smoke-validated `idea-675c4b98` contract
-- the full repaired pilot has not been launched yet
-- launch-facing fallback and monitoring notes still need one last cleanup before remote execution
+- the repaired-pilot contract still needs to be rewritten around the selected non-vacancy emphasis
+- the new contract has not been smoke-validated yet
+- launch-facing fallback and monitoring notes still need cleanup before remote execution
