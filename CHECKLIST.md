@@ -4,7 +4,7 @@
 
 - idea id: `idea-0c4a58f8`
 - stage: `experiment-prep`
-- next planned run id: `pending` (`repaired pilot` on the selected non-vacancy-biased one-event line is not launched yet)
+- next planned run id: `pilot-hbn-extep-repaired-main-002` (`repaired pilot` on the selected non-vacancy-biased one-event line is still not launched yet)
 
 ## Planning
 
@@ -14,8 +14,8 @@
 - [x] literature neighborhood recovered enough for the next lock-in decision
 - [x] current child line aligned around the non-vacancy repaired-pilot question
 - [x] non-vacancy one-event contract written as experiment inputs
-- [ ] launch-facing smoke / fallback / monitoring notes refreshed for the repaired pilot
-- [ ] full run plan written for the repaired pilot
+- [x] launch-facing smoke / fallback / monitoring notes refreshed for the repaired pilot
+- [x] full run plan written for the repaired pilot
 
 ## Implementation Prep
 
@@ -61,6 +61,5 @@
 
 ## Immediate Blockers
 
-- launch-facing fallback and monitoring notes still need one last cleanup around the verified `SW_BN_like` contract
 - the full remote repaired pilot has not been launched yet
-- a durable main-run execution path still needs to be opened before paper-facing comparison can continue
+- a dedicated `run/*` main-run execution path still needs to be opened before paper-facing comparison can continue

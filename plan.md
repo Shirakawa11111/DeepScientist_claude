@@ -37,9 +37,9 @@
 
 ## 4. Current Blockers
 
-- the verified non-vacancy contract still needs its launch-facing fallback and monitoring notes cleaned up for the remote main run
-- the next full repaired pilot still needs a dedicated main-run launch and durable run record
-- the remote main run has not been launched yet, so the paper-facing comparison against both baseline and the failed `V_B` line is still open
+- a dedicated `run/*` child branch for the next full repaired pilot still needs to be materialized from `idea-0c4a58f8`
+- the remote main run has not been launched yet, so there is still no durable main-run record on the verified `SW_BN_like` contract
+- the paper-facing comparison against both baseline and the failed `V_B` line is still open until that remote main run finishes cleanly
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -60,11 +60,12 @@
 
 ## 6. Next Actions
 
-1. keep the smoke-verified `SW_BN_like` one-event contract fixed in the repaired-pilot entrypoint
-2. refresh launch, fallback, and monitoring notes around that verified contract and open the dedicated main-run execution path
+1. keep the smoke-verified `SW_BN_like` one-event contract fixed in the repaired-pilot entrypoint and launch notes
+2. materialize the dedicated `run/*` main-run execution path for `pilot-hbn-extep-repaired-main-002`
 3. launch one full remote repaired pilot on the unchanged baseline surface
-4. record and judge the resulting main experiment against both the accepted baseline and the failed `V_B` child line
-5. decide whether to continue, branch, or analyze from that main-run result
+4. monitor the managed run until `workflow_status.json` and `backend_summary.json` exist or a concrete failure appears
+5. record and judge the resulting main experiment against both the accepted baseline and the failed `V_B` child line
+6. decide whether to continue, branch, or analyze from that main-run result
 
 ## 7. Success Criteria
 
