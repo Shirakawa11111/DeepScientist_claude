@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-b0868ee0",
+  "id": "milestone-b0868ee0",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:06:24+00:00",
+  "updated_at": "2026-04-07T00:06:24+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "fe30cd8e07fa2a7d7fabad550739ed31337083c0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "message": "有结果了：这轮不是只改了文档，而是把实验入口真的往前推了一大步。新的非空位 repaired-pilot 合同、smoke/main 驱动和缺陷配置链路都已经改通；我还定位并修掉了一个关键 bug，就是 `p_sw_like` 在 extended defect 配置里没有正确扣减单空位余额，导致看起来像非空位优先、实际却还在走 vacancy。\n\n修完后我重跑了本地 smoke，结果已经翻过来了：现在在同样的一事件比较面上，`event_actual_total = 1`，而且实际落成的是 `SW_BN_like = 1`，不再是 `V_B = 1`。这说明当前主线的科学对象终于和脚本实际执行对象对齐了。\n\n现在真正剩下的阻塞已经缩到最后一层：\n1. 按这个已验证的 `SW_BN_like` 合同整理远端主跑的 launch / fallback / monitoring 说明。\n2. 打开对应的 main-run 执行路径并发起远端主实验。\n3. 用主实验结果判断它相对 baseline 和失败的 `V_B` 线到底是变强、变弱还是混合信号。\n\n我已经把这些变化写回计划、状态和清单，下一轮可以直接从“已验证 smoke，待远端主跑”继续。",
+  "summary": "有结果了：这轮不是只改了文档，而是把实验入口真的往前推了一大步。新的非空位 repaired-pilot 合同、smoke/main 驱动和缺陷配置链路都已经改通；我还定位并修掉了一个关键 bug，就是 `p_sw_like` 在 extended defect 配置里没有正确扣减单空位余额，导致看起来像非空位优先、实际却还在走 vacancy。 修完后我重跑了本地 smoke，结果已经翻过来了：现在在同样的一事件比较面上，`even…",
+  "summary_preview": "有结果了：这轮不是只改了文档，而是把实验入口真的往前推了一大步。新的非空位 repaired-pilot 合同、smoke/main 驱动和缺陷配置链路都已经改通；我还定位并修掉了一个关键 bug，就是 `p_sw_like` 在 extended defect 配置里没有正确扣减单空位余额，导致看起来像非空位优先、实际却还在走 vacancy。 修完后我重跑了本地 smoke，结果已经翻过来了：现在在同样的一事件比较面上，`even…",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-b0868ee0",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-b0868ee0",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

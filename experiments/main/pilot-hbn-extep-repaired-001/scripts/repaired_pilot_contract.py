@@ -12,27 +12,42 @@ from optimization.hbn_defect_space import (
 BN_PAIR_COUNT = 1799.0
 DEFAULT_CELL_NUMBERS = (30, 30)
 
-# Keep smoke validation on a one-event surface so the new runner path can be
-# verified without silently changing the accepted comparison setup.
+# Keep smoke validation on the accepted one-event surface and bias the realized
+# defect toward the non-vacancy family that earlier defect-space evidence already
+# showed can land as `SW_BN_like=1`.
 SMOKE_VALIDATION_PARAMS: dict[str, float] = {
     "rho_evt": 1.0 / BN_PAIR_COUNT,
     "beta_b": 0.5,
-    "p_vbn": 0.2,
-    "p_as": 0.1,
+    "p_vbn": 0.0,
+    "p_as": 0.25,
     "p_sw_like": 0.3,
 }
 
-# The first scientific repaired pilot should use the same one-event surface, but
-# freeze the realized defect as a categorical V_B contract rather than a nominal
-# five-parameter mix. beta_b stays within the current validated parameter bounds;
-# on a one-event surface it still allocates one V_B event via largest-remainder
-# counting.
+# The first scientific repaired pilot should keep the same accepted one-event
+# surface, but switch the contract away from the vacancy-dominant negative-result
+# branch and toward a SW-like / antisite-biased one-event realization.
 SCIENTIFIC_PILOT_PARAMS: dict[str, float] = {
+    "rho_evt": 1.0 / BN_PAIR_COUNT,
+    "beta_b": 0.5,
+    "p_vbn": 0.0,
+    "p_as": 0.25,
+    "p_sw_like": 0.3,
+}
+
+LEGACY_VB_PARAMS: dict[str, float] = {
     "rho_evt": 1.0 / BN_PAIR_COUNT,
     "beta_b": 0.95,
     "p_vbn": 0.0,
     "p_as": 0.0,
     "p_sw_like": 0.0,
+}
+
+LEGACY_MIX_PARAMS: dict[str, float] = {
+    "rho_evt": 1.0 / BN_PAIR_COUNT,
+    "beta_b": 0.5,
+    "p_vbn": 0.2,
+    "p_as": 0.1,
+    "p_sw_like": 0.3,
 }
 
 DEFAULT_SITE_POLICY: dict[str, object] = {
@@ -71,36 +86,89 @@ def build_smoke_validation_config(
     )
 
 
+def resolve_repaired_contract_profile(
+    profile: str,
+) -> tuple[dict[str, float], str]:
+    normalized = profile.strip().lower()
+    if normalized == "smoke":
+        return dict(SMOKE_VALIDATION_PARAMS), "smoke_validation"
+    if normalized in {"main", "full"}:
+        return dict(SCIENTIFIC_PILOT_PARAMS), "scientific_repaired_pilot"
+    raise ValueError(f"Unsupported repaired-pilot profile: {profile}")
+
+
+def build_profiled_repaired_pilot_config(
+    output_dir: Path,
+    *,
+    profile: str,
+    site_policy: Mapping[str, object] | None = None,
+) -> dict[str, object]:
+    params, _ = resolve_repaired_contract_profile(profile)
+    return build_repaired_pilot_config(
+        output_dir,
+        params=params,
+        site_policy=site_policy,
+    )
+
+
 def build_repaired_contract_summary(
     *,
     params: Mapping[str, float] | None = None,
     site_policy: Mapping[str, object] | None = None,
+    contract_kind: str = "scientific_repaired_pilot",
 ) -> dict[str, object]:
     named_params = dict(params or SCIENTIFIC_PILOT_PARAMS)
     decoded = decode_hbn_extended_point(named_params)
+    if contract_kind == "smoke_validation":
+        intent = (
+            "Run a bounded smoke on the selected non-vacancy one-event contract "
+            "so the realized defect identity can be checked before the full "
+            "remote pilot."
+        )
+    else:
+        intent = (
+            "Run the first scientific repaired pilot on the accepted one-event "
+            "surface with a non-vacancy-biased SW-like / antisite contract."
+        )
     return {
-        "contract_kind": (
-            "smoke_validation"
-            if named_params == SMOKE_VALIDATION_PARAMS
-            else "scientific_repaired_pilot"
-        ),
+        "contract_kind": contract_kind,
         "named_params": named_params,
         "decoded": decoded_point_to_dict(decoded),
         "site_policy": dict(site_policy or DEFAULT_SITE_POLICY),
-        "scientific_intent": (
-            "Run the first scientific repaired pilot on the accepted one-event "
-            "surface with an explicit center-gauged categorical V_B contract."
-        ),
-        "smoke_validation_fallback": {
-            "named_params": dict(SMOKE_VALIDATION_PARAMS),
-            "intent": (
-                "Retain the previous five-parameter preset only as an entry-path "
-                "validation fallback, not as the main scientific contract."
-            ),
+        "scientific_intent": intent,
+        "legacy_reference_contracts": {
+            "vacancy_dominant_negative_result": {
+                "named_params": dict(LEGACY_VB_PARAMS),
+                "intent": (
+                    "Use the earlier categorical V_B branch only as a negative "
+                    "reference, not as the next launch contract."
+                ),
+            },
+            "broader_five_parameter_mix": {
+                "named_params": dict(LEGACY_MIX_PARAMS),
+                "intent": (
+                    "Retain the older broader mix as historical context, not as "
+                    "the main repaired-pilot contract on this branch."
+                ),
+            },
         },
         "single_event_note": (
-            "With event_target_total ~= 1 and the current parameter bounds, "
-            "beta_b=0.95 realizes a single V_B event via largest-remainder "
-            "counting while keeping the contract inside the validated search box."
+            "With event_target_total ~= 1, p_sw_like=0.30 and p_as=0.25 keep "
+            "non-vacancy events dominant over the residual single-vacancy "
+            "fractions (V_B=0.225, V_N=0.225), so largest-remainder counting "
+            "should prefer a single SW_BN_like event on the accepted surface."
         ),
     }
+
+
+def build_profiled_repaired_contract_summary(
+    *,
+    profile: str,
+    site_policy: Mapping[str, object] | None = None,
+) -> dict[str, object]:
+    params, contract_kind = resolve_repaired_contract_profile(profile)
+    return build_repaired_contract_summary(
+        params=params,
+        site_policy=site_policy,
+        contract_kind=contract_kind,
+    )

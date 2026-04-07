@@ -1,9 +1,11 @@
 {
   "mode": "prepare",
-  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98",
-  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001",
-  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
-  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+  "profile": "smoke",
+  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001",
+  "output_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke",
+  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
+  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
   "wrapper_exists": true,
   "source_root_exists": true,
   "settings": {
@@ -29,7 +31,7 @@
     "tensile_total_strain": 0.02,
     "tensile_quasistatic_increments": 400,
     "thickness_angstrom": 3.33,
-    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "mpi_ranks": 64,
     "omp_threads": 2,
     "use_omp_package": false,
@@ -40,30 +42,30 @@
     "xpfc_simulation_overrides": null
   },
   "contract_summary": {
-    "contract_kind": "scientific_repaired_pilot",
+    "contract_kind": "smoke_validation",
     "named_params": {
       "rho_evt": 0.0005558643690939411,
-      "beta_b": 0.95,
+      "beta_b": 0.5,
       "p_vbn": 0.0,
-      "p_as": 0.0,
-      "p_sw_like": 0.0
+      "p_as": 0.25,
+      "p_sw_like": 0.3
     },
     "decoded": {
       "rho_evt": 0.0005558643690939411,
-      "beta_b": 0.95,
-      "p_sv": 1.0,
-      "p_vb": 0.95,
-      "p_vn": 0.050000000000000044,
+      "beta_b": 0.5,
+      "p_sv": 0.45,
+      "p_vb": 0.225,
+      "p_vn": 0.225,
       "p_vbn": 0.0,
-      "p_as": 0.0,
-      "rho_loss": 0.00027793218454697053,
-      "delta_stoich": 0.0005002779321845469,
-      "rho_vb_evt": 0.000528071150639244,
-      "rho_vn_evt": 2.7793218454697077e-05,
+      "p_as": 0.25,
+      "rho_loss": 0.00012506948304613673,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.00012506948304613673,
+      "rho_vn_evt": 0.00012506948304613673,
       "rho_vbn_evt": 0.0,
-      "rho_as_evt": 0.0,
-      "p_sw_like": 0.0,
-      "rho_sw_like_evt": 0.0
+      "rho_as_evt": 0.00013896609227348526,
+      "p_sw_like": 0.3,
+      "rho_sw_like_evt": 0.0001667593107281823
     },
     "site_policy": {
       "single_vacancy_mode": "paired_center_gauge",
@@ -77,22 +79,34 @@
         0.75
       ]
     },
-    "scientific_intent": "Run the first scientific repaired pilot on the accepted one-event surface with an explicit center-gauged categorical V_B contract.",
-    "smoke_validation_fallback": {
-      "named_params": {
-        "rho_evt": 0.0005558643690939411,
-        "beta_b": 0.5,
-        "p_vbn": 0.2,
-        "p_as": 0.1,
-        "p_sw_like": 0.3
+    "scientific_intent": "Run a bounded smoke on the selected non-vacancy one-event contract so the realized defect identity can be checked before the full remote pilot.",
+    "legacy_reference_contracts": {
+      "vacancy_dominant_negative_result": {
+        "named_params": {
+          "rho_evt": 0.0005558643690939411,
+          "beta_b": 0.95,
+          "p_vbn": 0.0,
+          "p_as": 0.0,
+          "p_sw_like": 0.0
+        },
+        "intent": "Use the earlier categorical V_B branch only as a negative reference, not as the next launch contract."
       },
-      "intent": "Retain the previous five-parameter preset only as an entry-path validation fallback, not as the main scientific contract."
+      "broader_five_parameter_mix": {
+        "named_params": {
+          "rho_evt": 0.0005558643690939411,
+          "beta_b": 0.5,
+          "p_vbn": 0.2,
+          "p_as": 0.1,
+          "p_sw_like": 0.3
+        },
+        "intent": "Retain the older broader mix as historical context, not as the main repaired-pilot contract on this branch."
+      }
     },
-    "single_event_note": "With event_target_total ~= 1 and the current parameter bounds, beta_b=0.95 realizes a single V_B event via largest-remainder counting while keeping the contract inside the validated search box."
+    "single_event_note": "With event_target_total ~= 1, p_sw_like=0.30 and p_as=0.25 keep non-vacancy events dominant over the residual single-vacancy fractions (V_B=0.225, V_N=0.225), so largest-remainder counting should prefer a single SW_BN_like event on the accepted surface."
   },
   "config_preview": {
     "material": "h-BN",
-    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-675c4b98/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
+    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_smoke/repaired_pilot_smoke",
     "cell_numbers": [
       30,
       30
@@ -102,28 +116,28 @@
       0.0005558643690939411
     ],
     "defect_family_parameters": {
-      "vacancy_boron_fraction": 0.95,
+      "vacancy_boron_fraction": 0.5,
       "bn_divacancy_fraction": 0.0,
-      "antisite_pair_fraction": 0.0,
-      "sw_like_fraction": 0.0
+      "antisite_pair_fraction": 0.25,
+      "sw_like_fraction": 0.3
     },
     "derived_defect_fractions": {
-      "single_vacancy_fraction": 1.0,
-      "b_vacancy_fraction": 0.95,
-      "n_vacancy_fraction": 0.050000000000000044,
+      "single_vacancy_fraction": 0.75,
+      "b_vacancy_fraction": 0.375,
+      "n_vacancy_fraction": 0.375,
       "bn_divacancy_fraction": 0.0,
-      "antisite_pair_fraction": 0.0,
-      "sw_like_fraction": 0.0
+      "antisite_pair_fraction": 0.25,
+      "sw_like_fraction": 0.3
     },
     "derived_defect_metrics": {
       "rho_evt": 0.0005558643690939411,
-      "rho_loss": 0.00027793218454697053,
-      "delta_stoich": 0.0005002779321845469,
-      "rho_vb_evt": 0.000528071150639244,
-      "rho_vn_evt": 2.7793218454697077e-05,
+      "rho_loss": 0.0002084491384102279,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.0002084491384102279,
+      "rho_vn_evt": 0.0002084491384102279,
       "rho_vbn_evt": 0.0,
-      "rho_as_evt": 0.0,
-      "rho_sw_like_evt": 0.0
+      "rho_as_evt": 0.00013896609227348526,
+      "rho_sw_like_evt": 0.0001667593107281823
     },
     "edge_types": {},
     "defect_site_policy": {

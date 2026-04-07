@@ -8,8 +8,8 @@ Reading data file ...
   orthogonal box = (-5 -5 -20) to (133.694 78.884091 20)
   2 by 2 by 1 MPI processor grid
   reading atoms ...
-  3597 atoms
-  read_data CPU = 0.005 seconds
+  3598 atoms
+  read_data CPU = 0.010 seconds
 
 pair_style      extep
 pair_coeff      * * BN.extep B N
@@ -34,42 +34,42 @@ Neighbor list info ...
       bin: standard
 Per MPI rank memory allocation (min/avg/max) = 4.286 | 4.286 | 4.286 Mbytes
    Step          Temp          E_pair         E_mol          TotEng         Press     
-         0   0             -23626.395      0             -23626.395      53.316633    
-       179   0             -23646.718      0             -23646.718      1.1950804    
-Loop time of 0.240394 on 4 procs for 179 steps with 3597 atoms
+         0   0             -23612.728      0             -23612.728      251.60914    
+       241   0             -23656.146      0             -23656.146      3.1746625    
+Loop time of 0.353634 on 4 procs for 241 steps with 3598 atoms
 
-99.7% CPU use with 4 MPI tasks x no OpenMP threads
+95.3% CPU use with 4 MPI tasks x no OpenMP threads
 
 Minimization stats:
   Stopping criterion = energy tolerance
   Energy initial, next-to-last, final = 
-     -23626.3947202418  -23646.7183602577  -23646.7183623883
-  Force two-norm initial, final = 55.379917 0.011256077
-  Force max component initial, final = 4.835276 0.00090670888
-  Final line search alpha, max atom move = 1 0.00090670888
-  Iterations, force evaluations = 179 358
+     -23612.7282316649   -23656.146113221  -23656.1461152898
+  Force two-norm initial, final = 75.790916 0.012050307
+  Force max component initial, final = 33.007483 0.0030199732
+  Final line search alpha, max atom move = 1 0.0030199732
+  Iterations, force evaluations = 241 481
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
 ---------------------------------------------------------------
-Pair    | 0.22869    | 0.22897    | 0.2293     |   0.0 | 95.25
+Pair    | 0.32943    | 0.33008    | 0.33116    |   0.1 | 93.34
 Neigh   | 0          | 0          | 0          |   0.0 |  0.00
-Comm    | 0.006724   | 0.0070279  | 0.0072949  |   0.2 |  2.92
+Comm    | 0.016141   | 0.01721    | 0.017854   |   0.5 |  4.87
 Output  | 0          | 0          | 0          |   0.0 |  0.00
 Modify  | 0          | 0          | 0          |   0.0 |  0.00
-Other   |            | 0.004394   |            |       |  1.83
+Other   |            | 0.00634    |            |       |  1.79
 
-Nlocal:         899.25 ave         900 max         899 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
-Nghost:         155.25 ave         156 max         155 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
+Nlocal:          899.5 ave         900 max         899 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+Nghost:            156 ave         157 max         155 min
+Histogram: 1 0 0 0 0 2 0 0 0 1
 Neighs:              0 ave           0 max           0 min
 Histogram: 4 0 0 0 0 0 0 0 0 0
-FullNghs:        15589 ave       15600 max       15580 min
-Histogram: 1 0 0 1 1 0 0 0 0 1
+FullNghs:        15601 ave       15614 max       15588 min
+Histogram: 1 1 0 0 0 0 0 0 1 1
 
-Total # of neighbors = 62356
-Ave neighs/atom = 17.335557
+Total # of neighbors = 62404
+Ave neighs/atom = 17.34408
 Neighbor list builds = 0
 Dangerous builds = 0
 

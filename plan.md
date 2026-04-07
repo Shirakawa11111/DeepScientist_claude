@@ -37,10 +37,9 @@
 
 ## 4. Current Blockers
 
-- the new worktree handoff files still need to be synchronized to the non-vacancy route rather than the old `V_B` contract
-- the repaired-pilot contract has not yet been rewritten around the selected `SW-like / antisite` emphasis
-- the one-event surface may still realize a different single defect than the nominal fractions suggest, so a smoke-validation pass is required before the full remote pilot
-- run-launch monitoring and fallback instructions still need to be rewritten in launch-facing wording for the new contract
+- the verified non-vacancy contract still needs its launch-facing fallback and monitoring notes cleaned up for the remote main run
+- the next full repaired pilot still needs a dedicated main-run launch and durable run record
+- the remote main run has not been launched yet, so the paper-facing comparison against both baseline and the failed `V_B` line is still open
 
 ## 5. Concrete Code And Config Touchpoints
 
@@ -61,23 +60,22 @@
 
 ## 6. Next Actions
 
-1. rewrite the repaired-pilot contract around the selected non-vacancy-biased `SW-like / antisite` emphasis on the unchanged one-event surface
-2. refresh launch, fallback, and monitoring notes around that new contract
-3. run one bounded smoke to verify the realized defect identity and metric completeness
-4. launch one full remote repaired pilot on the unchanged baseline surface
-5. record and judge the resulting main experiment before any further route change
+1. keep the smoke-verified `SW_BN_like` one-event contract fixed in the repaired-pilot entrypoint
+2. refresh launch, fallback, and monitoring notes around that verified contract and open the dedicated main-run execution path
+3. launch one full remote repaired pilot on the unchanged baseline surface
+4. record and judge the resulting main experiment against both the accepted baseline and the failed `V_B` child line
+5. decide whether to continue, branch, or analyze from that main-run result
 
 ## 7. Success Criteria
 
 - the active child line `idea-0c4a58f8` has current handoff files that match the selected non-vacancy route
+- the local smoke confirms `event_actual_total = 1` with a realized `SW_BN_like` event on the accepted one-event surface
 - the repaired-pilot launch path stays baseline-comparable on all required metrics
-- the smoke pass confirms which single defect was actually realized under the new contract
 - the full repaired pilot is launched with a clear monitoring path and fallback story
 - the next route choice can be defended as continue, branch, downgrade, or analysis without reviving unsupported impurity or XPFC-primary claims
 
 ## 8. Abandonment Or Downgrade Criteria
 
-- the non-vacancy contract cannot be realized cleanly on the accepted one-event surface
+- the remote main run or a rerun of the same verified contract collapses back to a vacancy-dominant realized defect identity
 - required metrics or comparability break during launch or monitoring
-- the realized defect identity collapses back to a vacancy-dominant event despite the new contract
 - the new repaired pilot again yields only ambiguous or weaker evidence without improving on the failed `V_B` child line

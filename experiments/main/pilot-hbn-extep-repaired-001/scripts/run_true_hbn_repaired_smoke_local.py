@@ -22,8 +22,8 @@ from multiscale_modules.workflow.hbn_extep_backend import (  # noqa: E402
 from multiscale_modules.workflow.hbn_pipeline import HBNWorkflow  # noqa: E402
 
 from repaired_pilot_contract import (  # noqa: E402
-    build_repaired_contract_summary,
-    build_repaired_pilot_config,
+    build_profiled_repaired_contract_summary,
+    build_profiled_repaired_pilot_config,
 )
 
 OUTPUT_ROOT = RUN_ROOT / "outputs" / "local_smoke"
@@ -32,7 +32,7 @@ CASE_DIR = OUTPUT_ROOT / "repaired_pilot_smoke"
 
 def main() -> None:
     CASE_DIR.mkdir(parents=True, exist_ok=True)
-    config = build_repaired_pilot_config(CASE_DIR)
+    config = build_profiled_repaired_pilot_config(CASE_DIR, profile="smoke")
     settings = HBNExTePBackendSettings(
         geometry_builder="true_hbn_supercell_builder",
         match_graphene_reference_extent=False,
@@ -58,7 +58,9 @@ def main() -> None:
         "status_path": result.status_path,
         "workflow_objectives": result.objectives,
         "backend_summary_exists": summary_path.exists(),
-        "contract_summary": build_repaired_contract_summary(),
+        "contract_summary": build_profiled_repaired_contract_summary(
+            profile="smoke",
+        ),
     }
     if summary_path.exists():
         summary = json.loads(summary_path.read_text(encoding="utf-8"))

@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-3b871bc5",
+  "id": "progress-3b871bc5",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:00:27+00:00",
+  "updated_at": "2026-04-07T00:00:27+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "fe30cd8e07fa2a7d7fabad550739ed31337083c0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "message": "脚本层面的第一关已经过了：新的非空位合同在 smoke/main 两个 prepare 路径上都能正常生成配置和摘要，不再是接线状态。下一步我会直接跑一轮本地 smoke，验证实际落成的 defect identity 是不是朝 `SW_BN_like / antisite` 这边走。",
+  "summary": "脚本层面的第一关已经过了：新的非空位合同在 smoke/main 两个 prepare 路径上都能正常生成配置和摘要，不再是接线状态。下一步我会直接跑一轮本地 smoke，验证实际落成的 defect identity 是不是朝 `SW_BN_like / antisite` 这边走。",
+  "summary_preview": "脚本层面的第一关已经过了：新的非空位合同在 smoke/main 两个 prepare 路径上都能正常生成配置和摘要，不再是接线状态。下一步我会直接跑一轮本地 smoke，验证实际落成的 defect identity 是不是朝 `SW_BN_like / antisite` 这边走。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-3b871bc5",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-3b871bc5",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

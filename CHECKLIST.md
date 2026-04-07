@@ -13,7 +13,7 @@
 - [x] route-selection evidence and rejection reasons recorded durably
 - [x] literature neighborhood recovered enough for the next lock-in decision
 - [x] current child line aligned around the non-vacancy repaired-pilot question
-- [ ] non-vacancy one-event contract written as experiment inputs
+- [x] non-vacancy one-event contract written as experiment inputs
 - [ ] launch-facing smoke / fallback / monitoring notes refreshed for the repaired pilot
 - [ ] full run plan written for the repaired pilot
 
@@ -25,18 +25,18 @@
 - [x] dedicated repaired-pilot runner path is already wired to `build_hbn_extended_config`
 - [x] current code path already exposes `p_as` and `p_sw_like` from defect-space config into the workflow/backend
 - [x] `fracture_strength` is already exposed in workflow objectives for the repaired-pilot path
-- [ ] selected non-vacancy contract written into the repaired-pilot config path
-- [ ] bounded local smoke for the non-vacancy contract completed successfully
+- [x] selected non-vacancy contract written into the repaired-pilot config path
+- [x] bounded local smoke for the non-vacancy contract completed successfully
 - [ ] unrelated changes avoided or justified once any further edits begin
 
 ## Pilot / Smoke
 
-- [ ] repaired-pilot smoke command for the new contract executed
-- [ ] durable outputs exist under `outputs/local_smoke/`
-- [ ] metrics / logs are interpretable
-- [ ] comparability still holds
-- [ ] contract realized `event_actual_total = 1`
-- [ ] realized defect identity is verified against the intended `SW-like / antisite` bias
+- [x] repaired-pilot smoke command for the new contract executed
+- [x] durable outputs exist under `outputs/local_smoke/`
+- [x] metrics / logs are interpretable
+- [x] comparability still holds
+- [x] contract realized `event_actual_total = 1`
+- [x] realized defect identity is verified against the intended `SW-like / antisite` bias
 
 ## Main Run
 
@@ -61,6 +61,6 @@
 
 ## Immediate Blockers
 
-- the repaired-pilot contract still needs to be rewritten around the selected non-vacancy emphasis
-- the new contract has not been smoke-validated yet
-- launch-facing fallback and monitoring notes still need cleanup before remote execution
+- launch-facing fallback and monitoring notes still need one last cleanup around the verified `SW_BN_like` contract
+- the full remote repaired pilot has not been launched yet
+- a durable main-run execution path still needs to be opened before paper-facing comparison can continue

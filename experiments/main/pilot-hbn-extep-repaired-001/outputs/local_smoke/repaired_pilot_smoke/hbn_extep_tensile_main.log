@@ -11,10 +11,10 @@ Reading data file ...
   orthogonal box = (-5 -5 -20) to (133.694 78.884091 20)
   2 by 2 by 1 MPI processor grid
   reading atoms ...
-  3597 atoms
+  3598 atoms
   reading velocities ...
-  3597 velocities
-  read_data CPU = 0.015 seconds
+  3598 velocities
+  read_data CPU = 0.013 seconds
 
 pair_style      extep
 pair_coeff      * * BN.extep B N
@@ -36,10 +36,10 @@ Neighbor list info ...
       bin: standard
 Per MPI rank memory allocation (min/avg/max) = 3.428 | 3.428 | 3.428 Mbytes
    Step          Temp          E_pair         E_mol          TotEng         Press     
-         0   0             -23646.718      0             -23646.718      1.1950804    
-Loop time of 1.0105e-06 on 4 procs for 0 steps with 3597 atoms
+         0   0             -23656.453      0             -23656.453      1.6187457    
+Loop time of 7.9175e-07 on 4 procs for 0 steps with 3598 atoms
 
-99.0% CPU use with 4 MPI tasks x no OpenMP threads
+94.7% CPU use with 4 MPI tasks x no OpenMP threads
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
@@ -49,19 +49,19 @@ Neigh   | 0          | 0          | 0          |   0.0 |  0.00
 Comm    | 0          | 0          | 0          |   0.0 |  0.00
 Output  | 0          | 0          | 0          |   0.0 |  0.00
 Modify  | 0          | 0          | 0          |   0.0 |  0.00
-Other   |            | 1.01e-06   |            |       |100.00
+Other   |            | 7.917e-07  |            |       |100.00
 
-Nlocal:         899.25 ave         900 max         899 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
-Nghost:          91.25 ave          92 max          91 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
+Nlocal:          899.5 ave         900 max         899 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+Nghost:             92 ave          93 max          91 min
+Histogram: 1 0 0 0 0 2 0 0 0 1
 Neighs:              0 ave           0 max           0 min
 Histogram: 4 0 0 0 0 0 0 0 0 0
-FullNghs:         2915 ave        2932 max        2896 min
-Histogram: 1 0 0 1 0 0 0 0 1 1
+FullNghs:         3025 ave        3044 max        2999 min
+Histogram: 1 0 0 0 1 0 0 0 1 1
 
-Total # of neighbors = 11660
-Ave neighs/atom = 3.2415902
+Total # of neighbors = 12100
+Ave neighs/atom = 3.3629794
 Neighbor list builds = 0
 Dangerous builds = 0
 variable        xlo0 equal xlo
@@ -71,19 +71,19 @@ variable        pull_margin equal v_lx0*0.02000000+20.0
 variable        xlo1 equal v_xlo0-0.5*v_pull_margin
 variable        xhi1 equal v_xhi0+0.5*v_pull_margin
 change_box      all x final ${xlo1} ${xhi1} boundary f f f
-change_box      all x final -16.2879540655616 ${xhi1} boundary f f f
-change_box      all x final -16.2879540655616 144.981954065562 boundary f f f
+change_box      all x final -16.2876145209961 ${xhi1} boundary f f f
+change_box      all x final -16.2876145209961 144.981614520996 boundary f f f
 Changing box ...
-  orthogonal box = (-16.287954 -5 -20) to (144.98195 78.884091 20)
+  orthogonal box = (-16.287615 -5 -20) to (144.98161 78.884091 20)
 
 variable        edge_width equal 5.000000
 variable        left_end equal bound(all,xmin)+v_edge_width
 variable        right_start equal bound(all,xmax)-v_edge_width
 
 region          left block INF ${left_end} INF INF INF INF units box
-region          left block INF 4.92700188806456 INF INF INF INF units box
+region          left block INF 4.94829463347797 INF INF INF INF units box
 region          right block ${right_start} INF INF INF INF INF units box
-region          right block 123.72240844423 INF INF INF INF INF units box
+region          right block 123.709746733089 INF INF INF INF INF units box
 group           left region left
 149 atoms in group left
 group           right region right
@@ -91,48 +91,48 @@ group           right region right
 group           grips union left right
 298 atoms in group grips
 group           mobile subtract all grips
-3299 atoms in group mobile
+3300 atoms in group mobile
 
 min_style       cg
 minimize        1e-10 1e-10 10000 100000
 Per MPI rank memory allocation (min/avg/max) = 4.614 | 4.614 | 4.614 Mbytes
    Step          Temp          E_pair         E_mol          TotEng         Press     
-         0   0             -23646.718      0             -23646.718      1.0277831    
-         1   0             -23646.718      0             -23646.718      1.0347998    
-Loop time of 0.00147851 on 4 procs for 1 steps with 3597 atoms
+         0   0             -23656.453      0             -23656.453      1.392146     
+        32   0             -23656.499      0             -23656.499      0.93881908   
+Loop time of 0.0316086 on 4 procs for 32 steps with 3598 atoms
 
-99.9% CPU use with 4 MPI tasks x no OpenMP threads
+99.8% CPU use with 4 MPI tasks x no OpenMP threads
 
 Minimization stats:
   Stopping criterion = energy tolerance
   Energy initial, next-to-last, final = 
-     -23646.7183623883  -23646.7183623883  -23646.7183633657
-  Force two-norm initial, final = 0.011256077 0.0087986435
-  Force max component initial, final = 0.00090670888 0.00084488097
-  Final line search alpha, max atom move = 1 0.00084488097
-  Iterations, force evaluations = 1 2
+     -23656.4531025253  -23656.4991017792  -23656.4991040543
+  Force two-norm initial, final = 2.2183876 0.013544953
+  Force max component initial, final = 1.2443241 0.0026267472
+  Final line search alpha, max atom move = 1 0.0026267472
+  Iterations, force evaluations = 32 64
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
 ---------------------------------------------------------------
-Pair    | 0.001409   | 0.0014211  | 0.001437   |   0.0 | 96.12
+Pair    | 0.029775   | 0.030061   | 0.030317   |   0.1 | 95.10
 Neigh   | 0          | 0          | 0          |   0.0 |  0.00
-Comm    | 8.123e-06  | 2.404e-05  | 3.629e-05  |   0.0 |  1.63
+Comm    | 0.00054041 | 0.00079177 | 0.001079   |   0.0 |  2.50
 Output  | 0          | 0          | 0          |   0.0 |  0.00
 Modify  | 0          | 0          | 0          |   0.0 |  0.00
-Other   |            | 3.335e-05  |            |       |  2.26
+Other   |            | 0.0007558  |            |       |  2.39
 
-Nlocal:         899.25 ave         900 max         899 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
-Nghost:          91.25 ave          92 max          91 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
+Nlocal:          899.5 ave         900 max         899 min
+Histogram: 2 0 0 0 0 0 0 0 0 2
+Nghost:             92 ave          93 max          91 min
+Histogram: 1 0 0 0 0 2 0 0 0 1
 Neighs:              0 ave           0 max           0 min
 Histogram: 4 0 0 0 0 0 0 0 0 0
-FullNghs:         2915 ave        2932 max        2896 min
-Histogram: 1 0 0 1 0 0 0 0 1 1
+FullNghs:         3025 ave        3044 max        2999 min
+Histogram: 1 0 0 0 1 0 0 0 1 1
 
-Total # of neighbors = 11660
-Ave neighs/atom = 3.2415902
+Total # of neighbors = 12100
+Ave neighs/atom = 3.3629794
 Neighbor list builds = 0
 Dangerous builds = 0
 
@@ -151,36 +151,36 @@ thermo_modify   flush yes lost warn
 run             1000
 Per MPI rank memory allocation (min/avg/max) = 4.239 | 4.239 | 4.239 Mbytes
    Step          Temp          PotEng         Press     
-         1   4.5856507     -23646.718      5.2421771    
-      1000   4.6026165     -23644.674     -24.999275    
-      1001   4.5734313     -23644.66      -25.055511    
-Loop time of 0.505335 on 4 procs for 1000 steps with 3597 atoms
+        32   4.5857659     -23656.499      5.1474898    
+      1000   4.5950694     -23655.014     -36.42394     
+      1032   4.6286557     -23655.026     -43.059299    
+Loop time of 0.513703 on 4 procs for 1000 steps with 3598 atoms
 
-Performance: 170.976 ns/day, 0.140 hours/ns, 1978.884 timesteps/s, 7.118 Matom-step/s
-99.9% CPU use with 4 MPI tasks x no OpenMP threads
+Performance: 168.191 ns/day, 0.143 hours/ns, 1946.651 timesteps/s, 7.004 Matom-step/s
+99.8% CPU use with 4 MPI tasks x no OpenMP threads
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
 ---------------------------------------------------------------
-Pair    | 0.47068    | 0.4725     | 0.47383    |   0.2 | 93.50
-Neigh   | 0.0012316  | 0.0012437  | 0.001262   |   0.0 |  0.25
-Comm    | 0.0080699  | 0.0094707  | 0.011303   |   1.2 |  1.87
-Output  | 1.2709e-05 | 3.1834e-05 | 8.8792e-05 |   0.0 |  0.01
-Modify  | 0.020003   | 0.020086   | 0.020131   |   0.0 |  3.97
-Other   |            | 0.002006   |            |       |  0.40
+Pair    | 0.4739     | 0.47633    | 0.47737    |   0.2 | 92.73
+Neigh   | 0.0025546  | 0.0026641  | 0.0028116  |   0.2 |  0.52
+Comm    | 0.0113     | 0.012246   | 0.014749   |   1.3 |  2.38
+Output  | 1.6958e-05 | 4.3135e-05 | 0.00011517 |   0.0 |  0.01
+Modify  | 0.020148   | 0.020245   | 0.020353   |   0.1 |  3.94
+Other   |            | 0.002173   |            |       |  0.42
 
-Nlocal:         899.25 ave         900 max         899 min
+Nlocal:          899.5 ave         901 max         899 min
 Histogram: 3 0 0 0 0 0 0 0 0 1
-Nghost:          91.25 ave          92 max          91 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
+Nghost:             92 ave          93 max          91 min
+Histogram: 1 0 0 0 0 2 0 0 0 1
 Neighs:              0 ave           0 max           0 min
 Histogram: 4 0 0 0 0 0 0 0 0 0
-FullNghs:       3362.5 ave        3425 max        3305 min
-Histogram: 1 0 1 0 0 0 1 0 0 1
+FullNghs:         3482 ave        3507 max        3449 min
+Histogram: 1 0 0 0 1 0 0 0 1 1
 
-Total # of neighbors = 13450
-Ave neighs/atom = 3.7392271
-Neighbor list builds = 5
+Total # of neighbors = 13928
+Ave neighs/atom = 3.8710395
+Neighbor list builds = 11
 Dangerous builds = 0
 
 unfix           hold_left
@@ -188,10 +188,10 @@ unfix           hold_right
 run             0
 Per MPI rank memory allocation (min/avg/max) = 3.489 | 3.489 | 3.489 Mbytes
    Step          Temp          PotEng         Press     
-      1001   4.5734313     -23644.66      -25.055511    
-Loop time of 7.1875e-07 on 4 procs for 0 steps with 3597 atoms
+      1032   4.6286557     -23655.026     -43.059299    
+Loop time of 1.094e-06 on 4 procs for 0 steps with 3598 atoms
 
-104.3% CPU use with 4 MPI tasks x no OpenMP threads
+91.4% CPU use with 4 MPI tasks x no OpenMP threads
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
@@ -201,19 +201,19 @@ Neigh   | 0          | 0          | 0          |   0.0 |  0.00
 Comm    | 0          | 0          | 0          |   0.0 |  0.00
 Output  | 0          | 0          | 0          |   0.0 |  0.00
 Modify  | 0          | 0          | 0          |   0.0 |  0.00
-Other   |            | 7.188e-07  |            |       |100.00
+Other   |            | 1.094e-06  |            |       |100.00
 
-Nlocal:         899.25 ave         900 max         899 min
+Nlocal:          899.5 ave         901 max         899 min
 Histogram: 3 0 0 0 0 0 0 0 0 1
-Nghost:          91.25 ave          92 max          91 min
-Histogram: 3 0 0 0 0 0 0 0 0 1
+Nghost:             92 ave          93 max          91 min
+Histogram: 1 0 0 0 0 2 0 0 0 1
 Neighs:              0 ave           0 max           0 min
 Histogram: 4 0 0 0 0 0 0 0 0 0
-FullNghs:         3404 ave        3431 max        3362 min
-Histogram: 1 0 0 0 0 0 1 0 1 1
+FullNghs:       3463.5 ave        3473 max        3444 min
+Histogram: 1 0 0 0 0 0 0 1 0 2
 
-Total # of neighbors = 13616
-Ave neighs/atom = 3.7853767
+Total # of neighbors = 13854
+Ave neighs/atom = 3.8504725
 Neighbor list builds = 0
 Dangerous builds = 0
 reset_timestep  0
@@ -224,9 +224,9 @@ variable        gauge_width0 equal bound(all,ymax)-bound(all,ymin)
 variable        thickness equal 3.330000
 variable        pull_velocity_side equal (v_gauge_length0*0.02000000)/(2*20000*0.001000)
 fix             pull_left left move linear -${pull_velocity_side} 0.0 0.0 units box
-fix             pull_left left move linear -0.059990066066204 0.0 0.0 units box
+fix             pull_left left move linear -0.0599725388155975 0.0 0.0 units box
 fix             pull_right right move linear ${pull_velocity_side} 0.0 0.0 units box
-fix             pull_right right move linear 0.059990066066204 0.0 0.0 units box
+fix             pull_right right move linear 0.0599725388155975 0.0 0.0 units box
 
 compute         force_left left reduce sum fx
 compute         force_right right reduce sum fx

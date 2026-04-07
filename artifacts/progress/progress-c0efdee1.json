@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-c0efdee1",
+  "id": "progress-c0efdee1",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:04:30+00:00",
+  "updated_at": "2026-04-07T00:04:30+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "fe30cd8e07fa2a7d7fabad550739ed31337083c0",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "message": "我先把刚刚这轮 smoke 的结果写回控制面：会把核验通过和剩余阻塞同步到计划/清单/状态文件里，避免下一轮又从旧 blocker 继续。这样之后无论是我还是别的代理接手，都能直接从“已验证 SW_BN_like 路线、待发起远端主跑”继续。",
+  "summary": "我先把刚刚这轮 smoke 的结果写回控制面：会把核验通过和剩余阻塞同步到计划/清单/状态文件里，避免下一轮又从旧 blocker 继续。这样之后无论是我还是别的代理接手，都能直接从“已验证 SW_BN_like 路线、待发起远端主跑”继续。",
+  "summary_preview": "我先把刚刚这轮 smoke 的结果写回控制面：会把核验通过和剩余阻塞同步到计划/清单/状态文件里，避免下一轮又从旧 blocker 继续。这样之后无论是我还是别的代理接手，都能直接从“已验证 SW_BN_like 路线、待发起远端主跑”继续。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-c0efdee1",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-c0efdee1",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

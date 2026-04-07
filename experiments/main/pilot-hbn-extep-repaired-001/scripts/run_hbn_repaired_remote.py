@@ -23,8 +23,8 @@ from multiscale_modules.workflow.hbn_extep_backend import (  # noqa: E402
 from multiscale_modules.workflow.hbn_pipeline import HBNWorkflow  # noqa: E402
 
 from repaired_pilot_contract import (  # noqa: E402
-    build_repaired_contract_summary,
-    build_repaired_pilot_config,
+    build_profiled_repaired_contract_summary,
+    build_profiled_repaired_pilot_config,
 )
 
 RUN_LAYOUTS: dict[str, tuple[str, str]] = {
@@ -72,10 +72,11 @@ def write_driver_summary(
     case_dir: Path,
     extra: dict[str, object] | None = None,
 ) -> None:
+    normalized_profile = normalize_profile(profile)
     output_root.mkdir(parents=True, exist_ok=True)
     payload: dict[str, object] = {
         "mode": mode,
-        "profile": normalize_profile(profile),
+        "profile": normalized_profile,
         "project_root": str(PROJECT_ROOT),
         "run_root": str(RUN_ROOT),
         "output_root": str(output_root),
@@ -84,7 +85,9 @@ def write_driver_summary(
         "wrapper_exists": WRAPPER_PATH.exists(),
         "source_root_exists": SRC_ROOT.exists(),
         "settings": build_settings().__dict__,
-        "contract_summary": build_repaired_contract_summary(),
+        "contract_summary": build_profiled_repaired_contract_summary(
+            profile=normalized_profile,
+        ),
     }
     if extra:
         payload.update(extra)
@@ -104,7 +107,10 @@ def run_prepare(profile: str) -> None:
         output_root=output_root,
         case_dir=case_dir,
         extra={
-            "config_preview": build_repaired_pilot_config(case_dir),
+            "config_preview": build_profiled_repaired_pilot_config(
+                case_dir,
+                profile=normalize_profile(profile),
+            ),
         },
     )
     print(
@@ -126,7 +132,10 @@ def run_remote(mode: str, profile: str) -> None:
     settings = build_settings()
     backend = make_hbn_extep_backend_callback(settings)
     workflow = HBNWorkflow(
-        build_repaired_pilot_config(case_dir),
+        build_profiled_repaired_pilot_config(
+            case_dir,
+            profile=normalize_profile(profile),
+        ),
         backend_callback=backend,
         require_bn_extep=True,
     )

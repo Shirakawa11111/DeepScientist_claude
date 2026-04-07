@@ -279,16 +279,32 @@ def build_hbn_extended_config(
         lattice_param=lattice_param,
         edge_types=edge_types,
     )
+    # The extended space changes the residual single-vacancy budget because
+    # `p_sw_like` also consumes one event on the same one-event surface. Override
+    # the MVP-derived fractions so downstream defect realization uses the full
+    # extended decode rather than silently treating `p_sw_like` as extra mass.
     config["defect_family_parameters"] = {
-        **config["defect_family_parameters"],
+        "vacancy_boron_fraction": decoded.beta_b,
+        "bn_divacancy_fraction": decoded.p_vbn,
+        "antisite_pair_fraction": decoded.p_as,
         "sw_like_fraction": decoded.p_sw_like,
     }
     config["derived_defect_fractions"] = {
-        **config["derived_defect_fractions"],
+        "single_vacancy_fraction": decoded.p_sv,
+        "b_vacancy_fraction": decoded.p_vb,
+        "n_vacancy_fraction": decoded.p_vn,
+        "bn_divacancy_fraction": decoded.p_vbn,
+        "antisite_pair_fraction": decoded.p_as,
         "sw_like_fraction": decoded.p_sw_like,
     }
     config["derived_defect_metrics"] = {
-        **config["derived_defect_metrics"],
+        "rho_evt": decoded.rho_evt,
+        "rho_loss": decoded.rho_loss,
+        "delta_stoich": decoded.delta_stoich,
+        "rho_vb_evt": decoded.rho_vb_evt,
+        "rho_vn_evt": decoded.rho_vn_evt,
+        "rho_vbn_evt": decoded.rho_vbn_evt,
+        "rho_as_evt": decoded.rho_as_evt,
         "rho_sw_like_evt": decoded.rho_sw_like_evt,
     }
     return config
@@ -327,4 +343,3 @@ def decoded_point_to_dict(
     point: HBNMVPDecodedPoint | HBNExtendedDecodedPoint,
 ) -> Dict[str, float]:
     return {key: float(value) for key, value in asdict(point).items()}
-
