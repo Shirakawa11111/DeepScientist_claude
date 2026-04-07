@@ -1,0 +1,57 @@
+{
+  "kind": "report",
+  "schema_version": 1,
+  "artifact_id": "report-5e3a07e6",
+  "id": "report-5e3a07e6",
+  "quest_id": "002",
+  "created_at": "2026-04-07T01:17:31+00:00",
+  "updated_at": "2026-04-07T01:17:31+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-704d84c5",
+  "head_commit": "ca80014fffa9e99608ec86322481d421b69d9015",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-704d84c5",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-704d84c5",
+  "report_type": "paper_outline_candidate",
+  "summary": "Paper outline candidate `outline-007` submitted.",
+  "reason": "Idea-stage outline seed for the newly selected context-conditioned SW_BN_like child line; not yet selected as the paper's final outline.",
+  "flow_type": "paper_outline",
+  "protocol_step": "candidate",
+  "paths": {
+    "outline_json": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-007.json"
+  },
+  "details": {
+    "outline_id": "outline-007",
+    "title": "Context-conditioned SW_BN_like surrogate under the unchanged h-BN baseline contract",
+    "review_result": null
+  },
+  "semantic_key": "report:idea:paper_outline_candidate:candidate:8fda83ecee422e7bddd87949fad0dab56d40706774a394bf9549f62d6e310ecd",
+  "guidance_vm": {
+    "current_anchor": "baseline",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Report saved. Turn it into the next explicit route instead of leaving it as passive context.",
+    "why_now": "A report is most useful when it directly drives the next durable decision.",
+    "complete_when": [
+      "The report informs a route choice or stage transition.",
+      "The next active anchor is clear and durable."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(kind='decision', ...)",
+        "purpose": "Convert the report into a route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "report",
+    "source_artifact_id": "report-5e3a07e6",
+    "related_paths": [
+      "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/paper/outlines/candidates/outline-007.json"
+    ],
+    "stage_status": "ready"
+  }
+}

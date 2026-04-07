@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-a36dbad4",
+  "id": "milestone-a36dbad4",
+  "quest_id": "002",
+  "created_at": "2026-04-07T01:18:11+00:00",
+  "updated_at": "2026-04-07T01:18:11+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-704d84c5",
+  "head_commit": "ca80014fffa9e99608ec86322481d421b69d9015",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-704d84c5",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-704d84c5",
+  "message": "有结果了：这轮 idea 收口已经正式完成，我已经把项目切进新的 child 研究线。新的主判断不是去换大方向，而是继续沿 ExTeP 主线前进，但把 `SW_BN_like` 从泛泛的“体相缺陷校准”收窄成一个有明确上下文约束的 surrogate 对象；同时我也把对应的 paper 种子结构补好了。现在真正的下一步已经很清楚：进入实验准备，先把放置/局域约束逻辑写进后端实现，再做 smoke 和下一轮主跑。",
+  "summary": "有结果了：这轮 idea 收口已经正式完成，我已经把项目切进新的 child 研究线。新的主判断不是去换大方向，而是继续沿 ExTeP 主线前进，但把 `SW_BN_like` 从泛泛的“体相缺陷校准”收窄成一个有明确上下文约束的 surrogate 对象；同时我也把对应的 paper 种子结构补好了。现在真正的下一步已经很清楚：进入实验准备，先把放置/局域约束逻辑写进后端实现，再做 smoke 和下一轮主跑。",
+  "summary_preview": "有结果了：这轮 idea 收口已经正式完成，我已经把项目切进新的 child 研究线。新的主判断不是去换大方向，而是继续沿 ExTeP 主线前进，但把 `SW_BN_like` 从泛泛的“体相缺陷校准”收窄成一个有明确上下文约束的 surrogate 对象；同时我也把对应的 paper 种子结构补好了。现在真正的下一步已经很清楚：进入实验准备，先把放置/局域约束逻辑写进后端实现，再做 smoke 和下一轮主跑。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-a36dbad4",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-a36dbad4",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
