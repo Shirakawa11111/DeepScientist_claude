@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-7fc49581",
+  "id": "progress-7fc49581",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:55:19+00:00",
+  "updated_at": "2026-04-07T00:55:19+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-4f0e4927",
+  "head_commit": "789530a3eaec19167d657d136536dd2052bf2a1b",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "message": "主跑已经正式发出去了：我刚从新的 calibrated `run/*` 工作面启动了 full calibrated pilot，它是接在刚才那次通过的 smoke 后面继续跑的。现在这条线已经不再卡在准备或命名层，接下来我会盯第一轮有效日志和结果回传；如果过程正常，下一次有信息量的更新会是在看到主跑的首批状态落盘之后。",
+  "summary": "主跑已经正式发出去了：我刚从新的 calibrated `run/*` 工作面启动了 full calibrated pilot，它是接在刚才那次通过的 smoke 后面继续跑的。现在这条线已经不再卡在准备或命名层，接下来我会盯第一轮有效日志和结果回传；如果过程正常，下一次有信息量的更新会是在看到主跑的首批状态落盘之后。",
+  "summary_preview": "主跑已经正式发出去了：我刚从新的 calibrated `run/*` 工作面启动了 full calibrated pilot，它是接在刚才那次通过的 smoke 后面继续跑的。现在这条线已经不再卡在准备或命名层，接下来我会盯第一轮有效日志和结果回传；如果过程正常，下一次有信息量的更新会是在看到主跑的首批状态落盘之后。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-7fc49581",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-7fc49581",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
