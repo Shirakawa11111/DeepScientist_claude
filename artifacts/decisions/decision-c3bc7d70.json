@@ -1,0 +1,53 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-c3bc7d70",
+  "id": "decision-c3bc7d70",
+  "quest_id": "002",
+  "created_at": "2026-04-07T01:03:39+00:00",
+  "updated_at": "2026-04-07T01:03:39+00:00",
+  "source": {
+    "kind": "system",
+    "role": "artifact"
+  },
+  "status": "prepared",
+  "branch": "run/run-8b37a2d2",
+  "head_commit": "a66d4e65ca8cc10ae09bab79d08d273236cd1957",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "verdict": "prepared",
+  "action": "prepare_branch",
+  "reason": "Materialized a dedicated main-experiment branch `run/run-8b37a2d2` before durable recording.",
+  "run_id": "run-8b37a2d2",
+  "idea_id": "idea-4f0e4927",
+  "branch_kind": "run",
+  "parent_branch": "idea/002-idea-4f0e4927",
+  "start_point": "idea/002-idea-4f0e4927",
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_mode": "run",
+  "semantic_key": "decision:idea:prepare_branch:prepared:322bcc396c7bc2f5ca3d5009caacf33ccc614e93705a596a658d8d62f3115cd3",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "prepare_branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "Materialized a dedicated main-experiment branch `run/run-8b37a2d2` before durable recording.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-c3bc7d70",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
