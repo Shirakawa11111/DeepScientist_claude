@@ -22,7 +22,7 @@
     "tensile_total_strain": 0.02,
     "tensile_quasistatic_increments": 400,
     "thickness_angstrom": 3.33,
-    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "mpi_ranks": 64,
     "omp_threads": 2,
     "use_omp_package": false,
@@ -61,19 +61,19 @@
     "yhi": 78.8840912984656,
     "zlo": -20.0,
     "zhi": 20.0,
-    "atom_count": 3597.0
+    "atom_count": 3598.0
   },
   "defect_counts": {
     "event_target_total": 1,
     "event_actual_total": 1,
-    "V_B": 1,
+    "V_B": 0,
     "V_N": 0,
     "V_BN": 0,
     "AS_pair": 0,
-    "SW_BN_like": 0,
-    "atoms_removed": 1
+    "SW_BN_like": 1,
+    "atoms_removed": 0
   },
-  "minimized_total_energy_ev": -23646.7183623883,
+  "minimized_total_energy_ev": -23656.1461290783,
   "formation_energy": {
     "method": "symmetric_pristine_reservoir_proxy",
     "cache_key": "4b4413f6758c58a1",
@@ -83,39 +83,39 @@
     "mu_b_ev": -6.577053921922929,
     "mu_n_ev": -6.577053921922929,
     "mu_bn_pair_ev": -13.154107843845859,
-    "removed_b_atoms": 1,
+    "removed_b_atoms": 0,
     "removed_n_atoms": 0,
-    "formation_energy_proxy_ev": 10.944594768476232,
-    "formation_energy_per_event_ev": 10.944594768476232,
-    "reference_case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/tmp/hbn_pristine_reference_cache/4b4413f6758c58a1"
+    "formation_energy_proxy_ev": 8.09388200039757,
+    "formation_energy_per_event_ev": 8.09388200039757,
+    "reference_case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/tmp/hbn_pristine_reference_cache/4b4413f6758c58a1"
   },
-  "defect_centers_file": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main/hbn_defect_centers.txt",
+  "defect_centers_file": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main/hbn_defect_centers.txt",
   "xpfc": {
     "xpfc_enabled": false,
     "structure_used_for_lammps": "hbn_with_defects_and_edges.data"
   },
-  "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+  "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
   "minimize_runtime": {
-    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "requested_mpi_ranks": 64,
     "fallback_used": false,
-    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "actual_mpi_ranks": 64
   },
   "tensile_runtime": {
-    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "requested_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "requested_mpi_ranks": 64,
     "fallback_used": false,
-    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "actual_lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "actual_mpi_ranks": 64
   },
   "minimize_returncode": 0,
   "tensile_returncode": 0,
   "objectives": {
-    "youngs_modulus": 728.8114184146341,
+    "youngs_modulus": 734.4140203001876,
     "bending_rigidity": 0.0,
-    "toughness": 0.1616016708375,
-    "fracture_strength": 15.589735
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
   },
   "notes": [
     "bending_rigidity is currently a placeholder value 0.0 in the ExTeP backend",

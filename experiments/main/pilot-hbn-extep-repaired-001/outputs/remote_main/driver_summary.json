@@ -1,11 +1,11 @@
 {
-  "mode": "prepare",
+  "mode": "main",
   "profile": "main",
-  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
-  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001",
-  "output_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main",
-  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
-  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002",
+  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001",
+  "output_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main",
+  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
+  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
   "wrapper_exists": true,
   "source_root_exists": true,
   "settings": {
@@ -31,7 +31,7 @@
     "tensile_total_strain": 0.02,
     "tensile_quasistatic_increments": 400,
     "thickness_angstrom": 3.33,
-    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
     "mpi_ranks": 64,
     "omp_threads": 2,
     "use_omp_package": false,
@@ -104,53 +104,29 @@
     },
     "single_event_note": "With event_target_total ~= 1, p_sw_like=0.30 and p_as=0.25 keep non-vacancy events dominant over the residual single-vacancy fractions (V_B=0.225, V_N=0.225), so largest-remainder counting should prefer a single SW_BN_like event on the accepted surface."
   },
-  "config_preview": {
-    "material": "h-BN",
-    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
-    "cell_numbers": [
-      30,
-      30
-    ],
-    "defect_event_density_range": [
-      0.0005558643690939411,
-      0.0005558643690939411
-    ],
-    "defect_family_parameters": {
-      "vacancy_boron_fraction": 0.5,
-      "bn_divacancy_fraction": 0.0,
-      "antisite_pair_fraction": 0.25,
-      "sw_like_fraction": 0.3
-    },
-    "derived_defect_fractions": {
-      "single_vacancy_fraction": 0.75,
-      "b_vacancy_fraction": 0.375,
-      "n_vacancy_fraction": 0.375,
-      "bn_divacancy_fraction": 0.0,
-      "antisite_pair_fraction": 0.25,
-      "sw_like_fraction": 0.3
-    },
-    "derived_defect_metrics": {
-      "rho_evt": 0.0005558643690939411,
-      "rho_loss": 0.0002084491384102279,
-      "delta_stoich": 0.0,
-      "rho_vb_evt": 0.0002084491384102279,
-      "rho_vn_evt": 0.0002084491384102279,
-      "rho_vbn_evt": 0.0,
-      "rho_as_evt": 0.00013896609227348526,
-      "rho_sw_like_evt": 0.0001667593107281823
-    },
-    "edge_types": {},
-    "defect_site_policy": {
-      "single_vacancy_mode": "paired_center_gauge",
-      "pair_event_mode": "paired_center_gauge",
-      "x_fraction_range": [
-        0.35,
-        0.65
-      ],
-      "y_fraction_range": [
-        0.25,
-        0.75
-      ]
-    }
+  "workflow_success": true,
+  "status_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main/workflow_status.json",
+  "workflow_objectives": {
+    "youngs_modulus": 734.4140203001876,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
+  },
+  "backend_summary_exists": true,
+  "defect_counts": {
+    "event_target_total": 1,
+    "event_actual_total": 1,
+    "V_B": 0,
+    "V_N": 0,
+    "V_BN": 0,
+    "AS_pair": 0,
+    "SW_BN_like": 1,
+    "atoms_removed": 0
+  },
+  "backend_objectives": {
+    "youngs_modulus": 734.4140203001876,
+    "bending_rigidity": 0.0,
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
   }
 }

@@ -1,14 +1,14 @@
 {
   "material": "h-BN",
-  "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
+  "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-001/outputs/remote_main/repaired_pilot_main",
   "backend_connected": true,
-  "canonical_bn_extep": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/src/lammps_scripts/BN.extep",
+  "canonical_bn_extep": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/src/lammps_scripts/BN.extep",
   "canonical_bn_extep_present": true,
   "state": "backend_completed",
   "objectives": {
-    "youngs_modulus": 728.8114184146341,
+    "youngs_modulus": 734.4140203001876,
     "bending_rigidity": 0.0,
-    "toughness": 0.1616016708375,
-    "fracture_strength": 15.589735
+    "toughness": 0.16539694775,
+    "fracture_strength": 15.557662
   }
 }
