@@ -1189,5 +1189,137 @@
       }
     ],
     "extra_metric_ids": []
-  }
+  },
+  "connector_metric_charts": [
+    {
+      "metric_id": "youngs_modulus_gpa",
+      "label": "Youngs Modulus GPA",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/youngs-modulus-gpa-timeline.png",
+      "baseline_value": 728.8887494071296,
+      "latest_value": 734.4140203001876,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "fracture_strength_gpa",
+      "label": "Fracture Strength GPA",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/fracture-strength-gpa-timeline.png",
+      "baseline_value": 16.276708,
+      "latest_value": 15.557662,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "toughness_gj_m3",
+      "label": "Toughness GJ M3",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/toughness-gj-m3-timeline.png",
+      "baseline_value": 0.165273999945,
+      "latest_value": 0.16539694775,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "formation_energy_proxy_ev",
+      "label": "Formation Energy Proxy EV",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/formation-energy-proxy-ev-timeline.png",
+      "baseline_value": 8.09387403619985,
+      "latest_value": 8.09388200039757,
+      "point_count": 4,
+      "direction": "minimize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "formation_energy_per_event_ev",
+      "label": "Formation Energy PER Event EV",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/formation-energy-per-event-ev-timeline.png",
+      "baseline_value": 8.09387403619985,
+      "latest_value": 8.09388200039757,
+      "point_count": 4,
+      "direction": "minimize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "event_actual_total",
+      "label": "Event Actual Total",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/event-actual-total-timeline.png",
+      "baseline_value": 1.0,
+      "latest_value": 1.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "input_atoms",
+      "label": "Input Atoms",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/input-atoms-timeline.png",
+      "baseline_value": 3598.0,
+      "latest_value": 3598.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "input_b",
+      "label": "Input B",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/input-b-timeline.png",
+      "baseline_value": 1799.0,
+      "latest_value": 1799.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "input_n",
+      "label": "Input N",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/input-n-timeline.png",
+      "baseline_value": 1799.0,
+      "latest_value": 1799.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "minimized_atoms",
+      "label": "Minimized Atoms",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/minimized-atoms-timeline.png",
+      "baseline_value": 3598.0,
+      "latest_value": 3598.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "minimized_b",
+      "label": "Minimized B",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/minimized-b-timeline.png",
+      "baseline_value": 1799.0,
+      "latest_value": 1799.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "minimized_n",
+      "label": "Minimized N",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/minimized-n-timeline.png",
+      "baseline_value": 1799.0,
+      "latest_value": 1799.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    },
+    {
+      "metric_id": "is_valid",
+      "label": "IS Valid",
+      "path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/connector-charts/is-valid-timeline.png",
+      "baseline_value": 1.0,
+      "latest_value": 1.0,
+      "point_count": 4,
+      "direction": "maximize",
+      "style": "branded"
+    }
+  ]
 }
