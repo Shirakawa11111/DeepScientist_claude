@@ -1,34 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="704" viewBox="0 0 1200 704">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1056" viewBox="0 0 1200 1056">
 <rect width="100%" height="100%" fill="#f8fafc" />
-<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: idea/002-idea-ea0c4628  head: 1c1442819a8d145154934b06015120ecab09d512</text>
-<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 1c14428 (HEAD -&gt; idea/002-idea-ea0c4628) scout: add defect dynamics and bridge papers</text>
-<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* 922cf02 idea: sync post-pilot status and scout literature gaps</text>
-<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">* f0ba620 artifact: report report-923d80b0</text>
-<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">* 154c50d artifact: milestone milestone-d85a5152</text>
-<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">| * 4baf72d (run/pilot-hbn-extep-defectspace-001) run: idea run-d5220478</text>
-<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">|/  </text>
-<text x="24" y="162" font-family="monospace" font-size="14" fill="#334155">* bf2d9fd artifact: milestone milestone-e56cd2c9</text>
-<text x="24" y="184" font-family="monospace" font-size="14" fill="#334155">* 1f142a4 experiment: record main pilot-hbn-extep-defectspace-001</text>
-<text x="24" y="206" font-family="monospace" font-size="14" fill="#334155">* 33a8d6b artifact: milestone milestone-f7f64423</text>
-<text x="24" y="228" font-family="monospace" font-size="14" fill="#334155">| * 92c3c60 (idea/002-idea-9b37276b) run: idea run-0d53fdc3</text>
-<text x="24" y="250" font-family="monospace" font-size="14" fill="#334155">| * ec34f6f artifact: decision decision-88f27828</text>
-<text x="24" y="272" font-family="monospace" font-size="14" fill="#334155">| * 6bc5e49 artifact: report report-4e3dc3b9</text>
-<text x="24" y="294" font-family="monospace" font-size="14" fill="#334155">|/  </text>
-<text x="24" y="316" font-family="monospace" font-size="14" fill="#334155">* 7252bae artifact: milestone milestone-921e1e67</text>
-<text x="24" y="338" font-family="monospace" font-size="14" fill="#334155">| * 3d23cfa (main) run: idea run-251f24bb</text>
-<text x="24" y="360" font-family="monospace" font-size="14" fill="#334155">| * 6d414ef artifact: decision decision-b5aaa7d1</text>
-<text x="24" y="382" font-family="monospace" font-size="14" fill="#334155">|/  </text>
-<text x="24" y="404" font-family="monospace" font-size="14" fill="#334155">* 52c0d70 run: baseline run-625bbf8c</text>
-<text x="24" y="426" font-family="monospace" font-size="14" fill="#334155">* 50f3548 artifact: milestone milestone-371dc668</text>
-<text x="24" y="448" font-family="monospace" font-size="14" fill="#334155">* 0479370 artifact: baseline baseline-9452feb3</text>
-<text x="24" y="470" font-family="monospace" font-size="14" fill="#334155">* 2c8b9d7 run: baseline run-e5464851</text>
-<text x="24" y="492" font-family="monospace" font-size="14" fill="#334155">* a20d037 artifact: milestone milestone-56f5f5f8</text>
-<text x="24" y="514" font-family="monospace" font-size="14" fill="#334155">* ce99aef artifact: baseline baseline-d7c4505e</text>
-<text x="24" y="536" font-family="monospace" font-size="14" fill="#334155">* 3ab48e7 run: baseline run-0f1abab4</text>
-<text x="24" y="558" font-family="monospace" font-size="14" fill="#334155">* b4ae856 artifact: milestone milestone-e68f64cf</text>
-<text x="24" y="580" font-family="monospace" font-size="14" fill="#334155">* 821ec05 artifact: decision decision-eea3b7a3</text>
-<text x="24" y="602" font-family="monospace" font-size="14" fill="#334155">* 5ff519f artifact: baseline baseline-f210935f</text>
-<text x="24" y="624" font-family="monospace" font-size="14" fill="#334155">* eb952a2 artifact: milestone milestone-96dbdea7</text>
-<text x="24" y="646" font-family="monospace" font-size="14" fill="#334155">* e20864e artifact: decision decision-495a7824</text>
-<text x="24" y="668" font-family="monospace" font-size="14" fill="#334155">* f8f3996 quest: initialize 002</text>
+<text x="24" y="18" font-family="sans-serif" font-size="12" fill="#64748b">branch: run/run-8b37a2d2  head: 742770d65c2e2c00d6cad563de77a859b7e24ea1</text>
+<text x="24" y="30" font-family="monospace" font-size="14" fill="#334155">* 742770d (HEAD -&gt; run/run-8b37a2d2) experiment: align context-conditioned swbnlike prep controls</text>
+<text x="24" y="52" font-family="monospace" font-size="14" fill="#334155">* 8e89c68 artifact: decision decision-bdd06d90</text>
+<text x="24" y="74" font-family="monospace" font-size="14" fill="#334155">| * c43445f (idea/002-idea-704d84c5) artifact: milestone milestone-a36dbad4</text>
+<text x="24" y="96" font-family="monospace" font-size="14" fill="#334155">|/  </text>
+<text x="24" y="118" font-family="monospace" font-size="14" fill="#334155">* ca80014 run: idea run-fb90de1f</text>
+<text x="24" y="140" font-family="monospace" font-size="14" fill="#334155">* 0a6442d artifact: milestone milestone-942103a9</text>
+<text x="24" y="162" font-family="monospace" font-size="14" fill="#334155">* 2d5397e experiment: record main run-8b37a2d2</text>
+<text x="24" y="184" font-family="monospace" font-size="14" fill="#334155">* f658f26 artifact: decision decision-1edf8d4c</text>
+<text x="24" y="206" font-family="monospace" font-size="14" fill="#334155">* a66d4e6 (idea/002-idea-4f0e4927) artifact: milestone milestone-e7551d6a</text>
+<text x="24" y="228" font-family="monospace" font-size="14" fill="#334155">* 789530a artifact: milestone milestone-8b855cec</text>
+<text x="24" y="250" font-family="monospace" font-size="14" fill="#334155">* 07a2a2a (run/pilot-hbn-extep-swbnlike-calibrated-main-001) artifact: milestone milestone-5afa2338</text>
+<text x="24" y="272" font-family="monospace" font-size="14" fill="#334155">* 5beb6aa idea: prep fracture-aware swbnlike calibration line</text>
+<text x="24" y="294" font-family="monospace" font-size="14" fill="#334155">| * 1c4eb75 (run/pilot-hbn-extep-repaired-main-002) run: idea run-8b37a2d2</text>
+<text x="24" y="316" font-family="monospace" font-size="14" fill="#334155">| * ed64ee5 artifact: milestone milestone-34ca9abb</text>
+<text x="24" y="338" font-family="monospace" font-size="14" fill="#334155">| * cabcae8 artifact: milestone milestone-2a674ff3</text>
+<text x="24" y="360" font-family="monospace" font-size="14" fill="#334155">| * 094628f experiment: record main pilot-hbn-extep-repaired-main-002</text>
+<text x="24" y="382" font-family="monospace" font-size="14" fill="#334155">| | * 6ce194c (idea/002-idea-0c4a58f8) run: idea run-c83e48ab</text>
+<text x="24" y="404" font-family="monospace" font-size="14" fill="#334155">| | * 4717f5e artifact: decision decision-b736d477</text>
+<text x="24" y="426" font-family="monospace" font-size="14" fill="#334155">| |/  </text>
+<text x="24" y="448" font-family="monospace" font-size="14" fill="#334155">|/|   </text>
+<text x="24" y="470" font-family="monospace" font-size="14" fill="#334155">* | dac8c56 run: idea run-19481663</text>
+<text x="24" y="492" font-family="monospace" font-size="14" fill="#334155">* | 5f2b85e artifact: decision decision-0d55723a</text>
+<text x="24" y="514" font-family="monospace" font-size="14" fill="#334155">* | 79e621e artifact: decision decision-6c2c49bd</text>
+<text x="24" y="536" font-family="monospace" font-size="14" fill="#334155">|/  </text>
+<text x="24" y="558" font-family="monospace" font-size="14" fill="#334155">* 9eb59ed experiment: add repaired pilot launch control note</text>
+<text x="24" y="580" font-family="monospace" font-size="14" fill="#334155">* 06efc0b artifact: decision decision-617429ae</text>
+<text x="24" y="602" font-family="monospace" font-size="14" fill="#334155">* 41018a8 run: idea run-b68a35d0</text>
+<text x="24" y="624" font-family="monospace" font-size="14" fill="#334155">* e7afecf artifact: milestone milestone-b0868ee0</text>
+<text x="24" y="646" font-family="monospace" font-size="14" fill="#334155">* fe30cd8 artifact: decision decision-9c80a49f</text>
+<text x="24" y="668" font-family="monospace" font-size="14" fill="#334155">* 16fb566 artifact: milestone milestone-93c31bab</text>
+<text x="24" y="690" font-family="monospace" font-size="14" fill="#334155">* 4021c14 artifact: milestone milestone-fdeab1a1</text>
+<text x="24" y="712" font-family="monospace" font-size="14" fill="#334155">* 4f517a0 idea: select non-vacancy repaired-pilot alternative</text>
+<text x="24" y="734" font-family="monospace" font-size="14" fill="#334155">| * a8b1b85 (run/pilot-hbn-extep-repaired-main-001) run: idea run-d0bb1ebf</text>
+<text x="24" y="756" font-family="monospace" font-size="14" fill="#334155">| * 5d9c3db artifact: decision decision-dd381f75</text>
+<text x="24" y="778" font-family="monospace" font-size="14" fill="#334155">|/  </text>
+<text x="24" y="800" font-family="monospace" font-size="14" fill="#334155">* 3dbd32c artifact: milestone milestone-ca0ceb2b</text>
+<text x="24" y="822" font-family="monospace" font-size="14" fill="#334155">* 91d2a5d artifact: milestone milestone-5e579d23</text>
+<text x="24" y="844" font-family="monospace" font-size="14" fill="#334155">* 67e19d2 experiment: record main pilot-hbn-extep-repaired-main-001</text>
+<text x="24" y="866" font-family="monospace" font-size="14" fill="#334155">| * b048df7 (idea/002-idea-675c4b98) run: idea run-c7187ab2</text>
+<text x="24" y="888" font-family="monospace" font-size="14" fill="#334155">| * 2cd4fea artifact: decision decision-5c76ff7d</text>
+<text x="24" y="910" font-family="monospace" font-size="14" fill="#334155">| * 2d92e10 artifact: report report-040bf210</text>
+<text x="24" y="932" font-family="monospace" font-size="14" fill="#334155">|/  </text>
+<text x="24" y="954" font-family="monospace" font-size="14" fill="#334155">* ef555f5 artifact: milestone milestone-6645cb2b</text>
+<text x="24" y="976" font-family="monospace" font-size="14" fill="#334155">* 09bc239 artifact: decision decision-bbc35712</text>
+<text x="24" y="998" font-family="monospace" font-size="14" fill="#334155">* 8652734 run: idea run-ce3d97da</text>
+<text x="24" y="1020" font-family="monospace" font-size="14" fill="#334155">* c0c17b9 artifact: milestone milestone-3b3d8d28</text>
 </svg>
