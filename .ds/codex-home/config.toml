@@ -1,4 +1,4 @@
-model = "gpt-5.4"
+model = "gpt-5.3-codex-spark"
 model_reasoning_effort = "xhigh"
 model_context_window = 1050000
 model_auto_compact_token_limit = 1000000
@@ -50,18 +50,18 @@ multi_agent = true
 # BEGIN DEEPSCIENTIST BUILTINS
 [mcp_servers.memory]
 transport = "stdio"
-command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/runtime/python-env/bin/python"
 args = ["-m", "deepscientist.mcp.server", "--namespace", "memory"]
 tool_timeout_sec = 180000
 
 [mcp_servers.memory.env]
-DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
-DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
 DS_QUEST_ID = "002"
-DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/quests/002"
 DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-704d84c5"
-DS_RUN_ID = "run-9e70e297"
-DS_WORKER_ID = "run-9e70e297"
+DS_RUN_ID = "run-e49e6980"
+DS_WORKER_ID = "run-e49e6980"
 DS_ACTIVE_ANCHOR = "idea"
 DS_CONVERSATION_ID = "quest:002"
 DS_AGENT_ROLE = "pi"
@@ -84,18 +84,18 @@ approval_mode = "approve"
 
 [mcp_servers.artifact]
 transport = "stdio"
-command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/runtime/python-env/bin/python"
 args = ["-m", "deepscientist.mcp.server", "--namespace", "artifact"]
 tool_timeout_sec = 180000
 
 [mcp_servers.artifact.env]
-DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
-DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
 DS_QUEST_ID = "002"
-DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/quests/002"
 DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-704d84c5"
-DS_RUN_ID = "run-9e70e297"
-DS_WORKER_ID = "run-9e70e297"
+DS_RUN_ID = "run-e49e6980"
+DS_WORKER_ID = "run-e49e6980"
 DS_ACTIVE_ANCHOR = "idea"
 DS_CONVERSATION_ID = "quest:002"
 DS_AGENT_ROLE = "pi"
@@ -193,18 +193,18 @@ approval_mode = "approve"
 
 [mcp_servers.bash_exec]
 transport = "stdio"
-command = "/Users/bojingkai/Desktop/Oxford/DeepScientist/runtime/python-env/bin/python"
+command = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/runtime/python-env/bin/python"
 args = ["-m", "deepscientist.mcp.server", "--namespace", "bash_exec"]
 tool_timeout_sec = 180000
 
 [mcp_servers.bash_exec.env]
-DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
-DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist"
+DEEPSCIENTIST_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
+DS_HOME = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test"
 DS_QUEST_ID = "002"
-DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002"
+DS_QUEST_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist-claude-lab/homes/claude-test/quests/002"
 DS_WORKTREE_ROOT = "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-704d84c5"
-DS_RUN_ID = "run-9e70e297"
-DS_WORKER_ID = "run-9e70e297"
+DS_RUN_ID = "run-e49e6980"
+DS_WORKER_ID = "run-e49e6980"
 DS_ACTIVE_ANCHOR = "idea"
 DS_CONVERSATION_ID = "quest:002"
 DS_AGENT_ROLE = "pi"

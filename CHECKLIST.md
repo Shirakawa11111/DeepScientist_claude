@@ -13,7 +13,7 @@
 - [x] latest valid-but-no-new-signal run and this-pass route decision recorded durably
 - [x] literature delta for the resumed idea pass written down
 - [x] the branch is explicitly narrowed to a context-conditioned `SW_BN_like` surrogate rather than a generic pristine-bulk calibration story
-- [ ] minimal code-change map written for local-context placement and realization logic
+- [x] minimal code-change map written for local-context placement and realization logic
 - [ ] smoke path and full-run path renamed around the new context-conditioned target
 
 ## Implementation Prep
@@ -42,6 +42,8 @@
 - [ ] monitoring cadence started
 - [ ] runtime deviations reflected back into `plan.md`
 
+Note: local smoke execution is currently blocked by missing `numpy` in this runtime; resume this step after the execution environment is restored.
+
 ## Validation
 
 - [ ] outputs exist for the context-conditioned main run
@@ -58,5 +60,4 @@
 
 ## Immediate Blockers
 
-- the context-conditioned code-change map is not yet written
 - the dedicated `run/*` branch for the next context-conditioned main run is not yet open

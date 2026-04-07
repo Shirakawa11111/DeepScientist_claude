@@ -16,6 +16,7 @@ Current stage: `experiment-prep` for `idea-704d84c5`.
 - Current blockers:
   - the backend realization layer still lacks the explicit local-context placement logic required by the new idea
   - a dedicated `run/*` branch for the next context-conditioned main run has not been opened yet
+  - local smoke validation is currently blocked in this environment because `numpy` is unavailable in the active Python runtime
   - the code-change map, smoke command, and run naming still need to be aligned to the new child line
 - Literature state:
   - the authoritative quest-level survey already covers the user-required ~`30` directly usable papers
