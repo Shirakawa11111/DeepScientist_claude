@@ -2,81 +2,78 @@
 
 ## 1. Objective
 
-- move the selected alternative child idea `idea-0c4a58f8` from route selection into experiment-prep
-- preserve the accepted h-BN baseline contract while replacing the failed categorical one-event `V_B` contract with a non-vacancy-biased repaired-pilot contract on the same one-event surface
+- close `idea-0c4a58f8` as a completed non-vacancy proof round instead of leaving it in stale experiment-prep mode
+- convert the mixed-valid `SW_BN_like` main result into one new child idea that targets the remaining fracture-strength gap without breaking the accepted baseline comparison contract
 
 ## 2. Current Best-Supported Route
 
 - incumbent:
-  - continue the ExTeP h-BN line on the active child branch `idea-0c4a58f8`
-  - keep the dedicated repaired-pilot scripts and the unchanged `sw_bn_like_single` comparison surface
-  - launch the next main run as a one-event non-vacancy-biased repaired pilot that emphasizes `SW-like` and `antisite` controls and suppresses vacancy/divacancy load
+  - create a `continue_line` child from `run/pilot-hbn-extep-repaired-main-002`
+  - keep ExTeP as the main executable path and keep the accepted `sw_bn_like_single` comparison surface unchanged
+  - narrow the next round from broad "non-vacancy vs vacancy" routing to fracture-aware calibration of the `SW_BN_like` seed itself
+  - focus the next branch on h-BN-specific bond-rotation geometry, placement sensitivity, and paper-facing caveats around the current proof-of-concept seed
 - kept alive but not primary:
-  - the earlier broader defect-space line as the evidence anchor that showed mild upside, but not as a loose multi-event claim surface
-  - XPFC bridge as an auxiliary route
-  - a future impurity-aware or true-kinetics extension as a later branch rather than the next main step
+  - a diagnostic analysis package on the current run if the next branch later needs support for the fracture-strength gap
+  - an impurity-aware or charge-state-aware branch if the calibrated `SW_BN_like` line still cannot recover headline mechanics
+  - XPFC / PFC as an auxiliary bridge rather than the next main claim
 - rejected for now:
-  - continuing the categorical `V_B` line with tighter tuning
-  - immediately relaxing the accepted one-event comparison surface into a broad multi-event search
+  - reopening vacancy-heavy routing after the non-vacancy run already repaired most of the previous failure pattern
   - an immediate XPFC-primary pivot
+  - writing directly from the current mixed-valid result without one more direction-tightening pass
 
 ## 3. Strongest Evidence
 
-- confirmed baseline `hbn-local-poc-20260406` / `sw_bn_like_single`
-- earlier broader defect-space pilot delivered the strongest measured positive signal so far: a modest modulus gain over baseline
-- the latest center-gauged categorical `V_B` run is a clean negative result versus baseline on fracture strength, toughness, and formation-energy proxies, with only flat modulus
-- the authoritative quest-level survey already covers the user-required `~30` directly usable papers
-- the literature survey consistently warns that vacancy-heavy h-BN defects weaken mechanics and keeps PFC-to-MD style bridges scientifically alive only as auxiliary support
-- the current repo can already represent:
-  - total event density `rho_evt`
-  - B/N split `beta_b`
-  - pair fractions `p_vbn` and `p_as`
-  - optional `p_sw_like`
-  - site-policy knobs and fixed tensile protocol settings
-- the current repo still does not expose impurity-aware chemistry, true charge-state activation, or species-aware XPFC inverse mapping, so those remain limitations rather than this round's executable claim
+- accepted baseline `hbn-local-poc-20260406` / `sw_bn_like_single` remains unchanged, with `fracture_strength_gpa = 16.276708`
+- the latest main run `pilot-hbn-extep-repaired-main-002` completed cleanly and comparably with:
+  - `youngs_modulus_gpa = 734.4140` vs baseline `728.8887` (`+5.5253`)
+  - `fracture_strength_gpa = 15.5577` vs baseline `16.2767` (`-0.7190`)
+  - slight toughness improvement and effectively flat formation energy
+- the realized defect stayed on the intended surface with `event_actual_total = 1` and `SW_BN_like = 1`, so the non-vacancy family choice is no longer the main unresolved question
+- durable backend notes still describe the current `SW_BN_like` construction as a minimal bond-rotation-like proof-of-concept seed rather than a calibrated h-BN defect model
+- targeted literature recheck now points in the same direction:
+  - h-BN fracture is orientation- and crack-path-sensitive rather than a single scalar defect-family story
+  - Stone-Wales-like motifs in h-BN are plausible near strained or grain-boundary environments but carry high formation energy and need placement-aware interpretation
+  - impurity-sensitive defect chemistry remains scientifically relevant but is not yet executable in the current repo
 
 ## 4. Current Blockers
 
-- a dedicated `run/*` child branch for the next full repaired pilot still needs to be materialized from `idea-0c4a58f8`
-- the remote main run has not been launched yet, so there is still no durable main-run record on the verified `SW_BN_like` contract
-- the paper-facing comparison against both baseline and the failed `V_B` line is still open until that remote main run finishes cleanly
+- current branch control files still describe an unlaunched repaired pilot instead of a completed mixed-valid main result
+- no child idea has yet been submitted that turns the new mixed-valid run into the next measurable direction
+- the remaining headline weakness is still under-explained because the current `SW_BN_like` geometry and placement are only proof-of-concept
 
 ## 5. Concrete Code And Config Touchpoints
 
-- active code workspace:
-  - use the current worktree `src/` tree as authoritative for experiment prep
-- defect-mix config emission:
-  - `src/optimization/hbn_defect_space.py`
-- workflow-side config normalization:
-  - `src/multiscale_modules/workflow/hbn_pipeline.py`
-- backend-side defect realization:
+- defect realization and geometry rules:
   - `src/multiscale_modules/workflow/hbn_extep_backend.py`
-- dedicated repaired-pilot path:
+- defect-space config emission:
+  - `src/optimization/hbn_defect_space.py`
+- repaired-pilot contract and launcher:
   - `experiments/main/pilot-hbn-extep-repaired-001/scripts/repaired_pilot_contract.py`
   - `experiments/main/pilot-hbn-extep-repaired-001/scripts/run_hbn_repaired_remote.py`
-- prior evidence anchors:
-  - `experiments/main/pilot-hbn-extep-repaired-main-001/RUN.md`
+- strongest measured evidence:
+  - `../pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RUN.md`
+  - `../pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RESULT.json`
+- literature anchor for this route pass:
   - `artifacts/idea/literature_survey.md`
 
 ## 6. Next Actions
 
-1. keep the smoke-verified `SW_BN_like` one-event contract fixed in the repaired-pilot entrypoint and launch notes
-2. materialize the dedicated `run/*` main-run execution path for `pilot-hbn-extep-repaired-main-002`
-3. launch one full remote repaired pilot on the unchanged baseline surface
-4. monitor the managed run until `workflow_status.json` and `backend_summary.json` exist or a concrete failure appears
-5. record and judge the resulting main experiment against both the accepted baseline and the failed `V_B` child line
-6. decide whether to continue, branch, or analyze from that main-run result
+1. update the current branch survey and status files so they match the completed `SW_BN_like` main result
+2. submit one new `continue_line` child idea from `run/pilot-hbn-extep-repaired-main-002`
+3. hand off that child idea into `experiment` with a calibration-first contract:
+   - keep the baseline surface fixed
+   - calibrate `SW_BN_like` geometry / placement before widening defect chemistry
+   - require the next run to improve or at least explain the fracture-strength gap
 
 ## 7. Success Criteria
 
-- the active child line `idea-0c4a58f8` has current handoff files that match the selected non-vacancy route
-- the local smoke confirms `event_actual_total = 1` with a realized `SW_BN_like` event on the accepted one-event surface
-- the repaired-pilot launch path stays baseline-comparable on all required metrics
-- the full repaired pilot is launched with a clear monitoring path and fallback story
-- the next route choice can be defended as continue, branch, downgrade, or analysis without reviving unsupported impurity or XPFC-primary claims
+- the current branch no longer claims that the repaired pilot is still unlaunched
+- the survey explicitly records reused coverage, this-pass additions, and still-missing overlaps for the resumed idea pass
+- one new child idea exists with a clear `continue_line` rationale from the mixed-valid non-vacancy run
+- the next experiment handoff is specific enough that a later agent can implement it without reopening broad route selection
 
 ## 8. Abandonment Or Downgrade Criteria
 
-- the remote main run or a rerun of the same verified contract collapses back to a vacancy-dominant realized defect identity
-- required metrics or comparability break during launch or monitoring
-- the new repaired pilot again yields only ambiguous or weaker evidence without improving on the failed `V_B` child line
+- if the literature or durable code evidence shows that a calibrated `SW_BN_like` continuation would still be scientifically weaker than an impurity-aware or XPFC-assisted alternative
+- if the next branch would require a new dataset, broken comparability, or chemistry mechanisms the repo cannot execute honestly
+- if the fracture-strength gap can only be explained as a fundamental limitation of the current proof-of-concept seed rather than a calibratable modeling choice

@@ -138,3 +138,58 @@ Representative reused papers from the completed quest-level survey include:
 - the user-requested `~30` paper neighborhood remains satisfied through the authoritative quest-level survey plus this narrow overlap recheck
 - `idea-675c4b98` is the final idea-stage child for this round
 - do not open another idea branch unless the full repaired pilot breaks comparability, invalidates the center-gauged categorical contract, or produces new evidence that clearly weakens the line
+
+## Resumed Idea Pass Delta After `pilot-hbn-extep-repaired-main-002`
+
+### Reused prior survey coverage
+
+- the quest-level survey still provides the paper-floor coverage requested by the user, including h-BN mechanics, vacancy / impurity chemistry, grain boundaries, and PFC / XPFC bridge papers
+- the current resumed pass therefore reuses that broad coverage instead of reopening another full 30-paper discovery loop
+
+### Newly added papers or comparisons from this pass
+
+1. `Nature 2021` - *Intrinsic toughening and stable crack propagation in hexagonal boron nitride*
+   - why it matters now:
+     - shows that monolayer h-BN fracture is sensitive to crack deflection, branching, and edge asymmetry rather than being a single brittle scalar
+     - supports treating the remaining `fracture_strength_gpa` gap as a geometry / placement calibration problem, not immediate evidence that the whole non-vacancy family is wrong
+2. `npj Computational Materials 2020` - *Stone–Wales defects in hexagonal boron nitride as ultraviolet emitters*
+   - why it matters now:
+     - explicitly describes h-BN Stone-Wales motifs as pentagon-heptagon defects that introduce both boron and nitrogen antisite character
+     - reports that the neutral Stone-Wales defect has relatively high formation energy but can be mediated near strained or grain-boundary regions
+     - supports keeping the `SW_BN_like` line alive while making the current proof-of-concept seed more placement-aware and more honest about strain context
+3. resumed comparison against durable run evidence:
+   - the new `SW_BN_like` run already realizes the intended family and recovers modulus / toughness behavior versus the failed `V_B` line
+   - the only headline regression still open versus baseline is `fracture_strength_gpa` (`15.5577` vs `16.2767`)
+   - this comparison weakens another broad defect-family branch right now and strengthens a calibration-first child line instead
+
+### Still-missing or unresolved overlaps
+
+- no paper in the reused or newly checked set directly calibrates the exact one-event `SW_BN_like` seed currently used in this repo on the accepted 30x30 baseline surface
+- the literature still supports impurity-sensitive h-BN chemistry as important, but the repo still lacks an executable impurity-aware comparison path for the next honest main claim
+- there is still no durable paper-to-code mapping that says the current minimal bond-rotation-like `SW_BN_like` seed is already fracture-faithful, so the next line should treat that as the main calibration target
+
+### Updated frontier after the mixed-valid non-vacancy run
+
+- incumbent:
+  - `route_a_calibrated_sw_bn_like_continue_line`
+  - keep the accepted baseline surface fixed, stay on ExTeP, and tighten the next child idea around fracture-aware calibration of the `SW_BN_like` seed
+- serious alternatives:
+  - `route_b_analysis_only_on_current_run`
+    - useful if the next branch later needs support, but too diagnostic-only to serve as the main autonomous next move
+  - `route_c_impurity_aware_or_charge_state_branch`
+    - scientifically meaningful but not yet honest or executable in the current repo
+  - `route_d_xpfc_primary_rebranch`
+    - still loses on code readiness and claim defensibility
+
+### Updated winner and why it dominates
+
+- winner:
+  - `route_a_calibrated_sw_bn_like_continue_line`
+- why it wins:
+  - the latest run already answered the previous family-selection question by showing that a non-vacancy `SW_BN_like` realization is executable and materially better than the failed `V_B` child line
+  - the remaining weakness is narrower and more specific than a full method-family failure
+  - the literature recheck supports a calibration-first explanation surface more strongly than an immediate method pivot
+
+### Main residual risk of the winner
+
+- if a better-calibrated `SW_BN_like` seed still cannot recover fracture strength on the unchanged comparison surface, then the quest will need either a tighter supplementary analysis package or a more radical impurity-aware branch instead of another same-family continuation

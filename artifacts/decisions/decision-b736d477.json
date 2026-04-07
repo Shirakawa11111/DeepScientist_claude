@@ -1,0 +1,86 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-b736d477",
+  "id": "decision-b736d477",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:34:43+00:00",
+  "updated_at": "2026-04-07T00:34:43+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-c83e48ab"
+  },
+  "status": "pending",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "dac8c5660b486af6e08b480d97e4d1ce34687ca9",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "stage": "idea",
+  "title": "Route the mixed-valid non-vacancy result into a fracture-aware SW_BN_like calibration child line",
+  "summary": "The latest non-vacancy SW_BN_like run already repaired the previous family-selection question: it stayed comparable, improved modulus by about +5.53 GPa versus baseline, and materially outperformed the failed V_B child line, but fracture strength remains lower than baseline by about -0.72 GPa. The strongest next move is therefore not a new method-family pivot, but one more continue-line child that calibrates SW_BN_like geometry and placement on the unchanged baseline surface.",
+  "decision_type": "post_main_result_idea_selection",
+  "verdict": "continue",
+  "action": "branch",
+  "reason": "The current run is strong enough to justify another same-family child line, but not strong enough to justify writing or finalizing the claim boundary. The remaining weakness is concentrated in fracture strength and matches the durable caveat that the current SW_BN_like realization is still a proof-of-concept geometric seed.",
+  "winner": "route_a_calibrated_sw_bn_like_continue_line",
+  "candidates": [
+    {
+      "id": "route_a_calibrated_sw_bn_like_continue_line",
+      "status": "selected",
+      "why_now": "The family-level question is already answered; the remaining weakness is a narrower geometry and placement calibration problem."
+    },
+    {
+      "id": "route_b_analysis_only_on_current_run",
+      "status": "deferred",
+      "why_not_now": "Diagnostic analysis would explain the gap but would not by itself create the next strongest measurable direction."
+    },
+    {
+      "id": "route_c_impurity_aware_or_charge_state_branch",
+      "status": "deferred",
+      "why_not_now": "Scientifically relevant, but not yet executable honestly in the current repo on the accepted comparison surface."
+    },
+    {
+      "id": "route_d_xpfc_primary_rebranch",
+      "status": "rejected_for_now",
+      "why_not_now": "Still loses on code readiness, species-aware reconstruction, and claim defensibility."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "Main run pilot-hbn-extep-repaired-main-002 completed successfully with event_actual_total=1 and SW_BN_like=1 on the unchanged baseline surface.",
+    "Versus baseline, youngs_modulus_gpa improved by about +5.53 while fracture_strength_gpa remained lower by about -0.72 and toughness improved slightly.",
+    "Durable backend notes still describe the current SW_BN_like realization as a proof-of-concept bond-rotation-like seed rather than a calibrated h-BN defect model.",
+    "Targeted literature recheck supports fracture-path and placement sensitivity in h-BN, and treats Stone-Wales-like motifs as plausible but context-sensitive objects rather than generic always-on defects."
+  ],
+  "main_residual_risk": "If a better-calibrated SW_BN_like seed still cannot recover fracture strength on the unchanged comparison surface, then the line should downgrade and branch toward impurity-aware chemistry or a different auxiliary bridge instead of continuing the same family again.",
+  "next_recommended_stage": "experiment",
+  "next_recommended_action": "enter experiment-prep on the new calibration-focused child idea and keep the baseline surface fixed while revising SW_BN_like geometry and placement.",
+  "comment": "This decision turns the mixed-valid non-vacancy result into a narrower calibration-first child line instead of reopening broad route search.",
+  "run_id": "run-c83e48ab",
+  "anchor": "idea",
+  "semantic_key": "decision:idea:branch:continue:0eeebdbfa2b893f14f2ea33292d672549489701ef5489e53e1ed92e34f72eeb6",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The current run is strong enough to justify another same-family child line, but not strong enough to justify writing or finalizing the claim boundary. The remaining weakness is concentrated in fracture strength and matches the durable caveat that the current SW_BN_like realization is still a proof-of-concept geometric seed.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-b736d477",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
