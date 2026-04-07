@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-8b855cec",
+  "id": "milestone-8b855cec",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:53:54+00:00",
+  "updated_at": "2026-04-07T00:53:54+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-4f0e4927",
+  "head_commit": "07a2a2a695d72f66405d80f67a5909762601a6b9",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "message": "有结果了：新的 calibrated run 工作面已经通过 smoke，而且结果和目标完全对齐。最关键的 3 个点都成立了：`event_actual_total = 1`、`SW_BN_like = 1`、流程成功退出；同时新的 `swbnlike_calibrated_smoke / swbnlike_calibrated_main` 输出路径也已经真实落出来。现在这条线已经不再卡在准备层，剩下的前置动作只剩把这次 smoke 结果写回 run checklist，然后就可以直接发起 full calibrated pilot。",
+  "summary": "有结果了：新的 calibrated run 工作面已经通过 smoke，而且结果和目标完全对齐。最关键的 3 个点都成立了：`event_actual_total = 1`、`SW_BN_like = 1`、流程成功退出；同时新的 `swbnlike_calibrated_smoke / swbnlike_calibrated_main` 输出路径也已经真实落出来。现在这条线已经不再卡在准备层，剩下的前置动作只剩把这次 smoke…",
+  "summary_preview": "有结果了：新的 calibrated run 工作面已经通过 smoke，而且结果和目标完全对齐。最关键的 3 个点都成立了：`event_actual_total = 1`、`SW_BN_like = 1`、流程成功退出；同时新的 `swbnlike_calibrated_smoke / swbnlike_calibrated_main` 输出路径也已经真实落出来。现在这条线已经不再卡在准备层，剩下的前置动作只剩把这次 smoke…",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-8b855cec",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-8b855cec",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

@@ -40,7 +40,6 @@
 
 ## 4. Current Blockers
 
-- this child worktree still inherits stale non-vacancy-family smoke / launch naming instead of a calibration-first experiment contract
 - no dedicated `run/*` branch exists yet for the next calibration-focused main run
 
 ## 5. Concrete Code And Config Touchpoints

@@ -1,0 +1,51 @@
+{
+  "kind": "progress",
+  "schema_version": 1,
+  "artifact_id": "progress-476c1a01",
+  "id": "progress-476c1a01",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:47:21+00:00",
+  "updated_at": "2026-04-07T00:47:21+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "active",
+  "branch": "idea/002-idea-4f0e4927",
+  "head_commit": "07a2a2a695d72f66405d80f67a5909762601a6b9",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "message": "我已经把实验入口也对齐了：下一步最先要改的不是参数面，而是 runner 里沿用下来的旧输出命名。现在这条校准线还在沿用上一轮 `remote_smoke / remote_main` 的路径名，如果不先改掉，后面的 smoke 和主跑结果会继续和旧 non-vacancy 试验混在一起。接下来我会先把这层命名和输出路径收干净，再开新的 calibrated `run/*` 分支。",
+  "summary": "我已经把实验入口也对齐了：下一步最先要改的不是参数面，而是 runner 里沿用下来的旧输出命名。现在这条校准线还在沿用上一轮 `remote_smoke / remote_main` 的路径名，如果不先改掉，后面的 smoke 和主跑结果会继续和旧 non-vacancy 试验混在一起。接下来我会先把这层命名和输出路径收干净，再开新的 calibrated `run/*` 分支。",
+  "summary_preview": "我已经把实验入口也对齐了：下一步最先要改的不是参数面，而是 runner 里沿用下来的旧输出命名。现在这条校准线还在沿用上一轮 `remote_smoke / remote_main` 的路径名，如果不先改掉，后面的 smoke 和主跑结果会继续和旧 non-vacancy 试验混在一起。接下来我会先把这层命名和输出路径收干净，再开新的 calibrated `run/*` 分支。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "progress-476c1a01",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "progress",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Artifact recorded. Continue from the latest durable quest state.",
+    "why_now": "The new durable state should immediately inform the next small, auditable step.",
+    "complete_when": [
+      "The next substantive result is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "progress",
+    "source_artifact_id": "progress-476c1a01",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

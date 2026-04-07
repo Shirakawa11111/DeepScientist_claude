@@ -12,9 +12,9 @@ from optimization.hbn_defect_space import (
 BN_PAIR_COUNT = 1799.0
 DEFAULT_CELL_NUMBERS = (30, 30)
 
-# Keep smoke validation on the accepted one-event surface and bias the realized
-# defect toward the non-vacancy family that earlier defect-space evidence already
-# showed can land as `SW_BN_like=1`.
+# Keep smoke validation on the accepted one-event surface so the calibration
+# line can verify that the revised geometry and placement policy still realize
+# `SW_BN_like=1` before a full remote pilot.
 SMOKE_VALIDATION_PARAMS: dict[str, float] = {
     "rho_evt": 1.0 / BN_PAIR_COUNT,
     "beta_b": 0.5,
@@ -23,9 +23,9 @@ SMOKE_VALIDATION_PARAMS: dict[str, float] = {
     "p_sw_like": 0.3,
 }
 
-# The first scientific repaired pilot should keep the same accepted one-event
-# surface, but switch the contract away from the vacancy-dominant negative-result
-# branch and toward a SW-like / antisite-biased one-event realization.
+# The first calibration-focused repaired pilot should keep the same accepted
+# one-event surface, but reinterpret it as a fracture-aware `SW_BN_like`
+# calibration contract rather than a broader non-vacancy family-selection pass.
 SCIENTIFIC_PILOT_PARAMS: dict[str, float] = {
     "rho_evt": 1.0 / BN_PAIR_COUNT,
     "beta_b": 0.5,
@@ -121,14 +121,15 @@ def build_repaired_contract_summary(
     decoded = decode_hbn_extended_point(named_params)
     if contract_kind == "smoke_validation":
         intent = (
-            "Run a bounded smoke on the selected non-vacancy one-event contract "
-            "so the realized defect identity can be checked before the full "
-            "remote pilot."
+            "Run a bounded smoke on the calibration-first one-event contract so "
+            "the revised geometry and placement rules can be checked before the "
+            "full remote pilot."
         )
     else:
         intent = (
-            "Run the first scientific repaired pilot on the accepted one-event "
-            "surface with a non-vacancy-biased SW-like / antisite contract."
+            "Run the first calibration-focused repaired pilot on the accepted "
+            "one-event surface so the current SW_BN_like seed can be retested "
+            "after h-BN-specific geometry and placement cleanup."
         )
     return {
         "contract_kind": contract_kind,
@@ -155,8 +156,10 @@ def build_repaired_contract_summary(
         "single_event_note": (
             "With event_target_total ~= 1, p_sw_like=0.30 and p_as=0.25 keep "
             "non-vacancy events dominant over the residual single-vacancy "
-            "fractions (V_B=0.225, V_N=0.225), so largest-remainder counting "
-            "should prefer a single SW_BN_like event on the accepted surface."
+            "fractions (V_B=0.225, V_N=0.225), so the accepted one-event "
+            "surface should still prefer a single SW_BN_like event while "
+            "calibration happens inside geometry and placement rather than by "
+            "changing the comparison contract."
         ),
     }
 

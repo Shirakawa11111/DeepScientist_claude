@@ -1,0 +1,156 @@
+{
+  "mode": "prepare",
+  "profile": "main",
+  "project_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "run_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001",
+  "output_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001/outputs/swbnlike_calibrated_main",
+  "case_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001/outputs/swbnlike_calibrated_main/swbnlike_calibrated_main",
+  "wrapper_path": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+  "wrapper_exists": true,
+  "source_root_exists": true,
+  "settings": {
+    "b_n_bond_length": 1.446,
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "box_buffer_xy": 5.0,
+    "z_half_span": 20.0,
+    "geometry_builder": "true_hbn_supercell_builder",
+    "match_graphene_reference_extent": false,
+    "graphene_reference_data": "src/pristine_graphene_reference/graphene_minimized.data",
+    "random_seed": 42,
+    "edge_width": 5.0,
+    "tensile_protocol": "dynamic_symmetric_grip_pull",
+    "tensile_temperature_k": 5.0,
+    "tensile_timestep_ps": 0.001,
+    "tensile_erate": 0.0002,
+    "tensile_pre_relax_steps": 2000,
+    "tensile_pre_pull_equil_steps": 1000,
+    "tensile_steps": 20000,
+    "tensile_total_strain": 0.02,
+    "tensile_quasistatic_increments": 400,
+    "thickness_angstrom": 3.33,
+    "lammps_executable": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001/scripts/remote_lammps_wrapper.sh",
+    "mpi_ranks": 64,
+    "omp_threads": 2,
+    "use_omp_package": false,
+    "require_bn_extep": true,
+    "use_xpfc_poc": false,
+    "xpfc_output_subdir": "xpfc_poc",
+    "xpfc_structure_filename": "hbn_reconstructed_from_xpfc.data",
+    "xpfc_simulation_overrides": null
+  },
+  "contract_summary": {
+    "contract_kind": "scientific_repaired_pilot",
+    "named_params": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.5,
+      "p_vbn": 0.0,
+      "p_as": 0.25,
+      "p_sw_like": 0.3
+    },
+    "decoded": {
+      "rho_evt": 0.0005558643690939411,
+      "beta_b": 0.5,
+      "p_sv": 0.45,
+      "p_vb": 0.225,
+      "p_vn": 0.225,
+      "p_vbn": 0.0,
+      "p_as": 0.25,
+      "rho_loss": 0.00012506948304613673,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.00012506948304613673,
+      "rho_vn_evt": 0.00012506948304613673,
+      "rho_vbn_evt": 0.0,
+      "rho_as_evt": 0.00013896609227348526,
+      "p_sw_like": 0.3,
+      "rho_sw_like_evt": 0.0001667593107281823
+    },
+    "site_policy": {
+      "single_vacancy_mode": "paired_center_gauge",
+      "pair_event_mode": "paired_center_gauge",
+      "x_fraction_range": [
+        0.35,
+        0.65
+      ],
+      "y_fraction_range": [
+        0.25,
+        0.75
+      ]
+    },
+    "scientific_intent": "Run the first calibration-focused repaired pilot on the accepted one-event surface so the current SW_BN_like seed can be retested after h-BN-specific geometry and placement cleanup.",
+    "legacy_reference_contracts": {
+      "vacancy_dominant_negative_result": {
+        "named_params": {
+          "rho_evt": 0.0005558643690939411,
+          "beta_b": 0.95,
+          "p_vbn": 0.0,
+          "p_as": 0.0,
+          "p_sw_like": 0.0
+        },
+        "intent": "Use the earlier categorical V_B branch only as a negative reference, not as the next launch contract."
+      },
+      "broader_five_parameter_mix": {
+        "named_params": {
+          "rho_evt": 0.0005558643690939411,
+          "beta_b": 0.5,
+          "p_vbn": 0.2,
+          "p_as": 0.1,
+          "p_sw_like": 0.3
+        },
+        "intent": "Retain the older broader mix as historical context, not as the main repaired-pilot contract on this branch."
+      }
+    },
+    "single_event_note": "With event_target_total ~= 1, p_sw_like=0.30 and p_as=0.25 keep non-vacancy events dominant over the residual single-vacancy fractions (V_B=0.225, V_N=0.225), so the accepted one-event surface should still prefer a single SW_BN_like event while calibration happens inside geometry and placement rather than by changing the comparison contract."
+  },
+  "config_preview": {
+    "material": "h-BN",
+    "output_dir": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927/experiments/main/pilot-hbn-extep-repaired-001/outputs/swbnlike_calibrated_main/swbnlike_calibrated_main",
+    "cell_numbers": [
+      30,
+      30
+    ],
+    "defect_event_density_range": [
+      0.0005558643690939411,
+      0.0005558643690939411
+    ],
+    "defect_family_parameters": {
+      "vacancy_boron_fraction": 0.5,
+      "bn_divacancy_fraction": 0.0,
+      "antisite_pair_fraction": 0.25,
+      "sw_like_fraction": 0.3
+    },
+    "derived_defect_fractions": {
+      "single_vacancy_fraction": 0.45,
+      "b_vacancy_fraction": 0.225,
+      "n_vacancy_fraction": 0.225,
+      "bn_divacancy_fraction": 0.0,
+      "antisite_pair_fraction": 0.25,
+      "sw_like_fraction": 0.3
+    },
+    "derived_defect_metrics": {
+      "rho_evt": 0.0005558643690939411,
+      "rho_loss": 0.00012506948304613673,
+      "delta_stoich": 0.0,
+      "rho_vb_evt": 0.00012506948304613673,
+      "rho_vn_evt": 0.00012506948304613673,
+      "rho_vbn_evt": 0.0,
+      "rho_as_evt": 0.00013896609227348526,
+      "rho_sw_like_evt": 0.0001667593107281823
+    },
+    "edge_types": {},
+    "defect_site_policy": {
+      "single_vacancy_mode": "paired_center_gauge",
+      "pair_event_mode": "paired_center_gauge",
+      "x_fraction_range": [
+        0.35,
+        0.65
+      ],
+      "y_fraction_range": [
+        0.25,
+        0.75
+      ]
+    }
+  }
+}

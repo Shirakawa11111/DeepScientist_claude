@@ -14,7 +14,7 @@
 - [x] literature delta for the resumed idea pass written down
 - [x] the branch is explicitly narrowed to `SW_BN_like` calibration rather than a new family-level search
 - [x] minimal code-change map written for geometry / placement calibration
-- [ ] smoke path and full-run path renamed around the new calibration target
+- [x] smoke path and full-run path renamed around the new calibration target
 
 ## Implementation Prep
 
@@ -57,5 +57,4 @@
 
 ## Immediate Blockers
 
-- the smoke command path still reflects the inherited non-vacancy-family branch rather than the new calibration child
 - the dedicated `run/*` branch for the calibrated main run is not yet open

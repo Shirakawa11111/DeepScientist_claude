@@ -28,8 +28,8 @@ from repaired_pilot_contract import (  # noqa: E402
 )
 
 RUN_LAYOUTS: dict[str, tuple[str, str]] = {
-    "smoke": ("remote_smoke", "repaired_pilot_smoke"),
-    "main": ("remote_main", "repaired_pilot_main"),
+    "smoke": ("swbnlike_calibrated_smoke", "swbnlike_calibrated_smoke"),
+    "main": ("swbnlike_calibrated_main", "swbnlike_calibrated_main"),
 }
 
 
@@ -168,8 +168,8 @@ def main() -> None:
         choices=("prepare", "smoke", "main", "full"),
         default="prepare",
         help=(
-            "prepare validates the repaired-pilot path; smoke preserves the existing "
-            "remote smoke path; main/full runs the dedicated full remote pilot in its "
+            "prepare validates the repaired-pilot path; smoke runs the calibration "
+            "smoke path; main/full runs the dedicated calibrated remote pilot in its "
             "own output namespace."
         ),
     )
@@ -178,8 +178,9 @@ def main() -> None:
         choices=("smoke", "main", "full"),
         default="smoke",
         help=(
-            "Only used with --mode prepare. Defaults to the legacy smoke layout; use "
-            "main/full to dry-check the dedicated full-run output namespace."
+            "Only used with --mode prepare. Defaults to the calibration smoke layout; "
+            "use main/full to dry-check the dedicated calibrated main-run output "
+            "namespace."
         ),
     )
     args = parser.parse_args()
