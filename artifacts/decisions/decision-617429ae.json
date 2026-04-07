@@ -1,0 +1,99 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-617429ae",
+  "id": "decision-617429ae",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:09:49+00:00",
+  "updated_at": "2026-04-07T00:09:49+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-19481663"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "41018a8c33cbf3dd57a86c4ec47cf91372c9aa43",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "stage": "idea",
+  "title": "Close idea-0c4a58f8 and hand off the non-vacancy repaired-pilot line into experiment preparation",
+  "summary": "The active non-vacancy child idea is already durably selected, the local smoke has already verified that the repaired contract now realizes a one-event SW_BN_like defect, and the dominant remaining uncertainty is no longer route selection. The next justified move is to keep this idea fixed and continue into experiment preparation for the remote repaired pilot.",
+  "decision_type": "stage_handoff",
+  "verdict": "continue",
+  "action": "continue",
+  "reason": "The current frontier is no longer bottlenecked by mechanism-family ambiguity or literature-floor uncertainty. The selected child idea idea-0c4a58f8 already captures the winning non-vacancy ExTeP route, the accepted baseline contract is unchanged, the active branch has no main result yet, and the latest smoke plus bug-fix work converted the old route ambiguity into a concrete launch-prep problem. Creating another child idea now would only restate the same route instead of increasing evidence.",
+  "winner": "next_step_experiment_prep_on_idea_0c4a58f8",
+  "novelty_label": "incremental_but_valuable",
+  "quality_gate": {
+    "novelty": 1,
+    "falsifiability": 2,
+    "feasibility": 2,
+    "evidence_quality": 2,
+    "constraint_fit": 2,
+    "total": 9
+  },
+  "candidates": [
+    {
+      "id": "next_step_experiment_prep_on_idea_0c4a58f8",
+      "status": "selected",
+      "why_now": "The child line is already submitted durably, the contract bug is fixed, the smoke now realizes SW_BN_like on the accepted one-event surface, and the next information gain comes from the remote repaired pilot rather than more branching."
+    },
+    {
+      "id": "next_step_create_another_child_idea_before_prep",
+      "status": "deferred",
+      "why_not_now": "The active idea already names the same scientific object and no new evidence currently justifies another durable branch. Another child idea would mostly duplicate the existing route without reducing the real blocker."
+    },
+    {
+      "id": "next_step_pivot_xpfc_primary_now",
+      "status": "rejected_for_now",
+      "why_not_now": "XPFC remains useful as auxiliary bridge material, but it still lacks species-aware inverse mapping and loses on immediate evidence-per-run compared with the now-executable ExTeP non-vacancy line."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "The active branch list already shows idea-0c4a58f8 as the current research head and active workspace, so the durable route-selection step is already complete.",
+    "Quest-level plan, status, summary, and the worktree-local plan/checklist all agree that the remaining work is experiment-prep rather than idea generation.",
+    "The local repaired smoke, after fixing the p_sw_like residual-vacancy bug, now realizes event_actual_total = 1 with SW_BN_like = 1 on the unchanged baseline surface.",
+    "The accepted baseline hbn-local-poc-20260406 / sw_bn_like_single remains intact, so the next decisive evidence should come from a remote repaired pilot on the same comparison contract."
+  ],
+  "main_residual_risk": "The remote main run has not been launched yet. Launch-facing fallback and monitoring notes still need one cleanup pass, and the main-run execution path must be opened cleanly enough to preserve comparability and permit reliable supervision.",
+  "next_recommended_stage": "experiment",
+  "next_recommended_action": "refresh the repaired-pilot launch/fallback/monitoring notes, open the dedicated main-run execution path, then launch one full remote repaired pilot on the unchanged baseline surface.",
+  "comment": "This decision resolves the stale impression that the quest is still blocked on idea selection. The active blocker is now experiment preparation for the remote repaired pilot.",
+  "anchor": "idea",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/memory/ideas/idea-0c4a58f8/idea.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/plan.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/status.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/SUMMARY.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/plan.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/CHECKLIST.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8/experiments/main/pilot-hbn-extep-repaired-001/outputs/local_smoke"
+  ],
+  "run_id": "run-19481663",
+  "semantic_key": "decision:idea:continue:continue:7ae5da99872dc80a137f5581bc32d985a07e801b222b775e26f77b838226ed4b",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The current frontier is no longer bottlenecked by mechanism-family ambiguity or literature-floor uncertainty. The selected child idea idea-0c4a58f8 already captures the winning non-vacancy ExTeP route, the accepted baseline contract is unchanged, the active branch has no main result yet, and the latest smoke plus bug-fix work converted the old route ambiguity into a concrete launch-prep problem. Creating another child idea now would only restate the same route instead of increasing evidence.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-617429ae",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
