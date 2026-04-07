@@ -1,0 +1,84 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-0d55723a",
+  "id": "decision-0d55723a",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:23:50+00:00",
+  "updated_at": "2026-04-07T00:23:50+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-19481663"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "79e621ed0b5114398e075542f9c94a517982a1a1",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "stage": "decision",
+  "title": "Analysis-campaign launch is temporarily blocked by active-idea runtime drift after the recorded run",
+  "summary": "The quest already has a recorded main result and a clear post-result decision to launch supplementary analysis, but the analysis-campaign tool currently refuses to start because the runtime no longer exposes an active idea even though the latest run clearly descends from idea-0c4a58f8. This is a workflow-state blocker, not a scientific blocker.",
+  "decision_type": "runtime_blocker",
+  "verdict": "blocked",
+  "action": "activate_branch",
+  "reason": "The next scientifically justified step is a focused analysis campaign on the fracture-strength gap. However, `artifact.create_analysis_campaign(...)` currently fails with 'An active idea is required before starting an analysis campaign', and `artifact.activate_branch(...)` also fails because the runtime reports an unsupported active anchor despite the current workspace already being the new run branch. The state drift has to be repaired before the campaign can be launched cleanly.",
+  "winner": "repair_active_idea_context_then_launch_analysis_campaign",
+  "candidates": [
+    {
+      "id": "repair_active_idea_context_then_launch_analysis_campaign",
+      "status": "selected",
+      "why_now": "This preserves the current mixed-valid run, keeps the chosen route intact, and unblocks the already selected follow-up analysis without inventing a new research move."
+    },
+    {
+      "id": "skip_analysis_and_write_immediately",
+      "status": "rejected_for_now",
+      "why_not_now": "The current result is still mixed against baseline and the post-run decision already judged that direct writing would overstate the claim."
+    },
+    {
+      "id": "open_another_idea_branch_now",
+      "status": "deferred",
+      "why_not_now": "The current line has not yet exhausted its explanatory value; the immediate issue is runtime state drift, not route-family exhaustion."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "Main run pilot-hbn-extep-repaired-main-002 is already recorded durably and the post-result route judgment already selected supplementary analysis.",
+    "`artifact.create_analysis_campaign(...)` failed with the runtime message 'An active idea is required before starting an analysis campaign.'",
+    "`artifact.get_quest_state(detail='full')` shows current_workspace_branch=run/pilot-hbn-extep-repaired-main-002 and workspace_mode=run, but active_idea_id is null and active_anchor still reports idea-level drift."
+  ],
+  "main_residual_risk": "If the runtime state is not repaired cleanly, the quest could waste turns oscillating between run results and route decisions without being able to attach the needed supplementary evidence package.",
+  "next_recommended_stage": "decision",
+  "next_recommended_action": "repair the active idea context or branch activation state, then immediately relaunch the one-slice fracture-gap analysis campaign from the recorded run.",
+  "comment": "This blocker should be treated as orchestration drift, not as evidence against the non-vacancy line itself.",
+  "anchor": "decision",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RESULT.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RUN.md"
+  ],
+  "run_id": "run-19481663",
+  "semantic_key": "decision:decision:activate_branch:blocked:7ae5da99872dc80a137f5581bc32d985a07e801b222b775e26f77b838226ed4b",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "activate_branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "The next scientifically justified step is a focused analysis campaign on the fracture-strength gap. However, `artifact.create_analysis_campaign(...)` currently fails with 'An active idea is required before starting an analysis campaign', and `artifact.activate_branch(...)` also fails because the runtime reports an unsupported active anchor despite the current workspace already being the new run branch. The state drift has to be repaired before the campaign can be launched cleanly.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-0d55723a",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
