@@ -1,0 +1,104 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-6c2c49bd",
+  "id": "decision-6c2c49bd",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:21:50+00:00",
+  "updated_at": "2026-04-07T00:21:50+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi",
+    "run_id": "run-19481663"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-0c4a58f8",
+  "head_commit": "9eb59ed8b240a06560210d463265a4718172f7f4",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-0c4a58f8",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-0c4a58f8",
+  "stage": "decision",
+  "title": "Route the mixed-valid non-vacancy repaired pilot into supplementary analysis instead of immediate writing or re-branching",
+  "summary": "The first full non-vacancy repaired pilot is a clear recovery from the failed categorical V_B line and a credible main result, but it is still mixed against the accepted baseline because fracture strength remains lower. The next justified move is to strengthen the explanation surface with supplementary analysis rather than declaring a clean win or opening another idea branch immediately.",
+  "decision_type": "post_main_result_route",
+  "verdict": "neutral",
+  "action": "launch_analysis_campaign",
+  "reason": "The new run repaired most of the V_B failure pattern and stayed fully comparable, so an immediate reset or branch would throw away useful evidence. At the same time, direct writing would overstate the result because the headline fracture-strength gap versus baseline is still unresolved. The dominant remaining uncertainty is diagnostic rather than route-family selection, so the best next step is a focused supplementary analysis package on the current run branch.",
+  "winner": "analysis_campaign_on_fracture_gap_and_mixed_signal",
+  "candidates": [
+    {
+      "id": "analysis_campaign_on_fracture_gap_and_mixed_signal",
+      "status": "selected",
+      "why_now": "The active run already provides a real, comparable mixed result. One targeted supplementary package can explain where the remaining fracture weakness comes from without reopening the whole route search."
+    },
+    {
+      "id": "write_from_current_run_immediately",
+      "status": "deferred",
+      "why_not_now": "Paper mode is enabled and the run is promising, but writing immediately would leave the main weakness under-explained and make the final claim boundary too soft."
+    },
+    {
+      "id": "branch_to_a_new_idea_immediately",
+      "status": "deferred",
+      "why_not_now": "The current non-vacancy line has not been exhausted yet. The new run is much stronger than the failed V_B line, so the first honest next move is to analyze the remaining weakness before forking away."
+    }
+  ],
+  "strongest_supporting_evidence": [
+    "Main run pilot-hbn-extep-repaired-main-002 completed successfully with event_actual_total=1 and realized SW_BN_like=1 on the unchanged baseline surface.",
+    "Versus baseline, youngs_modulus_gpa improved by +5.5253 and toughness_gj_m3 improved slightly, while fracture_strength_gpa remained lower by -0.7190 and formation energy was effectively flat.",
+    "Versus the failed categorical V_B line, modulus, toughness, and formation-energy behavior improved materially, so the new line is a real recovery rather than another outright negative result."
+  ],
+  "main_residual_risk": "If the fracture-strength weakness reflects a deeper limitation of the current SW_BN_like proof-of-concept defect seed rather than a small diagnostic gap, supplementary analysis may weaken the main claim and force another route change.",
+  "next_recommended_stage": "analysis-campaign",
+  "next_recommended_action": "launch a focused follow-up package that diagnoses the fracture-strength gap and clarifies why the run is mixed versus baseline despite recovering modulus, toughness, and formation-energy parity.",
+  "comment": "This decision keeps the quest on the recovered non-vacancy line while requiring one more evidence pass before stronger writing-facing claims.",
+  "anchor": "decision",
+  "evidence_paths": [
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RESULT.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RUN.md",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/pilot-hbn-extep-repaired-main-001/experiments/main/pilot-hbn-extep-repaired-main-001/RESULT.json",
+    "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/baselines/imported/hbn-local-poc-20260406/json/metric_contract.json"
+  ],
+  "run_id": "run-19481663",
+  "semantic_key": "decision:decision:launch_analysis_campaign:neutral:984b11d972e93ef6c04854c55414649bb2c4b997cc5d8c418c8b8ba094387399",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "analysis-campaign",
+    "recommended_action": "launch_analysis_campaign",
+    "summary": "Decision accepted: launch an analysis campaign from the current main result.",
+    "why_now": "The new run repaired most of the V_B failure pattern and stayed fully comparable, so an immediate reset or branch would throw away useful evidence. At the same time, direct writing would overstate the result because the headline fracture-strength gap versus baseline is still unresolved. The dominant remaining uncertainty is diagnostic rather than route-family selection, so the best next step is a focused supplementary analysis package on the current run branch.",
+    "complete_when": [
+      "Each analysis run is stored as a run artifact.",
+      "A campaign report synthesizes the findings.",
+      "A follow-up decision routes to write, continue, or stop."
+    ],
+    "alternative_routes": [
+      {
+        "action": "write",
+        "label": "Write now",
+        "when": "The current evidence is already publication-ready.",
+        "tradeoff": "Faster drafting, but weaker robustness story."
+      },
+      {
+        "action": "branch",
+        "label": "Branch another idea",
+        "when": "The current line no longer has the highest value.",
+        "tradeoff": "Expands search space, but delays explanation of the current line."
+      }
+    ],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.create_analysis_campaign(...)",
+        "purpose": "Spawn one or more structured child analysis branches/worktrees from the current result node."
+      },
+      {
+        "name": "artifact.record(kind='report', ...)",
+        "purpose": "Summarize the campaign before the next route decision."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-6c2c49bd",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}
