@@ -2,59 +2,61 @@
 
 ## Identity
 
-- idea id: `idea-4f0e4927`
+- idea id: `idea-704d84c5`
 - stage: `experiment-prep`
-- next planned run id: `pilot-hbn-extep-swbnlike-calibrated-main-001`
+- next planned run id: `pilot-hbn-extep-swbnlike-context-main-001`
 
 ## Planning
 
 - [x] selected child idea summarized in `1-2` sentences
 - [x] baseline and comparability contract confirmed
-- [x] latest mixed-valid run and this-pass route decision recorded durably
+- [x] latest valid-but-no-new-signal run and this-pass route decision recorded durably
 - [x] literature delta for the resumed idea pass written down
-- [x] the branch is explicitly narrowed to `SW_BN_like` calibration rather than a new family-level search
-- [x] minimal code-change map written for geometry / placement calibration
-- [x] smoke path and full-run path renamed around the new calibration target
+- [x] the branch is explicitly narrowed to a context-conditioned `SW_BN_like` surrogate rather than a generic pristine-bulk calibration story
+- [ ] minimal code-change map written for local-context placement and realization logic
+- [ ] smoke path and full-run path renamed around the new context-conditioned target
 
 ## Implementation Prep
 
-- [x] existing remote ExTeP execution path already validated by the previous repaired pilot
+- [x] existing remote ExTeP execution path already validated by the previous repaired pilots
 - [x] active code touchpoints identified
 - [x] baseline surface to keep fixed is explicit
-- [x] `SW_BN_like` geometry change list written
-- [x] placement / strain-policy change list written
+- [ ] `SW_BN_like` local-context realization change list written
+- [ ] placement-policy and caveat cleanup list written
 - [x] no new chemistry, dataset, or metric regime drift introduced
 - [ ] unrelated changes avoided or justified once edits begin
 
 ## Pilot / Smoke
 
-- [ ] bounded local smoke command updated for the calibration-focused contract
+- [ ] bounded smoke command updated for the context-conditioned contract
 - [ ] durable outputs exist under the new smoke output path
 - [ ] revised contract still realizes `event_actual_total = 1`
 - [ ] realized defect identity stays on the intended `SW_BN_like` surface
+- [ ] local-context controls are visible in the realized backend summary rather than only in config text
 - [ ] comparability still holds on all required metrics
 
 ## Main Run
 
-- [ ] dedicated `run/*` branch opened for `pilot-hbn-extep-swbnlike-calibrated-main-001`
-- [ ] full calibrated pilot launched
+- [ ] dedicated `run/*` branch opened for `pilot-hbn-extep-swbnlike-context-main-001`
+- [ ] full context-conditioned pilot launched
 - [ ] monitoring cadence started
-- [ ] runtime deviations reflected back into `PLAN.md`
+- [ ] runtime deviations reflected back into `plan.md`
 
 ## Validation
 
-- [ ] outputs exist for the calibrated main run
+- [ ] outputs exist for the context-conditioned main run
 - [ ] metrics are complete on the accepted baseline surface
-- [ ] fracture strength is compared against both baseline and `pilot-hbn-extep-repaired-main-002`
+- [ ] fracture strength is compared against both baseline and `run-8b37a2d2`
 - [ ] modulus, toughness, and formation proxy are checked for regression
 - [ ] the claim is classified as supported / mixed / refuted
 - [ ] result recorded durably
 
 ## Closeout
 
-- [ ] calibrated run summarized in `1-2` sentences
+- [ ] context-conditioned run summarized in `1-2` sentences
 - [ ] post-run route judgment recorded durably
 
 ## Immediate Blockers
 
-- the dedicated `run/*` branch for the calibrated main run is not yet open
+- the context-conditioned code-change map is not yet written
+- the dedicated `run/*` branch for the next context-conditioned main run is not yet open
