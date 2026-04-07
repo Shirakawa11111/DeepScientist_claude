@@ -1,0 +1,62 @@
+{
+  "kind": "decision",
+  "schema_version": 1,
+  "artifact_id": "decision-bbad24e8",
+  "id": "decision-bbad24e8",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:40:27+00:00",
+  "updated_at": "2026-04-07T00:40:27+00:00",
+  "source": {
+    "kind": "agent"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-4f0e4927",
+  "head_commit": "5beb6aadd8d5c266322184b448a3d7c2e0126fcb",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "verdict": "continue",
+  "action": "activate_branch",
+  "summary": "Activated durable branch `idea/002-idea-4f0e4927` as the current workspace.",
+  "reason": "Return to an existing research branch without creating a new lineage node, so follow-up experiments or decisions continue from the correct historical context.",
+  "idea_id": "idea-4f0e4927",
+  "run_id": null,
+  "worktree_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "worktree_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "flow_type": "branch_activation",
+  "protocol_step": "activate",
+  "details": {
+    "activate_branch_by": "branch",
+    "promote_to_head": true,
+    "worktree_created": false,
+    "next_anchor": "experiment",
+    "workspace_mode": "idea",
+    "latest_main_run_id": null,
+    "branch_kind": "idea",
+    "paper_parent_branch": null
+  },
+  "semantic_key": "decision:idea:activate_branch:continue:18a128efe48052e52b5295797fc23c4e5f82afe7033fc0ea731c25d6748f873f",
+  "guidance_vm": {
+    "current_anchor": "decision",
+    "recommended_skill": "decision",
+    "recommended_action": "activate_branch",
+    "summary": "A decision was recorded. Follow the chosen route and keep the next outcome durable.",
+    "why_now": "Return to an existing research branch without creating a new lineage node, so follow-up experiments or decisions continue from the correct historical context.",
+    "complete_when": [
+      "The next stage starts and writes its first durable output.",
+      "Any new ambiguity is converted into another explicit decision."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.record(...)",
+        "purpose": "Persist the first durable output of the chosen route."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "decision",
+    "source_artifact_id": "decision-bbad24e8",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

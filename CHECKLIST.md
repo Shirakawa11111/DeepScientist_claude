@@ -13,7 +13,7 @@
 - [x] latest mixed-valid run and this-pass route decision recorded durably
 - [x] literature delta for the resumed idea pass written down
 - [x] the branch is explicitly narrowed to `SW_BN_like` calibration rather than a new family-level search
-- [ ] minimal code-change map written for geometry / placement calibration
+- [x] minimal code-change map written for geometry / placement calibration
 - [ ] smoke path and full-run path renamed around the new calibration target
 
 ## Implementation Prep
@@ -21,9 +21,9 @@
 - [x] existing remote ExTeP execution path already validated by the previous repaired pilot
 - [x] active code touchpoints identified
 - [x] baseline surface to keep fixed is explicit
-- [ ] `SW_BN_like` geometry change list written
-- [ ] placement / strain-policy change list written
-- [ ] no new chemistry, dataset, or metric regime drift introduced
+- [x] `SW_BN_like` geometry change list written
+- [x] placement / strain-policy change list written
+- [x] no new chemistry, dataset, or metric regime drift introduced
 - [ ] unrelated changes avoided or justified once edits begin
 
 ## Pilot / Smoke
@@ -57,6 +57,5 @@
 
 ## Immediate Blockers
 
-- the calibration-specific code-change map is not written yet
 - the smoke command path still reflects the inherited non-vacancy-family branch rather than the new calibration child
 - the dedicated `run/*` branch for the calibrated main run is not yet open

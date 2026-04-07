@@ -1,0 +1,56 @@
+{
+  "kind": "milestone",
+  "schema_version": 1,
+  "artifact_id": "milestone-5afa2338",
+  "id": "milestone-5afa2338",
+  "quest_id": "002",
+  "created_at": "2026-04-07T00:46:45+00:00",
+  "updated_at": "2026-04-07T00:46:45+00:00",
+  "source": {
+    "kind": "agent",
+    "role": "pi"
+  },
+  "status": "completed",
+  "branch": "idea/002-idea-4f0e4927",
+  "head_commit": "5beb6aadd8d5c266322184b448a3d7c2e0126fcb",
+  "workspace_root": "/Users/bojingkai/Desktop/Oxford/DeepScientist/quests/002/.ds/worktrees/idea-idea-4f0e4927",
+  "workspace_rel_path": ".ds/worktrees/idea-idea-4f0e4927",
+  "message": "又往前收了一步：`SW_BN_like` 这条校准子线的最小改动地图已经正式写好，而且实验前 checklist 也同步更新了。现在真正剩下的阻塞只剩 2 件事：把 smoke / 主跑路径改成这条 calibration 线自己的命名，再开新的 calibrated `run/*` 分支；也就是说，问题已经不在“改哪里”，而是在把这份改动图转成实际执行面。下一步我会据此切到实验准备，把 smoke 路径和运行入口继续压实。",
+  "summary": "又往前收了一步：`SW_BN_like` 这条校准子线的最小改动地图已经正式写好，而且实验前 checklist 也同步更新了。现在真正剩下的阻塞只剩 2 件事：把 smoke / 主跑路径改成这条 calibration 线自己的命名，再开新的 calibrated `run/*` 分支；也就是说，问题已经不在“改哪里”，而是在把这份改动图转成实际执行面。下一步我会据此切到实验准备，把 smoke 路径和运行入口继续压实。",
+  "summary_preview": "又往前收了一步：`SW_BN_like` 这条校准子线的最小改动地图已经正式写好，而且实验前 checklist 也同步更新了。现在真正剩下的阻塞只剩 2 件事：把 smoke / 主跑路径改成这条 calibration 线自己的命名，再开新的 calibrated `run/*` 分支；也就是说，问题已经不在“改哪里”，而是在把这份改动图转成实际执行面。下一步我会据此切到实验准备，把 smoke 路径和运行入口继续压实。",
+  "interaction_phase": "ack",
+  "importance": "info",
+  "attachments": [],
+  "interaction_id": "milestone-5afa2338",
+  "expects_reply": false,
+  "reply_mode": "threaded",
+  "options": [],
+  "surface_actions": [],
+  "connector_hints": {},
+  "allow_free_text": true,
+  "reply_schema": {},
+  "reply_to_interaction_id": null,
+  "guidance_vm": {
+    "current_anchor": "milestone",
+    "recommended_skill": "decision",
+    "recommended_action": "continue",
+    "summary": "Milestone recorded. Continue from the current anchor and keep the next checkpoint durable.",
+    "why_now": "Milestones should mark meaningful progress, not end the route prematurely.",
+    "complete_when": [
+      "The next substantive output is written durably."
+    ],
+    "alternative_routes": [],
+    "suggested_artifact_calls": [
+      {
+        "name": "artifact.interact(kind='progress', ...)",
+        "purpose": "Send the next checkpoint update across active surfaces."
+      }
+    ],
+    "requires_user_decision": false,
+    "pending_interaction_id": null,
+    "source_artifact_kind": "milestone",
+    "source_artifact_id": "milestone-5afa2338",
+    "related_paths": [],
+    "stage_status": "ready"
+  }
+}

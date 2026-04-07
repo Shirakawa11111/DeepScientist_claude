@@ -40,8 +40,7 @@
 
 ## 4. Current Blockers
 
-- this child worktree inherited stale non-vacancy-family launch notes instead of a calibration-first experiment contract
-- the exact calibration targets are not yet written as a minimal code-change map
+- this child worktree still inherits stale non-vacancy-family smoke / launch naming instead of a calibration-first experiment contract
 - no dedicated `run/*` branch exists yet for the next calibration-focused main run
 
 ## 5. Concrete Code And Config Touchpoints
@@ -53,22 +52,20 @@
 - repaired-pilot contract and launcher:
   - `experiments/main/pilot-hbn-extep-repaired-001/scripts/repaired_pilot_contract.py`
   - `experiments/main/pilot-hbn-extep-repaired-001/scripts/run_hbn_repaired_remote.py`
+- calibration map:
+  - `artifacts/idea/sw_bn_like_calibration_change_map.md`
 - strongest prior evidence:
   - `../pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RUN.md`
   - `../pilot-hbn-extep-repaired-main-002/experiments/main/pilot-hbn-extep-repaired-main-002/RESULT.json`
 
 ## 6. Next Actions
 
-1. write a minimal calibration map for the next round:
-   - what changes in `SW_BN_like` geometry
-   - what changes in placement / strain handling
-   - what remains fixed in the accepted baseline surface
-2. refresh the repaired-pilot contract and launcher notes around that calibration map
-3. run one bounded local smoke to verify:
+1. refresh the repaired-pilot contract and launcher notes around the written calibration map
+2. run one bounded local smoke to verify:
    - the revised contract still lands on `event_actual_total = 1`
    - the realized event still stays on the intended `SW_BN_like` surface
-4. open one dedicated `run/*` branch for the calibrated main run
-5. launch one full remote calibrated pilot and compare it against:
+3. open one dedicated `run/*` branch for the calibrated main run
+4. launch one full remote calibrated pilot and compare it against:
    - the accepted baseline
    - `pilot-hbn-extep-repaired-main-002`
 
